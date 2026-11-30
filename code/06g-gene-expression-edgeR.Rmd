@@ -594,7 +594,7 @@ head(crabs_to_investigate_Metadata)
 ```
 
 Sex plot will be a bar graph (x = sex, y = number of crabs) 
-Genotype will be a bar graph (x = genotoype, y = numebr of crabs)
+Genotype will be a bar graph (x = genotoype, y = number of crabs)
 Integument color will be a bar graph (x = integument color, y = number of crabs) 
 Carapace width will be a histogram (numerical values) (x = carapace width, y = number of crabs)
 Weight is also a histogram (x = weight, y = number of crabs) 
@@ -617,15 +617,19 @@ ggsave("../output/06f-gene-expression/crabs-to-investigate-width.pdf", width = 1
 
 ##Bar Plot of Integument color (x = integument color, y = number of crabs)
 
+```{r}
+install.packages("ggplot2")
+library(ggplot2)
+```
+
 
 ```{r}
  crabs_to_investigate_Metadata %>%
-  ggplot(., aes(x = as.character(integument.color), y = Sample, color = integument.color)) +
-  geom_boxplot() +
-  labs(x = "Integument Color", y = "Crab ID") +
-  scale_color_manual (values = c("darkgreen", "yellow", "yellowgreen")) +
-  theme_classic()
-
+  ggplot(., aes(x = as.character(integument.color), fill = integument.color)) +
+  geom_bar() +
+  labs(x = "Integument Color") +
+  scale_fill_manual (values = c("darkgreen", "yellow", "yellowgreen")) +
+  theme_classic() + theme(legend.position = "none")
 ```
 
 
