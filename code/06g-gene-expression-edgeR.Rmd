@@ -630,6 +630,7 @@ library(ggplot2)
   labs(x = "Integument Color", y = "Number of Crabs") +
   scale_fill_manual (values = c("darkgreen", "yellow", "yellowgreen")) +
   theme_classic() + theme(legend.position = "none")
+ggsave("../output/06f-gene-expression/IntegumentColor_barplot.pdf", width = 11, height = 8.5)
 ```
 
 
@@ -644,12 +645,23 @@ crabs_to_investigate_Metadata %>%
   labs(x = "Integument Color", y = "Number of Crabs") +
   scale_fill_manual (values = c("pink", "blue")) +
   theme_classic() + theme(legend.position = "none")
+ggsave("../output/06f-gene-expression/Sex_Barplot.pdf", width = 11, height = 8.5)
 ```
 
 
 
+##Genotype bar Graph (x = genotoype, y = number of crabs)
 
 
+```{r}
+crabs_to_investigate_Metadata %>%
+  ggplot(., aes(x = as.character(final.genotype), fill = final.genotype)) +
+  geom_bar() +
+  labs(x = "Genotype", y = "Number of Crabs") +
+  scale_fill_manual (values = c("lightblue", "grey", "red")) +
+  theme_classic() + theme(legend.position = "none")
+ggsave("../output/06f-gene-expression/Genotype_barplot.pdf", width = 11, height = 8.5)
+```
 
 
 
