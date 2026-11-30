@@ -603,13 +603,30 @@ Weight is also a histogram (x = weight, y = number of crabs)
 
 ```{r}
 hist(crabs_to_investigate_Metadata$weight)
+ggsave("../output/06f-gene-expression/crabs-to-investigate-weight.pdf", width = 11, height = 8.5)
 ```
 
 
+##Histogram for Carapce width
+
+```{r}
+hist(crabs_to_investigate_Metadata$carapace.width)
+ggsave("../output/06f-gene-expression/crabs-to-investigate-width.pdf", width = 11, height = 8.5)
+```
 
 
+##Bar Plot of Integument color (x = integument color, y = number of crabs)
 
 
+```{r}
+ crabs_to_investigate_Metadata %>%
+  ggplot(., aes(x = as.character(integument.color), y = Sample, color = integument.color)) +
+  geom_boxplot() +
+  labs(x = "Integument Color", y = "Crab ID") +
+  scale_color_manual (values = c("darkgreen", "yellow", "yellowgreen")) +
+  theme_classic()
+
+```
 
 
 
