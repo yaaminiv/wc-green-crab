@@ -615,7 +615,7 @@ ggsave("../output/06f-gene-expression/crabs-to-investigate-width.pdf", width = 1
 ```
 
 
-##Bar Plot of Integument color (x = integument color, y = number of crabs)
+##Bar Plot of Integument color 
 
 ```{r}
 install.packages("ggplot2")
@@ -627,10 +627,38 @@ library(ggplot2)
  crabs_to_investigate_Metadata %>%
   ggplot(., aes(x = as.character(integument.color), fill = integument.color)) +
   geom_bar() +
-  labs(x = "Integument Color") +
+  labs(x = "Integument Color", y = "Number of Crabs") +
   scale_fill_manual (values = c("darkgreen", "yellow", "yellowgreen")) +
   theme_classic() + theme(legend.position = "none")
 ```
+
+
+
+##Bar Graph of Crab Sex (x = sex, y = number of crabs)
+
+
+```{r}
+crabs_to_investigate_Metadata %>%
+  ggplot(., aes(x = as.character(sex), fill = sex)) +
+  geom_bar() +
+  labs(x = "Integument Color", y = "Number of Crabs") +
+  scale_fill_manual (values = c("pink", "blue")) +
+  theme_classic() + theme(legend.position = "none")
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
