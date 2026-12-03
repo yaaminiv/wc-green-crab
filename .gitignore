@@ -11,3 +11,5 @@ output/06c-trinity/salmon.genes.counts.matrix
 .DS_Store
 .DS_Store
 salmon.genes.counts.matrix
+output/06e-entap/final_results/annotated_gene_ontology_terms.tsv
+output/06e-entap/final_results/annotated_without_contam_gene_ontology_terms.tsv
