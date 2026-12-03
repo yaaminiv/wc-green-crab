@@ -62,9 +62,7 @@ ${ENTAP}/bin/EnTAP --config \
 
 echo "EnTAP configuration complete"
 
-#Unset python variables again to avoid conflicts with EnTAP run
-unset PYTHONPATH
-unset PYTHONHOME
+which python #Confirm that conda version of python is not being used
 
 echo "Start EnTAP annotation"
 
@@ -77,18 +75,11 @@ ${ENTAP}/bin/EnTAP --run \
 
 echo "EnTAP annotation complete"
 
-# Remove EnTAP contamination
+echo "Remove contaminated sequences"
 
-# rule remove_EnTAP_contam:
-#        input:
-#                contam = ENTAP_CONTAM,
-#                txm = TXM_LONG_CLEAN,
-#                script = {'scripts/fasta_subsetter.py'}
-#            output:
-#                txm = TXM_LONG_CLEAN_CLEAN
-#            shell:
-#                """
-#                awk 'FNR>1 {{print ">"$1}}' {input.contam} > outputs/entap_contam.txt
-#                python {input.script} {input.txm} outputs/entap_contam.txt REMOVE
-#                mv outputs/entap_contam_REMOVE.fasta {output.txm}
-#                """
+# Remove contaminated sequences from the transcriptome
+awk 'FNR>1 {{print ">"$1}}' ${OUTPUT_DIR}/entap_outfiles/final_results/annotated_contam.tsv > ${OUTPUT_DIR}/entap_outfiles/final_results/contam_list.txt
+python ${HOME_DIR}/06d-fasta_subsetter.py ${OUTPUT_DIR}/entap_outfiles/transcriptomes/filtered_transcripts_min_exp_1_final.fasta ${OUTPUT_DIR}/contam_list.txt REMOVE
+mv ${OUTPUT_DIR}/entap_outfiles/final_results/contam_lis_REMOVE.fasta ${OUTPUT_DIR}/entap_outfiles/final_results/transcriptome_entapContamRemoved.fasta
+
+echo "Contaminated sequence removal complete"
