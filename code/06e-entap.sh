@@ -31,10 +31,9 @@ BLAST_DIR=/scratch/yaamini.venkataraman/wc-green-crab/output/06d-blast
 OUTPUT_DIR=/scratch/yaamini.venkataraman/wc-green-crab/output/06e-entap
 HOME_DIR=/user/yaamini.venkataraman
 
-# Retain only the longest isoform for annotation - significantly speeds up annotation process
-# python ${HOME_DIR}/06e-list-trinity-dups-to-remove.py ${BLAST_DIR}/transcriptome_contamRemoved.fasta
-# python ${HOME_DIR}/06d-fasta_subsetter.py ${BLAST_DIR}/transcriptome_contamRemoved.fasta ${BLAST_DIR}/transcriptome_contamRemoved.fasta_dups.txt REMOVE
-# mv ${BLAST_DIR}/transcriptome_contamRemoved.fasta ${BLAST_DIR}/transcriptome_contamRemoved_dupRemoved.fasta
+which python #Confirm that conda version of python is not being used
+
+# PREPARE FOR ENTAP ANNOTATION
 
 echo "Download external databases"
 
@@ -62,7 +61,7 @@ ${ENTAP}/bin/EnTAP --config \
 
 echo "EnTAP configuration complete"
 
-which python #Confirm that conda version of python is not being used
+# RUN ENTAP ANNOTATION
 
 echo "Start EnTAP annotation"
 
@@ -75,6 +74,8 @@ ${ENTAP}/bin/EnTAP --run \
 
 echo "EnTAP annotation complete"
 
+# REMOVE CONTAMINATED SEQUENCES
+
 echo "Remove contaminated sequences"
 
 # Remove contaminated sequences from the transcriptome
@@ -83,3 +84,41 @@ python ${HOME_DIR}/06d-fasta_subsetter.py ${OUTPUT_DIR}/entap_outfiles/transcrip
 mv ${OUTPUT_DIR}/entap_outfiles/final_results/contam_lis_REMOVE.fasta ${OUTPUT_DIR}/entap_outfiles/final_results/transcriptome_entapContamRemoved.fasta
 
 echo "Contaminated sequence removal complete"
+
+# TRANSCRIPTOME ASSEMBLY STATISTICS FOR FILTERED TRANSCRIPTOME
+
+#Load module, activate the shell hook, and load environment
+module load miniconda/25.9
+eval "$(conda shell.bash hook)"
+conda activate trinity_env
+
+echo "Start transcript assembly statistic calculations"
+
+# Create new TPM matrix for filtered transcriptome
+#Parse the input files and extract matching IDs
+#Only retain lines if they are in the filtered FASTA file
+awk '
+NR==FNR {
+    if (/^>/) {
+        sub(/^>/, "")
+        ids[$1] = 1
+    }
+    next
+}
+FNR==1 || ($1 in ids)
+' ${OUTPUT_DIR}/entap_outfiles/final_results/transcriptome_entapContamRemoved.fasta \
+${TRINITY_DIR}/supertranscript_output/salmon.isoform.TPM.not_cross_norm \
+> ${OUTPUT_DIR}/entap_outfiles/final_results/transcriptome_entapContamRemoved.fasta_salmon.TPM.not_cross_norm
+
+# Calculate Ex50 statistics
+contig_ExN50_statistic.pl ${OUTPUT_DIR}/entap_outfiles/final_results/transcriptome_entapContamRemoved.fasta_salmon.TPM.not_cross_norm \
+${OUTPUT_DIR}/entap_outfiles/final_results/transcriptome_entapContamRemoved.fasta \
+| tee ${OUTPUT_DIR}/entap_outfiles/final_results/transcriptome_entapContamRemoved_ExN50.stats
+
+# Calculate N50 statistics
+TrinityStats.pl ${OUTPUT_DIR}/entap_outfiles/final_results/transcriptome_entapContamRemoved.fasta \
+> ${OUTPUT_DIR}/entap_outfiles/final_results/transcriptome_entapContamRemoved_N50.txt
+
+echo "Completed transcript assembly statistic calculations"
+
+echo "Ready to proceed to the next analytical step"
