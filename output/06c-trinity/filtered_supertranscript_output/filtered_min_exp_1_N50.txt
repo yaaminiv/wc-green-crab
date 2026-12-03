@@ -1,0 +1,40 @@
+
+
+################################
+## Counts of transcripts, etc.
+################################
+Total trinity 'genes':	79814
+Total trinity transcripts:	79814
+Percent GC: 42.65
+
+########################################
+Stats based on ALL transcript contigs:
+########################################
+
+	Contig N10: 4005
+	Contig N20: 2120
+	Contig N30: 1158
+	Contig N40: 719
+	Contig N50: 516
+
+	Median contig length: 296
+	Average contig: 476.85
+	Total assembled bases: 38059635
+
+
+#####################################################
+## Stats based on ONLY LONGEST ISOFORM per 'GENE':
+#####################################################
+
+	Contig N10: 4005
+	Contig N20: 2120
+	Contig N30: 1158
+	Contig N40: 719
+	Contig N50: 516
+
+	Median contig length: 296
+	Average contig: 476.85
+	Total assembled bases: 38059635
+
+
+
