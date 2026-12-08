@@ -20,13 +20,11 @@ getwd()
 
 # Install packages
 
-# Install packages
-
 ```{r packages, warning = FALSE, message = FALSE}
 # install.packages('tidyverse')
 # install.packages('vegan')
 # install.packages("BiocManager")
-# BiocManager::install("edgeR")
+BiocManager::install("edgeR")
 # BiocManager::install("mixOmics")
 # install.packages('broom')
 # install.packages('RColorBrewer')
@@ -120,6 +118,17 @@ head(transCountMatrix) #Confirm dataframe creation
 
 # Initial PCA
 
+```{bash}
+mkdir PCA
+mkdir PCA/figures
+```
+
+```{r}
+plotColors <- c(brewer.pal(9, "Reds")[7],
+                brewer.pal(9, "Greys")[7],
+                brewer.pal(9, "Blues")[7]) #Create color scheme
+```
+
 The first thing I want to do is plot a PCA of all samples by temperature and time. This will allow me to determine if there are any putative outliers I should remove prior to the differential expression analysis with `edgeR`.
 
 ```{r}
@@ -136,7 +145,7 @@ ordiMonteRandTest
 ```
 
 ```{r}
-pcaPlot1 <- autoplot(scaled.pca.T, data = transMetabData, x = 1, y = 2,
+pcaPlot1 <- autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2,
                      size = 3, alpha = 0.8, colour = "treatment", shape = "treatment", 
                      frame = TRUE, frame.colour = "treatment", loadings = FALSE) +
   scale_color_manual(values = c(plotColors[3], plotColors[2], plotColors[1]),
@@ -154,19 +163,53 @@ pcaPlot1
 ggsave("PCA/figures/all-data-PCA-treatment.pdf", height = 8.5, width = 11)
 ```
 
+```{r}
+pcaPlot4 <- autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2,
+                     size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
+                     frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
+  scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+                                plotColors[2],
+                                "salmon4", "salmon2", "firebrick1", plotColors[1]),
+                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                                "15ºC / Day 0",
+                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                     name = "Treatment") +
+  scale_fill_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+                                plotColors[2],
+                                "salmon4", "salmon2", "firebrick1", plotColors[1]),
+                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                                "15ºC / Day 0",
+                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                     name = "Treatment") +
+  scale_shape_manual(values = c(1, 2, 0, 5,
+                                4,
+                                1, 2, 0, 5),
+                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                                "15ºC / Day 0",
+                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                     name = "Treatment") +
+  theme_classic(base_size = 15) + theme(legend.position = "right",
+                                        plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each day. Do not include loadings. Manually define color, fill, and shapes.
+pcaPlot4
+ggsave("PCA/figures/all-data-PCA-temperatureDay.pdf", height = 8.5, width = 11)
+```
 
-# DON'T LOOK BELOW THIS CODE IN PROGRESS #
+# Outlier removal
 
-# making DGEList object
+Looks like I have two outliers: 
+
+## Revised PCA
+
+# Differentially expressed gene identification
+
+I will use the package `edgeR` to identify genes that are differentially expressed across temperature and time. 
 
 ```{r}
 y <- DGEList(counts = counts_data, group = groups) #function from the edgeR package that stores the count matrix, group labels, total reads per sample, normalization factors. "counts = counts_data" tells edgeR that they are the raw gene counts. "group = groups" tells edgeR which samples belong to which group.
-
 ```
 
+## Filter and normlaize genes
 
-# filtering and normalization
-* This filters out lowly expressed genes
 ```{r}
 keep <- filterByExpr(y) #filters out genes with very low expression 
 table(keep) # 48,616 genes were kept
@@ -175,14 +218,14 @@ y_filtered <- y[keep, , keep.lib.sizes=FALSE] #tells edgeR to get rid of the gen
 y_normalization <- calcNormFactors(y_filtered) #normalizes the dataset so that it can be compared. 
 ```
 
-# creating design matrix
+## Create design matrix
 
 ```{r}
 design <- model.matrix(~ 0 + groups) #creates a table that tells edgeR which samples belong to which experimental group. The "0" tells Rstudio to give each group its own column. Tells us what samples belong to what groups for differnetial analysis. 
 colnames(design) <- levels(groups) #renames the columns to be the same as the group names "G5..." 
 ```
 
-# fitting model 
+## Fit DEG identification model
 
 ```{r}
 y_estimateDisp <- estimateDisp(y_normalization, design, robust=TRUE) #compares the difference in gene expression between the same samples.robust = TRUE keeps outliers from making a huge impact on gene expression differences.  
@@ -190,10 +233,7 @@ y_estimateDisp <- estimateDisp(y_normalization, design, robust=TRUE) #compares t
 fit <- glmQLFit(y_estimateDisp, design, robust=TRUE) #estimates how gene expression changes between the treatment groups while tracking biological variation.
 ```
 
-
-
-
-# comparing 25C and 5C treatments
+## Identify DEGs for each contrast
 
 ```{r}
 my.contrasts_25vs5 <- makeContrasts(Group25_vs_5 = G25 - G5, levels = design) 
@@ -205,9 +245,6 @@ nrow(filtered_25vs5) # 29,272 DEGs
 # Comparing the expressed genes in treatments 25ºC and 5ºC. Displays the top 10 expressed genes as well as the ones that are significant (P<0.05)   
 ```
 
-
-# Logfold change > 2 on 25ºC and 5ºC treatments
-
 ```{r}
 my.contrasts_25vs5 <- makeContrasts(Group25_vs_5 = G25 - G5, levels = design) 
 qlf_25_vs_5 <- glmQLFTest(fit, contrast=my.contrasts_25vs5[,"Group25_vs_5"])
@@ -218,63 +255,8 @@ nrow(filtered_25vs5)
 #only kept the genes that had a huge difference between the control group. logfold change of 2 keeps the ones that are twice as high or low compared to the control. Kept 1785 genes. 
 ```
 
-# making the PCA (Principal Component Analysis)
-```{r}
-logCPM <- cpm(y, log = TRUE) #Converts the raw RNA-seq read counts into log Counts Per Million (logCPM) to normalize it.
+# DON'T LOOK BELOW THIS CODE IN PROGRESS #
 
-pca_results <- prcomp(t(logCPM), scale. = TRUE) #Principal Component Analysis (PCA) which looks at all genes simultaneously and determines the combination of genes that show differences between samples.
-
-pca_data <- data.frame(
-  Sample = rownames(pca_results$x),
-  PC1 = pca_results$x[, 1],
-  PC2 = pca_results$x[, 2],
-  Group = groups #creates a new table containing the information needed to make a PCA plot (2-D scatter plot of large datasets)
-)
-
-pca_var <- pca_results$sdev^2
-pca_var_perc <- round(pca_var / sum(pca_var) * 100, 1) #Tells you the percent variation of gene expression for each PCA.
-```
-
-
-
-#Outlier Identification
-The PCA graph has an outlier in the 5ºC treatment which is making the graph harder to read. I have good reason to take out the outlier since it does not fall within the confidence intervals of 95%. 
-
-
-```{r}
-which(colnames(counts_data) == "5-010")  
-groups
-#tells me what column the outlier is in; making sure that it is in the correct position in the group
-```
-```{r}
-colnames(counts_data) #Tells me the column names
-```
-```{r}
-which(colnames(counts_data) == "5-010") #trying to find the column with this name 
-```
-
-
-
-```{r}
-pca_data[pca_data$Sample == "5-010", ]
-logCPM <- cpm(y, log = TRUE)
-which(colnames(y) == "5-010")
-colnames(y)[57]
-#finding the exact column with the outlier in the PCA data frame and what the name of the column is. 
-```
-
-#Removing Outlier sample 5-010
-```{r}
-y <- y[, colnames(y) != "5-010"]
-groups <- groups[colnames(y)]
-colnames(y)
-```
-
-
-```{r}
-"5-010" %in% colnames(y)
-#making sure that the column was removed. 
-```
 
 # Temperature PCA 
 
