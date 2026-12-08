@@ -129,7 +129,7 @@ summary(scaled.pca.temp.time) #Standard deviations for each PC
 
 ```{r PCA interpretation}
 pca.eigenval(scaled.pca.temp.time) #Eigenvalues greater than the broken-stick expectation are considered to explain a statistically significance proportion of the variance in the original dataset. PC3 and PC4 eigenvalue > BSV
-ordiMonteRandTest <- ordi.monte(transMetabData[-c(1:13)], ord = "pca", dim = 6, plot = FALSE) #Conduct monte carlo randomization test using 1000 random permutations of the input data.
+ordiMonteRandTest <- ordi.monte(transCountMatrix[-c(1:4)], ord = "pca", dim = 6, plot = FALSE) #Conduct monte carlo randomization test using 1000 random permutations of the input data.
 ordiMonteRandTest
 
 #All of these PCs are significant! Will move forward with PC1-2
