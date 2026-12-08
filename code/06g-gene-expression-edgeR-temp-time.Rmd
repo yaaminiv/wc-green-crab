@@ -104,7 +104,12 @@ crabMetadata <- read.csv("../../metadata/metabolomics-sample-list.csv", header =
   dplyr::select(-date) %>% #Remove data column
   mutate(., treatment = case_when(treatment == "5C" ~ "05C",
                                   treatment != "5C" ~ treatment)) %>% #Modify treatment such that 05C will come before 15C alpha-numerically
-  mutate(., treatment_day = paste(treatment, day, sep = "_")) #Create a treatment_day column
+  mutate(., treatment_day = paste(treatment, day, sep = "_")) %>% #Create a treatment_day column
+  left_join(x = ., #Join with demographic metadata
+            y = (read.csv("../../metadata/crab-metadata.csv", header = TRUE) %>% #Import demographic metadata
+                   dplyr::select(ID, sex, integument.color, carapace.width, weight) %>% #Select relevant columns
+                   dplyr::rename(crab.ID = "ID")), #Rename crab.ID column
+            by = "crab.ID") #Join by crab.ID
 head(crabMetadata) #Confirm import and formatting
 ```
 
@@ -132,16 +137,8 @@ plotColors <- c(brewer.pal(9, "Reds")[7],
 The first thing I want to do is plot a PCA of all samples by temperature and time. This will allow me to determine if there are any putative outliers I should remove prior to the differential expression analysis with `edgeR`.
 
 ```{r}
-scaled.pca.temp.time <- prcomp(transCountMatrix[-c(1:4)], scale = TRUE, center = TRUE) #Use prcomp to perform a centered and scaled PCA calculation
+scaled.pca.temp.time <- prcomp(transCountMatrix[-c(1:8)], scale = TRUE, center = TRUE) #Use prcomp to perform a centered and scaled PCA calculation
 summary(scaled.pca.temp.time) #Standard deviations for each PC
-```
-
-```{r PCA interpretation}
-pca.eigenval(scaled.pca.temp.time) #Eigenvalues greater than the broken-stick expectation are considered to explain a statistically significance proportion of the variance in the original dataset. PC3 and PC4 eigenvalue > BSV
-ordiMonteRandTest <- ordi.monte(transCountMatrix[-c(1:4)], ord = "pca", dim = 6, plot = FALSE) #Conduct monte carlo randomization test using 1000 random permutations of the input data.
-ordiMonteRandTest
-
-#All of these PCs are significant! Will move forward with PC1-2
 ```
 
 ```{r}
@@ -175,12 +172,12 @@ pcaPlot4 <- autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2
                                 "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
                      name = "Treatment") +
   scale_fill_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-                                plotColors[2],
-                                "salmon4", "salmon2", "firebrick1", plotColors[1]),
-                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
-                                "15ºC / Day 0",
-                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
-                     name = "Treatment") +
+                               plotColors[2],
+                               "salmon4", "salmon2", "firebrick1", plotColors[1]),
+                    labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                               "15ºC / Day 0",
+                               "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                    name = "Treatment") +
   scale_shape_manual(values = c(1, 2, 0, 5,
                                 4,
                                 1, 2, 0, 5),
@@ -194,11 +191,138 @@ pcaPlot4
 ggsave("PCA/figures/all-data-PCA-temperatureDay.pdf", height = 8.5, width = 11)
 ```
 
+```{r}
+autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2,
+         size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
+         frame = TRUE, frame.colour = "treatment_day", label = TRUE, loadings = FALSE) +
+  scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+                                plotColors[2],
+                                "salmon4", "salmon2", "firebrick1", plotColors[1]),
+                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                                "15ºC / Day 0",
+                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                     name = "Treatment") +
+  scale_fill_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+                               plotColors[2],
+                               "salmon4", "salmon2", "firebrick1", plotColors[1]),
+                    labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                               "15ºC / Day 0",
+                               "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                    name = "Treatment") +
+  scale_shape_manual(values = c(1, 2, 0, 5,
+                                4,
+                                1, 2, 0, 5),
+                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                                "15ºC / Day 0",
+                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                     name = "Treatment") +
+  theme_classic(base_size = 15) + theme(legend.position = "right",
+                                        plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each day. Do not include loadings. Manually define color, fill, and shapes.
+```
+
+Samples 15 and 84 in the `crabMetadata` dataframe are the outliers.
+
 # Outlier removal
 
-Looks like I have two outliers: 
+## Outlier investigation
+
+Looks like I have two outliers. Based on the PCA, they are far enough from the other samples that I think I have grounds to remove them, but I want to determine if there are any other reasons to remove these samples, either biologically or based on sequencing information.
+
+```{r}
+crabMetadata %>% #Take crab metadata
+  slice(., c(15, 84)) #Select rows 15 and 84 using slice
+
+# Samples 25-051 and 5-135 are the outliers. They are both yellow females, but I don't think this is the reason why their transcriptomes are different than the others, as there are surely other yellow females still included in the dataset. 25-051 is on the smaller side, but it is not the smallest crab, nor are the two crabs similarly light weights.
+```
+
+Based on the [MultiQC report](https://github.com/yaaminiv/wc-green-crab/blob/main/output/06b-trimgalore/trim-illumina-polyA/multiqc_report.html) 5-0135 had poor sequencing outcomes, with only 17.3 M sequences compared to other samples that had at least 30 M sequences. Interestingly, 25-051 had 51.6 M sequences, so they both didn't have poor sequencing outcomes. I don't see any sequencing or demographic reason to remove 25-051, but the fact that it was so separate from the other samples on the PCA is potential evidence for removal.
+
+## Remove outliers
+
+```{r}
+transCountMatrixOutRem <- transCountMatrix %>% #Count matrix
+  filter(., crab.ID != "25-051" & crab.ID != "5-135") #Remove outliers from the dataset
+head(transCountMatrixOutRem) #Confirm outlier removal
+```
 
 ## Revised PCA
+
+```{r}
+scaled.pca.temp.time.outRem <- prcomp(transCountMatrixOutRem[-c(1:8)], center = TRUE) #Use prcomp to perform a centered PCA calculation. Was unable to rescale.
+summary(scaled.pca.temp.time.outRem) #Standard deviations for each PC
+```
+
+```{r}
+pcaPlot4OutRem <- autoplot(scaled.pca.temp.time.outRem, data = (transCountMatrix %>% filter(., crab.ID != "25-051" & crab.ID != "5-135")), x = 1, y = 2,
+                     size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
+                     frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
+  scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+                                plotColors[2],
+                                "salmon4", "salmon2", "firebrick1", plotColors[1]),
+                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                                "15ºC / Day 0",
+                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                     name = "Treatment") +
+  scale_fill_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+                               plotColors[2],
+                               "salmon4", "salmon2", "firebrick1", plotColors[1]),
+                    labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                               "15ºC / Day 0",
+                               "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                    name = "Treatment") +
+  scale_shape_manual(values = c(1, 2, 0, 5,
+                                4,
+                                1, 2, 0, 5),
+                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                                "15ºC / Day 0",
+                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                     name = "Treatment") +
+  theme_classic(base_size = 15) + theme(legend.position = "right",
+                                        plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each day. Do not include loadings. Manually define color, fill, and shapes.
+pcaPlot4OutRem
+ggsave("PCA/figures/outliers-removed-PCA-temperatureDay.pdf", height = 8.5, width = 11)
+```
+```{r}
+scaled.pca.temp.time.outRem.noDay0 <- prcomp(transCountMatrixOutRem[-c(1:18),-c(1:8)], center = TRUE) #Use prcomp to perform a centered PCA calculation. Was unable to rescale.
+summary(scaled.pca.temp.time.outRem.noDay0) #Standard deviations for each PC
+```
+
+```{r}
+pcaPlot4OutRemNoDay0 <- autoplot(scaled.pca.temp.time.outRem.noDay0, 
+                           data = (transCountMatrixOutRem %>% 
+                                     filter(., day != "0")), 
+                           x = 1, y = 2,
+                     size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
+                     frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
+  # scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+  #                               "salmon4", "salmon2", "firebrick1", plotColors[1]),
+  #                    labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+  #                               "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+  #                    name = "Treatment") +
+  # scale_fill_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+  #                              "salmon4", "salmon2", "firebrick1", plotColors[1]),
+  #                   labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+  #                              "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+  #                   name = "Treatment") +
+  # scale_shape_manual(values = c(1, 2, 0, 5,
+  #                               1, 2, 0, 5),
+  #                    labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+  #                               "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+  #                    name = "Treatment") +
+  theme_classic(base_size = 15) + theme(legend.position = "right",
+                                        plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each day. Do not include loadings. Manually define color, fill, and shapes.
+pcaPlot4OutRemNoDay0
+# ggsave("PCA/figures/outliers-removed-PCA-temperatureDay-no-day0.pdf", height = 8.5, width = 11)
+```
+
+```{r}
+
+```
+
+
+# DON'T LOOK BELOW THIS CODE IN PROGRESS #
+
+
 
 # Differentially expressed gene identification
 
@@ -254,55 +378,3 @@ filtered_25vs5 <- subset(results_25vs5, FDR < 0.05 & abs(logFC) >=2)
 nrow(filtered_25vs5)
 #only kept the genes that had a huge difference between the control group. logfold change of 2 keeps the ones that are twice as high or low compared to the control. Kept 1785 genes. 
 ```
-
-# DON'T LOOK BELOW THIS CODE IN PROGRESS #
-
-
-# Temperature PCA 
-
-
-```{r}
-ggplot(pca_data, aes(PC1, PC2, group = Group, color = Group)) +
-  geom_label(aes(label = Sample), position = position_jitter(width = 10, height = 10)) +
-  # geom_point(size=1.5,
-  #            position = position_jitter(width = 10, height = 10)) + #making a ggplot 
-  stat_ellipse() + #Add 95% confidence interval ellipses around data 
-  xlab(paste0("PC1: ",pca_var_perc[1],"% variance")) + #Labels the x-axis with the PC1 % values.
-  ylab(paste0("PC2: ",pca_var_perc[2],"% variance")) + #labels the y-axis with PC2 % values 
-  coord_fixed() +
-  #makes sure that distance on the plot is equal and the plot is not compressed or stretched.
-  
-  scale_color_manual(values = c( "#969696", "#CB181D", "#2171B5"), #color coordinator 
-                     name = "Temperature (ºC)", #names the legend "temperature"
-                     labels = c("15", "25", "5")) + #The different colors coordinate with the three temperatures. 
-  # scale_shape_manual(values = c(17, 16, 15), 
-  #                    name = "Temperature (ºC)", 
-  #                    labels = c("15", "25", "5")) + #picks different shapes for the three treatment data points. 
-  theme_classic() + theme(legend.position = "top") #this makes the background for the plot white. 
-
-ggsave("../output/06f-gene-expression/EdgeR_PCAcraball.pdf", width = 11, height = 8.5) #has Rstudio save the image in the designated location. 
-```
-
-#Temperature & Day PCA Plot
-
-```{r}
-ggplot(pca_data_day, aes(PC1, PC2, group = day, color = day, shape = treatment)) +
-  geom_point(size=1.5,
-             position = position_jitter(width = 10, height = 10)) + #making a ggplot 
-  stat_ellipse() + #Add 95% confidence interval ellipses around data 
-  xlab(paste0("PC1: ",pca_var_perc[1],"% variance")) + #Labels the x-axis with the PC1 % values.
-  ylab(paste0("PC2: ",pca_var_perc[2],"% variance")) + #labels the y-axis with PC2 % values 
-  coord_fixed() +
-  #makes sure that distance on the plot is equal and the plot is not compressed or stretched.
-  
-  scale_color_manual(values = c( "#969696", "#CB181D", "#2171B5", "orange", "purple"), #color coordinator
-                     name = "Day", #names the legend "temperature"
-                     labels = c("0", "1", "7", "21", "42")) + #The different colors coordinate with the three temperatures.
-  scale_shape_manual(values = c(17, 16, 15),
-                     name = "Temperature (ºC)",
-                     labels = c("15", "25", "5")) + #picks different shapes for the three treatment data points.
-  theme_classic() + theme(legend.position = "top") #this makes the background for the plot white. 
-
-ggsave("../output/06f-gene-expression/Day_temperature_PCA.pdf", width = 11, height = 8.5) #has Rstudio save the image in the designated location.
-```
-
