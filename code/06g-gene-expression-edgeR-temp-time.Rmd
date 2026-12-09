@@ -315,10 +315,8 @@ pcaPlot4OutRemNoDay0
 # ggsave("PCA/figures/outliers-removed-PCA-temperatureDay-no-day0.pdf", height = 8.5, width = 11)
 ```
 
-```{r}
-
-```
-
+- remove day 0 and make PCA
+- initial temp x time analysis --> figure out what to do with day 0 for the analysis...
 
 # DON'T LOOK BELOW THIS CODE IN PROGRESS #
 
