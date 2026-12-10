@@ -24,7 +24,7 @@ getwd()
 # install.packages('tidyverse')
 # install.packages('vegan')
 # install.packages("BiocManager")
-BiocManager::install("edgeR")
+# BiocManager::install("edgeR")
 # BiocManager::install("mixOmics")
 # install.packages('broom')
 # install.packages('RColorBrewer')
@@ -245,6 +245,15 @@ transCountMatrixOutRem <- transCountMatrix %>% #Count matrix
 head(transCountMatrixOutRem) #Confirm outlier removal
 ```
 
+I also want a version without outliers and without the day 0 samples.
+
+```{r}
+transCountMatrixOutRemNoDay0 <- transCountMatrixOutRem %>% #Count matrix without outliers
+  filter(., day != "0") #Remove day 0 samples
+head(transCountMatrixOutRemNoDay0) #Confirm day 0 removal
+```
+
+
 ## Revised PCA
 
 ```{r}
@@ -282,41 +291,38 @@ pcaPlot4OutRem <- autoplot(scaled.pca.temp.time.outRem, data = (transCountMatrix
 pcaPlot4OutRem
 ggsave("PCA/figures/outliers-removed-PCA-temperatureDay.pdf", height = 8.5, width = 11)
 ```
+
 ```{r}
-scaled.pca.temp.time.outRem.noDay0 <- prcomp(transCountMatrixOutRem[-c(1:18),-c(1:8)], center = TRUE) #Use prcomp to perform a centered PCA calculation. Was unable to rescale.
+scaled.pca.temp.time.outRem.noDay0 <- prcomp(transCountMatrixOutRemNoDay0[,-c(1:8)], center = TRUE) #Use prcomp to perform a centered PCA calculation. Was unable to rescale.
 summary(scaled.pca.temp.time.outRem.noDay0) #Standard deviations for each PC
 ```
 
 ```{r}
 pcaPlot4OutRemNoDay0 <- autoplot(scaled.pca.temp.time.outRem.noDay0, 
-                           data = (transCountMatrixOutRem %>% 
-                                     filter(., day != "0")), 
+                           data = transCountMatrixOutRemNoDay0, 
                            x = 1, y = 2,
                      size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
                      frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
-  # scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-  #                               "salmon4", "salmon2", "firebrick1", plotColors[1]),
-  #                    labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
-  #                               "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
-  #                    name = "Treatment") +
-  # scale_fill_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-  #                              "salmon4", "salmon2", "firebrick1", plotColors[1]),
-  #                   labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
-  #                              "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
-  #                   name = "Treatment") +
-  # scale_shape_manual(values = c(1, 2, 0, 5,
-  #                               1, 2, 0, 5),
-  #                    labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
-  #                               "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
-  #                    name = "Treatment") +
+  scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+                                "salmon4", "salmon2", "firebrick1", plotColors[1]),
+                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                     name = "Treatment") +
+  scale_fill_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+                               "salmon4", "salmon2", "firebrick1", plotColors[1]),
+                    labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                               "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                    name = "Treatment") +
+  scale_shape_manual(values = c(1, 2, 0, 5,
+                                1, 2, 0, 5),
+                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
+                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
+                     name = "Treatment") +
   theme_classic(base_size = 15) + theme(legend.position = "right",
                                         plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each day. Do not include loadings. Manually define color, fill, and shapes.
 pcaPlot4OutRemNoDay0
-# ggsave("PCA/figures/outliers-removed-PCA-temperatureDay-no-day0.pdf", height = 8.5, width = 11)
+ggsave("PCA/figures/outliers-removed-PCA-temperatureDay-no-day0.pdf", height = 8.5, width = 11)
 ```
-
-- remove day 0 and make PCA
-- initial temp x time analysis --> figure out what to do with day 0 for the analysis...
 
 # DON'T LOOK BELOW THIS CODE IN PROGRESS #
 
