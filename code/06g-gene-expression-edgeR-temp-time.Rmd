@@ -343,104 +343,121 @@ ordilabel(scores, cex = 0.5) # Label sample IDs
 
 After making the PCA of the filtered data above, it seems like 5-010 is the only putative outlier. 25-051 was removed from the dataset since it is a day 0/15ºC sample, and 5-135 no longer looks like a putative outlier.
 
-# CODE IN PROGRESS EBLOW HERE DON'T LOOK 
-
-Looks like I have two outliers. Based on the PCA, they are far enough from the other samples that I think I have grounds to remove them, but I want to determine if there are any other reasons to remove these samples, either biologically or based on sequencing information.
-
 ```{r}
-crabMetadata %>% #Take crab metadata
-  slice(., c(15, 84)) #Select rows 15 and 84 using slice
-
-# Samples 25-051 and 5-135 are the outliers. They are both yellow females, but I don't think this is the reason why their transcriptomes are different than the others, as there are surely other yellow females still included in the dataset. 25-051 is on the smaller side, but it is not the smallest crab, nor are the two crabs similarly light weights.
+crabMetadata.noDay0 %>% #Take crab metadata
+  filter(., crab.ID == "5-010") #Look at 5-010 information
 ```
 
-Based on the [MultiQC report](https://github.com/yaaminiv/wc-green-crab/blob/main/output/06b-trimgalore/trim-illumina-polyA/multiqc_report.html) 5-0135 had poor sequencing outcomes, with only 17.3 M sequences compared to other samples that had at least 30 M sequences. Interestingly, 25-051 had 51.6 M sequences, so they both didn't have poor sequencing outcomes. I don't see any sequencing or demographic reason to remove 25-051, but the fact that it was so separate from the other samples on the PCA is potential evidence for removal.
+5-010 is a smaller green female, but I don't think this is why the transcriptome is so different, as there are other small females included in this dataset. It is the only green female at this timepoint, but there are green males that don't come out as outliers. 
+
+Based on the [MultiQC report](https://github.com/yaaminiv/wc-green-crab/blob/main/output/06b-trimgalore/trim-illumina-polyA/multiqc_report.html) 5-010 didn't have a poor sequencing outcome, with its 33.0 M sequences on par with other samples and no other obvious flags. The fact that it was so separate from the other samples on the PCA is potential evidence for removal, even without any demographic or sequencing support.
 
 ## Remove outliers
 
 ```{r}
-transCountMatrixOutRem <- transCountMatrix %>% #Count matrix
-  filter(., crab.ID != "25-051" & crab.ID != "5-135") #Remove outliers from the dataset
-head(transCountMatrixOutRem) #Confirm outlier removal
+countMatrix.noDay0.outRem <- countMatrix.noDay0 %>% #Take count matrix without day 0 data
+  dplyr::select(., -c(`5-010`)) #Remove outlier
+head(countMatrix.noDay0.outRem) #Confirm creation of count matrix without outlier
+ncol(countMatrix.noDay0.outRem) #69 columns, 1 column is transcriptID
 ```
 
-I also want a version without outliers and without the day 0 samples.
+```{r}
+crabMetadata.noDay0.outRem <- crabMetadata.noDay0 %>% #Take metadata without day 0 data
+  filter(., crab.ID != "5-010") #Remove outlier
+head(crabMetadata.noDay0.outRem) #Confirm creation of metadata without outlier
+nrow(crabMetadata.noDay0.outRem) #68 samples
+```
 
 ```{r}
-transCountMatrixOutRemNoDay0 <- transCountMatrixOutRem %>% #Count matrix without outliers
-  filter(., day != "0") #Remove day 0 samples
-head(transCountMatrixOutRemNoDay0) #Confirm day 0 removal
+nrow(crabMetadata.noDay0.outRem) == (ncol(countMatrix.noDay0.outRem) -1) #Confirm that there are the same number of samples in the group information and count matrix
+```
+
+```{r}
+DGEList.noDay0.outRem <- DGEList(counts = countMatrix.noDay0.outRem, 
+                                 group = crabMetadata.noDay0.outRem$treatment_day, 
+                                 remove.zeros = TRUE) #Create DGE list without outlier sample
+DGEList.noDay0.outRem #Confirm DGE list creation. 954 rows with all zeros removed.
+```
+
+```{r}
+keep <- filterByExpr(DGEList.noDay0.outRem) #Keep rows that have "worthwhile" counts in a minimum number of samples (smallest group size = 6). Defaults: min.count = 10, min.total.count = 15, large.n = 10, min.prop = 0.7 
+table(keep) #9,257 genes were kept
+```
+
+```{r}
+DGEList.noDay0.outRem.filtered <- DGEList.noDay0.outRem[keep, keep.lib.sizes = FALSE] #Remove genes with low expression based on information in keep. Update the library size based on the genes that are left in the dataset (keep.lib.sizes = FALSE). 
+DGEList.noDay0.outRem.filtered <- normLibSizes(DGEList.noDay0.outRem.filtered) #Calculate scaling factors to convert raw library size into normalized effective library size
+```
+
+## Re-check negative binomial distribution for raw data
+
+```{r}
+DGEList.noDay0.outRem.filtered.log <- cpm(DGEList.noDay0.outRem.filtered, log = TRUE, prior.count = 2) #Calculate logCPM. Add 2 to each observation to avoid taking the log of zero.
+
+#Plot distribution of filtered logCPM values
+
+ggplot(data = data.frame(rowMeans(DGEList.noDay0.outRem.filtered.log)), 
+       aes(x = rowMeans.DGEList.noDay0.outRem.filtered.log.) ) +
+  geom_histogram(fill = "grey") +
+  labs(y = "Density", x = "Filtered read counts (logCPM)",
+       title = "Distribution of normalized, filtered read counts") +
+  theme_classic()
+
+#Raw data follows a strong negative binomial distribution!
 ```
 
 ## Revised PCA
 
+Now that I have fewer genes, I want re-visualize the data using a PCA. While I am technically adapting code for a PCoA using euclidean distances, that by definition is a PCA, so I'm just making yet another PCA.
+
 ```{r}
-scaled.pca.temp.time.outRem <- prcomp(transCountMatrixOutRem[-c(1:8)], center = TRUE) #Use prcomp to perform a centered PCA calculation. Was unable to rescale.
-summary(scaled.pca.temp.time.outRem) #Standard deviations for each PC
+dds.pcoa = pcoa(vegdist(t(DGEList.noDay0.outRem.filtered.log),
+                          method = "euclidean") / 1000) #Export PCoA loadings
+scores <- dds.pcoa$vectors # Create df of MDS vector loading
+percent <- dds.pcoa$values$Eigenvalues # Calculate % variation explained by each eigenvector
+cumulative_percent_variance <- (percent / sum( percent)) * 100 #Calculate cumulative percent variation
 ```
 
 ```{r}
-pcaPlot.outRem <- autoplot(scaled.pca.temp.time.outRem, data = (transCountMatrix %>% filter(., crab.ID != "25-051" & crab.ID != "5-135")), x = 1, y = 2,
-                           size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
-                           frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
-  scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-                                plotColors[2],
-                                "salmon4", "salmon2", "firebrick1", plotColors[1]),
-                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
-                                "15ºC / Day 0",
-                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
-                     name = "Treatment") +
-  scale_fill_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-                               plotColors[2],
-                               "salmon4", "salmon2", "firebrick1", plotColors[1]),
-                    labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
-                               "15ºC / Day 0",
-                               "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
-                    name = "Treatment") +
-  scale_shape_manual(values = c(1, 2, 0, 5,
-                                4,
-                                1, 2, 0, 5),
-                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
-                                "15ºC / Day 0",
-                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
-                     name = "Treatment") +
-  theme_classic(base_size = 15) + theme(legend.position = "right",
-                                        plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each day. Do not include loadings. Manually define color, fill, and shapes.
-pcaPlot.outRem
-ggsave("PCA/figures/outliers-removed-PCA-temperatureDay.pdf", height = 8.5, width = 11)
+## Plot pcoa loadings of each sample, grouped by temperature and time
+# pdf("PCA/figures/filtered-data-outlier-removed-PCA-temperatureDay.pdf", width = 11, height = 8.5)
+
+par(mfrow = c(1, 1))
+plot(
+  scores[, 1],
+  scores[, 2],
+  cex = .5,
+  cex.axis = 1,
+  cex.lab = 1.25,
+  xlab = paste("PC1, ", round(cumulative_percent_variance[1], 2), "%"),
+  ylab = paste("PC2, ", round(cumulative_percent_variance[2], 2), "%")
+  )
+
+# Add visual groupings to pcoa plot
+ordihull(
+  scores,
+  as.factor(crabMetadata.noDay0.outRem$treatment_day),
+  border = NULL,
+  lty = 2,
+  lwd = .5,
+  label = F,
+  col =  c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+           "salmon4", "salmon2", "firebrick1", plotColors[1]),
+  draw = "polygon",
+  alpha = 100,
+  cex = .5
+  )
+
+ordispider(scores, as.factor(crabMetadata.noDay0.outRem$treatment_day), label = F) # Vectors connecting samples in same pCO2 x time group
+# ordilabel(scores, cex = 0.5) # Label sample IDs
+
+# dev.off()
 ```
 
-```{r}
-scaled.pca.temp.time.outRem.noDay0 <- prcomp(transCountMatrixOutRemNoDay0[,-c(1:8)], center = TRUE) #Use prcomp to perform a centered PCA calculation. Was unable to rescale.
-summary(scaled.pca.temp.time.outRem.noDay0) #Standard deviations for each PC
-```
+Interestingly, there are not large differences in the transcriptome across temperature and time, even after filtering and outlier removal.
 
-```{r}
-pcaPlot.outRem.noDay0 <- autoplot(scaled.pca.temp.time.outRem.noDay0, 
-                                 data = transCountMatrixOutRemNoDay0, 
-                                 x = 1, y = 2,
-                                 size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
-                                 frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
-  scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-                                "salmon4", "salmon2", "firebrick1", plotColors[1]),
-                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
-                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
-                     name = "Treatment") +
-  scale_fill_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-                               "salmon4", "salmon2", "firebrick1", plotColors[1]),
-                    labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
-                               "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
-                    name = "Treatment") +
-  scale_shape_manual(values = c(1, 2, 0, 5,
-                                1, 2, 0, 5),
-                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
-                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
-                     name = "Treatment") +
-  theme_classic(base_size = 15) + theme(legend.position = "right",
-                                        plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each day. Do not include loadings. Manually define color, fill, and shapes.
-pcaPlot.outRem.noDay0
-ggsave("PCA/figures/outliers-removed-PCA-temperatureDay-no-day0.pdf", height = 8.5, width = 11)
-```
+
+
 
 # Differential gene expression analysis
 
