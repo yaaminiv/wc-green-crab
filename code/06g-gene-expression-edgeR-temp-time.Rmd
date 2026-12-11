@@ -389,7 +389,7 @@ DGEList.noDay0.outRem.filtered <- DGEList.noDay0.outRem[keep, keep.lib.sizes = F
 DGEList.noDay0.outRem.filtered <- normLibSizes(DGEList.noDay0.outRem.filtered) #Calculate scaling factors to convert raw library size into normalized effective library size
 ```
 
-## Re-check negative binomial distribution for raw data
+### Re-check negative binomial distribution for raw data
 
 ```{r}
 DGEList.noDay0.outRem.filtered.log <- cpm(DGEList.noDay0.outRem.filtered, log = TRUE, prior.count = 2) #Calculate logCPM. Add 2 to each observation to avoid taking the log of zero.
@@ -406,9 +406,7 @@ ggplot(data = data.frame(rowMeans(DGEList.noDay0.outRem.filtered.log)),
 #Raw data follows a strong negative binomial distribution!
 ```
 
-## Revised PCA
-
-Now that I have fewer genes, I want re-visualize the data using a PCA. While I am technically adapting code for a PCoA using euclidean distances, that by definition is a PCA, so I'm just making yet another PCA.
+### Remake PCA without outlier
 
 ```{r}
 dds.pcoa = pcoa(vegdist(t(DGEList.noDay0.outRem.filtered.log),
