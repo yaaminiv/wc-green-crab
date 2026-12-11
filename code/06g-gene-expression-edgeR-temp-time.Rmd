@@ -5,7 +5,7 @@ date: '2026-12-08'
 output: html_document
 ---
 
-In this script, I will analyze RNA-Seq data from the West Coast Metabolomics Center (UC Davis). I will conduct an initial assessment of the data (PCA), identify differentially expressed genes, and understand pathways (WGCNA and ASCA).
+In this script, I will analyze RNA-Seq data from the West Coast Metabolomics Center (UC Davis). I will conduct an initial assessment of the data and identify differentially expressed genes. I am following methods from [the `edgeR` manual](https://www.bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf) and [MarineOmics page on fitting multifactorial models of differential expression](https://marineomics.github.io/FUN_01_DGE_comparison_v2.html) for DEG identification. After DEG identification, I will also understand broader patterns of gene expression (WGCNA and ASCA) and identify biological pathways impacted by temperature and time (`topGO` enrichment).
 
 # Set up R Markdown document
 
@@ -22,6 +22,7 @@ getwd()
 
 ```{r packages, warning = FALSE, message = FALSE}
 # install.packages('tidyverse')
+# install.packages("ape")
 # install.packages('vegan')
 # install.packages("BiocManager")
 # BiocManager::install("edgeR")
@@ -37,6 +38,7 @@ getwd()
 # install.packages("ggfortify")
 # install.packages("patchwork")
 library(tidyverse)
+library(ape)
 library(vegan)
 library(edgeR)
 library(mixOmics)
@@ -89,7 +91,6 @@ sessionInfo()
 ```{r}
 salmonCountMatrix <- read.delim("../06e-entap/final_results/transcriptome_entapContamRemoved.fasta_salmon.TPM.not_cross_norm", header = TRUE, check.names = FALSE) #Import count matrix from cleaned EnTAP data
 colnames(salmonCountMatrix)[1] <- "transcriptID" #Rename first column
-salmonCountMatrix <- column_to_rownames(salmonCountMatrix, var = "transcriptID") #Convert transcriptID column to rownames
 head(salmonCountMatrix) #Confirm import and formatting changes
 ```
 
@@ -115,6 +116,7 @@ head(crabMetadata) #Confirm import and formatting
 
 ```{r}
 transCountMatrix <- salmonCountMatrix %>% #Take count matrix
+  column_to_rownames(., var = "transcriptID") %>% #Convert transcriptID column to rownames
   t() %>% as.data.frame(.) %>% #Transpose and convert to a dataframe such that samples are rownames and transcripts are column names
   rownames_to_column(., var = "crab.ID") %>% #Convert rownames to crab.ID column
   right_join(x = crabMetadata, y = ., by = "crab.ID") #Join metadata with transposed count matrix, keeping only samples that have sequencing information
@@ -142,7 +144,7 @@ summary(scaled.pca.temp.time) #Standard deviations for each PC
 ```
 
 ```{r}
-pcaPlot1 <- autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2,
+pcaPlot.temp <- autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2,
                      size = 3, alpha = 0.8, colour = "treatment", shape = "treatment", 
                      frame = TRUE, frame.colour = "treatment", loadings = FALSE) +
   scale_color_manual(values = c(plotColors[3], plotColors[2], plotColors[1]),
@@ -156,12 +158,12 @@ pcaPlot1 <- autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2
                      name = "Temperature (ºC)") +
   theme_classic(base_size = 15) + theme(legend.position = "right",
                                         plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each treatment Do not include loadings. Manually define color, fill, and shapes.
-pcaPlot1
+pcaPlot.temp
 ggsave("PCA/figures/all-data-PCA-treatment.pdf", height = 8.5, width = 11)
 ```
 
 ```{r}
-pcaPlot4 <- autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2,
+pcaPlot.tempTime <- autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2,
                      size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
                      frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
   scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
@@ -187,7 +189,7 @@ pcaPlot4 <- autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2
                      name = "Treatment") +
   theme_classic(base_size = 15) + theme(legend.position = "right",
                                         plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each day. Do not include loadings. Manually define color, fill, and shapes.
-pcaPlot4
+pcaPlot.tempTime
 ggsave("PCA/figures/all-data-PCA-temperatureDay.pdf", height = 8.5, width = 11)
 ```
 
@@ -220,11 +222,128 @@ autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2,
                                         plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each day. Do not include loadings. Manually define color, fill, and shapes.
 ```
 
-Samples 15 and 84 in the `crabMetadata` dataframe are the outliers.
+Samples 15 and 84 in the `crabMetadata` dataframe are potential outliers, but I will determine if I should remove these samples after filtering.
 
-# Outlier removal
+# Filter data and visualize read counts
 
-## Outlier investigation
+## Remove day 0 information
+
+I want to do a temperature x time analysis, but the day 0 information doesn't fit cleanly in that kind of model since it's both day 0 and 15ºC. I'll remove this data for now and then find a way to incorporate it back in.
+
+```{r}
+countMatrix.noDay0 <- transCountMatrix %>% #Take transposed dataframe with metadata
+  filter(., day != "0") %>% #Remove day 0 data
+  dplyr::select(., -c(treatment:weight)) %>% #Remove demographic information
+  column_to_rownames(., var = "crab.ID") %>% #Convert crab ID column to rownames
+  t(.) %>% as.data.frame(.) %>% #Transpose and convert to a dataframe
+  rownames_to_column(., var = "transcriptID") #Convert rownames to transcriptID column
+head(countMatrix.noDay0) #Confirm creation of count matrix without day 0 data
+ncol(countMatrix.noDay0) #70 columns, 1 column is transcriptID
+```
+
+```{r}
+crabMetadata.noDay0 <- transCountMatrix %>% #Take transposed dataframe
+  filter(., day != "0") %>% #Remove day 0 data
+  dplyr::select(., crab.ID:weight)
+head(crabMetadata.noDay0) #Confirm creation of metadata without day 0 data
+nrow(crabMetadata.noDay0) #69 samples
+```
+```{r}
+nrow(crabMetadata.noDay0) == (ncol(countMatrix.noDay0) -1) #Confirm that there are the same number of samples in the group information and count matrix
+```
+
+```{r}
+DGEList.noDay0 <- DGEList(counts = countMatrix.noDay0, 
+                                 group = crabMetadata.noDay0$treatment_day, 
+                                 remove.zeros = TRUE) #Create DGE list. Use modified count matrix with no outliers nor day 0 samples. Group information comes from transposed dataframe. Remove transcripts where all counts are 0
+DGEList.noDay0 #Confirm DGE list creation. 872 rows with all zeros removed.
+```
+
+```{r}
+keep <- filterByExpr(DGEList.noDay0) #Keep rows that have "worthwhile" counts in a minimum number of samples (smallest group size = 6). Defaults: min.count = 10, min.total.count = 15, large.n = 10, min.prop = 0.7 
+table(keep) #9,383 genes were kept
+```
+
+```{r}
+DGEList.noDay0.filtered <- DGEList.noDay0[keep, keep.lib.sizes = FALSE] #Remove genes with low expression based on information in keep. Update the library size based on the genes that are left in the dataset (keep.lib.sizes = FALSE). 
+DGEList.noDay0.filtered <- normLibSizes(DGEList.noDay0.filtered) #Calculate scaling factors to convert raw library size into normalized effective library size
+```
+
+## Check negative binomial distribution for raw data
+
+```{r}
+DGEList.noDay0.filtered.log <- cpm(DGEList.noDay0.filtered, log = TRUE, prior.count = 2) #Calculate logCPM. Add 2 to each observation to avoid taking the log of zero.
+
+#Plot distribution of filtered logCPM values
+
+ggplot(data = data.frame(rowMeans(DGEList.noDay0.filtered.log)), 
+       aes(x = rowMeans.DGEList.noDay0.filtered.log.) ) +
+  geom_histogram(fill = "grey") +
+  labs(y = "Density", x = "Filtered read counts (logCPM)",
+       title = "Distribution of normalized, filtered read counts") +
+  theme_classic()
+
+#Raw data follows a strong negative binomial distribution!
+```
+
+## Revised PCA
+
+Now that I have fewer genes, I want re-visualize the data using a PCA. While I am technically adapting code for a PCoA using euclidean distances, that by definition is a PCA, so I'm just making yet another PCA.
+
+```{r}
+head(DGEList.noDay0.filtered.log)
+```
+
+```{r}
+dds.pcoa = pcoa(vegdist(t(DGEList.noDay0.filtered.log),
+                          method = "euclidean") / 1000) #Export PCoA loadings
+scores <- dds.pcoa$vectors # Create df of MDS vector loading
+percent <- dds.pcoa$values$Eigenvalues # Calculate % variation explained by each eigenvector
+cumulative_percent_variance <- (percent / sum( percent)) * 100 #Calculate cumulative percent variation
+```
+
+```{r}
+## Plot pcoa loadings of each sample, groouped by temperature and time
+
+# Prepare information for pcoa plot, then plot
+color <- c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+           "salmon4", "salmon2", "firebrick1", plotColors[1])
+
+par(mfrow = c(1, 1))
+plot(
+  scores[, 1],
+  scores[, 2],
+  cex = .5,
+  cex.axis = 1,
+  cex.lab = 1.25,
+  xlab = paste("PC1, ", round(cumulative_percent_variance[1], 2), "%"),
+  ylab = paste("PC2, ", round(cumulative_percent_variance[2], 2), "%")
+  )
+
+# Add visual groupings to pcoa plot
+ordihull(
+  scores,
+  as.factor(crabMetadata.noDay0$treatment_day),
+  border = NULL,
+  lty = 2,
+  lwd = .5,
+  label = F,
+  col = color,
+  draw = "polygon",
+  alpha = 100,
+  cex = .5
+  )
+
+ordispider(scores, as.factor(crabMetadata.noDay0$treatment_day), label = F) # Vectors connecting samples in same pCO2 x time group
+
+ordilabel(scores, cex = 0.5) # Label sample IDs
+```
+
+## Outlier investigation and removal
+
+After making the PCA of the filtered data above, it seems like 5-010 is the only putative outlier. 25-051 was removed from the dataset since it is a day 0/15ºC sample, and 5-135 no longer looks like a putative outlier.
+
+# CODE IN PROGRESS EBLOW HERE DON'T LOOK 
 
 Looks like I have two outliers. Based on the PCA, they are far enough from the other samples that I think I have grounds to remove them, but I want to determine if there are any other reasons to remove these samples, either biologically or based on sequencing information.
 
@@ -253,7 +372,6 @@ transCountMatrixOutRemNoDay0 <- transCountMatrixOutRem %>% #Count matrix without
 head(transCountMatrixOutRemNoDay0) #Confirm day 0 removal
 ```
 
-
 ## Revised PCA
 
 ```{r}
@@ -262,9 +380,9 @@ summary(scaled.pca.temp.time.outRem) #Standard deviations for each PC
 ```
 
 ```{r}
-pcaPlot4OutRem <- autoplot(scaled.pca.temp.time.outRem, data = (transCountMatrix %>% filter(., crab.ID != "25-051" & crab.ID != "5-135")), x = 1, y = 2,
-                     size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
-                     frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
+pcaPlot.outRem <- autoplot(scaled.pca.temp.time.outRem, data = (transCountMatrix %>% filter(., crab.ID != "25-051" & crab.ID != "5-135")), x = 1, y = 2,
+                           size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
+                           frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
   scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
                                 plotColors[2],
                                 "salmon4", "salmon2", "firebrick1", plotColors[1]),
@@ -288,7 +406,7 @@ pcaPlot4OutRem <- autoplot(scaled.pca.temp.time.outRem, data = (transCountMatrix
                      name = "Treatment") +
   theme_classic(base_size = 15) + theme(legend.position = "right",
                                         plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each day. Do not include loadings. Manually define color, fill, and shapes.
-pcaPlot4OutRem
+pcaPlot.outRem
 ggsave("PCA/figures/outliers-removed-PCA-temperatureDay.pdf", height = 8.5, width = 11)
 ```
 
@@ -298,11 +416,11 @@ summary(scaled.pca.temp.time.outRem.noDay0) #Standard deviations for each PC
 ```
 
 ```{r}
-pcaPlot4OutRemNoDay0 <- autoplot(scaled.pca.temp.time.outRem.noDay0, 
-                           data = transCountMatrixOutRemNoDay0, 
-                           x = 1, y = 2,
-                     size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
-                     frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
+pcaPlot.outRem.noDay0 <- autoplot(scaled.pca.temp.time.outRem.noDay0, 
+                                 data = transCountMatrixOutRemNoDay0, 
+                                 x = 1, y = 2,
+                                 size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
+                                 frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
   scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
                                 "salmon4", "salmon2", "firebrick1", plotColors[1]),
                      labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
@@ -320,31 +438,11 @@ pcaPlot4OutRemNoDay0 <- autoplot(scaled.pca.temp.time.outRem.noDay0,
                      name = "Treatment") +
   theme_classic(base_size = 15) + theme(legend.position = "right",
                                         plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each day. Do not include loadings. Manually define color, fill, and shapes.
-pcaPlot4OutRemNoDay0
+pcaPlot.outRem.noDay0
 ggsave("PCA/figures/outliers-removed-PCA-temperatureDay-no-day0.pdf", height = 8.5, width = 11)
 ```
 
-# DON'T LOOK BELOW THIS CODE IN PROGRESS #
-
-
-
-# Differentially expressed gene identification
-
-I will use the package `edgeR` to identify genes that are differentially expressed across temperature and time. 
-
-```{r}
-y <- DGEList(counts = counts_data, group = groups) #function from the edgeR package that stores the count matrix, group labels, total reads per sample, normalization factors. "counts = counts_data" tells edgeR that they are the raw gene counts. "group = groups" tells edgeR which samples belong to which group.
-```
-
-## Filter and normlaize genes
-
-```{r}
-keep <- filterByExpr(y) #filters out genes with very low expression 
-table(keep) # 48,616 genes were kept
-y_filtered <- y[keep, , keep.lib.sizes=FALSE] #tells edgeR to get rid of the genes that are lowly expressed (FALSE). lib.sizes tells edgeR to update the library size based on the genes that are left in the dataset. 
-
-y_normalization <- calcNormFactors(y_filtered) #normalizes the dataset so that it can be compared. 
-```
+# Differential gene expression analysis
 
 ## Create design matrix
 
