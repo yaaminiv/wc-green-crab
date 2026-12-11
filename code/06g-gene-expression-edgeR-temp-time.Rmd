@@ -454,10 +454,21 @@ ordispider(scores, as.factor(crabMetadata.noDay0.outRem$treatment_day), label = 
 # dev.off()
 ```
 
+<<<<<<< Updated upstream
 Interestingly, there are not large differences in the transcriptome across temperature and time, even after filtering and outlier removal.
 
 
 
+=======
+<<<<<<< HEAD
+Interestingly, there are not large differences in the transcriptome across temperature and time, even after filtering and outlier removal. My next step is to identify differentially expressed genes!
+=======
+Interestingly, there are not large differences in the transcriptome across temperature and time, even after filtering and outlier removal.
+
+
+
+>>>>>>> f000b52b1e8fb4aaff9c63ae4784379b4a5a7f2b
+>>>>>>> Stashed changes
 
 # Differential gene expression analysis
 
