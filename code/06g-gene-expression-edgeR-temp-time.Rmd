@@ -65,6 +65,7 @@ pak::pkg_install(c(
 )) # Install ALASCA and map log4r to the latest cached version on CRAN
 library(ALASCA)
 ```
+
 ```{r}
 # Fix conflicts in fmt_current_time between different versions of R and ALASCA
 # Code drafted with Gemini assistance
@@ -133,7 +134,12 @@ mkdir PCA/figures
 ```{r}
 plotColors <- c(brewer.pal(9, "Reds")[7],
                 brewer.pal(9, "Greys")[7],
-                brewer.pal(9, "Blues")[7]) #Create color scheme
+                brewer.pal(9, "Blues")[7]) #Create color scheme (temperature only)
+plotColors2 <- c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+                 plotColors[2],
+                 "salmon4", "salmon2", "firebrick1", plotColors[1]) #Create color scheme (temperature x all time points)
+plotColors3 <- c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
+                 "salmon4", "salmon2", "firebrick1", plotColors[1]) #Create color scheme (temperature x time - time 0)
 ```
 
 The first thing I want to do is plot a PCA of all samples by temperature and time. This will allow me to determine if there are any putative outliers I should remove prior to the differential expression analysis with `edgeR`.
@@ -145,8 +151,8 @@ summary(scaled.pca.temp.time) #Standard deviations for each PC
 
 ```{r}
 pcaPlot.temp <- autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2,
-                     size = 3, alpha = 0.8, colour = "treatment", shape = "treatment", 
-                     frame = TRUE, frame.colour = "treatment", loadings = FALSE) +
+                         size = 3, alpha = 0.8, colour = "treatment", shape = "treatment", 
+                         frame = TRUE, frame.colour = "treatment", loadings = FALSE) +
   scale_color_manual(values = c(plotColors[3], plotColors[2], plotColors[1]),
                      labels = c("5", "15", "25"),
                      name = "Temperature (ºC)") +
@@ -164,18 +170,14 @@ ggsave("PCA/figures/all-data-PCA-treatment.pdf", height = 8.5, width = 11)
 
 ```{r}
 pcaPlot.tempTime <- autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2,
-                     size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
-                     frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
-  scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-                                plotColors[2],
-                                "salmon4", "salmon2", "firebrick1", plotColors[1]),
+                             size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
+                             frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
+  scale_color_manual(values = plotColors2,
                      labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
                                 "15ºC / Day 0",
                                 "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
                      name = "Treatment") +
-  scale_fill_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-                               plotColors[2],
-                               "salmon4", "salmon2", "firebrick1", plotColors[1]),
+  scale_fill_manual(values = plotColors2,
                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
                                "15ºC / Day 0",
                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
@@ -197,16 +199,12 @@ ggsave("PCA/figures/all-data-PCA-temperatureDay.pdf", height = 8.5, width = 11)
 autoplot(scaled.pca.temp.time, data = transCountMatrix, x = 1, y = 2,
          size = 4, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
          frame = TRUE, frame.colour = "treatment_day", label = TRUE, loadings = FALSE) +
-  scale_color_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-                                plotColors[2],
-                                "salmon4", "salmon2", "firebrick1", plotColors[1]),
+  scale_color_manual(values = plotColors2,
                      labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
                                 "15ºC / Day 0",
                                 "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
                      name = "Treatment") +
-  scale_fill_manual(values = c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-                               plotColors[2],
-                               "salmon4", "salmon2", "firebrick1", plotColors[1]),
+  scale_fill_manual(values = plotColors2,
                     labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
                                "15ºC / Day 0",
                                "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
@@ -236,6 +234,7 @@ countMatrix.noDay0 <- transCountMatrix %>% #Take transposed dataframe with metad
   dplyr::select(., -c(treatment:weight)) %>% #Remove demographic information
   column_to_rownames(., var = "crab.ID") %>% #Convert crab ID column to rownames
   t(.) %>% as.data.frame(.) %>% #Transpose and convert to a dataframe
+  round %>% #Round to fit a negative binomial distribution
   rownames_to_column(., var = "transcriptID") #Convert rownames to transcriptID column
 head(countMatrix.noDay0) #Confirm creation of count matrix without day 0 data
 ncol(countMatrix.noDay0) #70 columns, 1 column is transcriptID
@@ -248,20 +247,21 @@ crabMetadata.noDay0 <- transCountMatrix %>% #Take transposed dataframe
 head(crabMetadata.noDay0) #Confirm creation of metadata without day 0 data
 nrow(crabMetadata.noDay0) #69 samples
 ```
+
 ```{r}
 nrow(crabMetadata.noDay0) == (ncol(countMatrix.noDay0) -1) #Confirm that there are the same number of samples in the group information and count matrix
 ```
 
 ```{r}
 DGEList.noDay0 <- DGEList(counts = countMatrix.noDay0, 
-                                 group = crabMetadata.noDay0$treatment_day, 
-                                 remove.zeros = TRUE) #Create DGE list. Use modified count matrix with no outliers nor day 0 samples. Group information comes from transposed dataframe. Remove transcripts where all counts are 0
+                          group = crabMetadata.noDay0$treatment_day, 
+                          remove.zeros = TRUE) #Create DGE list. Use modified count matrix with no outliers nor day 0 samples. Group information comes from transposed dataframe. Remove transcripts where all counts are 0
 DGEList.noDay0 #Confirm DGE list creation. 872 rows with all zeros removed.
 ```
 
 ```{r}
 keep <- filterByExpr(DGEList.noDay0) #Keep rows that have "worthwhile" counts in a minimum number of samples (smallest group size = 6). Defaults: min.count = 10, min.total.count = 15, large.n = 10, min.prop = 0.7 
-table(keep) #9,383 genes were kept
+table(keep) #9,484 genes were kept
 ```
 
 ```{r}
@@ -291,12 +291,8 @@ ggplot(data = data.frame(rowMeans(DGEList.noDay0.filtered.log)),
 Now that I have fewer genes, I want re-visualize the data using a PCA. While I am technically adapting code for a PCoA using euclidean distances, that by definition is a PCA, so I'm just making yet another PCA.
 
 ```{r}
-head(DGEList.noDay0.filtered.log)
-```
-
-```{r}
 dds.pcoa = pcoa(vegdist(t(DGEList.noDay0.filtered.log),
-                          method = "euclidean") / 1000) #Export PCoA loadings
+                        method = "euclidean") / 1000) #Export PCoA loadings
 scores <- dds.pcoa$vectors # Create df of MDS vector loading
 percent <- dds.pcoa$values$Eigenvalues # Calculate % variation explained by each eigenvector
 cumulative_percent_variance <- (percent / sum( percent)) * 100 #Calculate cumulative percent variation
@@ -306,8 +302,6 @@ cumulative_percent_variance <- (percent / sum( percent)) * 100 #Calculate cumula
 ## Plot pcoa loadings of each sample, groouped by temperature and time
 
 # Prepare information for pcoa plot, then plot
-color <- c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-           "salmon4", "salmon2", "firebrick1", plotColors[1])
 
 par(mfrow = c(1, 1))
 plot(
@@ -318,7 +312,7 @@ plot(
   cex.lab = 1.25,
   xlab = paste("PC1, ", round(cumulative_percent_variance[1], 2), "%"),
   ylab = paste("PC2, ", round(cumulative_percent_variance[2], 2), "%")
-  )
+)
 
 # Add visual groupings to pcoa plot
 ordihull(
@@ -328,11 +322,11 @@ ordihull(
   lty = 2,
   lwd = .5,
   label = F,
-  col = color,
+  col = plotColors3,
   draw = "polygon",
   alpha = 100,
   cex = .5
-  )
+)
 
 ordispider(scores, as.factor(crabMetadata.noDay0$treatment_day), label = F) # Vectors connecting samples in same pCO2 x time group
 
@@ -381,7 +375,7 @@ DGEList.noDay0.outRem #Confirm DGE list creation. 954 rows with all zeros remove
 
 ```{r}
 keep <- filterByExpr(DGEList.noDay0.outRem) #Keep rows that have "worthwhile" counts in a minimum number of samples (smallest group size = 6). Defaults: min.count = 10, min.total.count = 15, large.n = 10, min.prop = 0.7 
-table(keep) #9,257 genes were kept
+table(keep) #9,341 genes were kept
 ```
 
 ```{r}
@@ -410,7 +404,7 @@ ggplot(data = data.frame(rowMeans(DGEList.noDay0.outRem.filtered.log)),
 
 ```{r}
 dds.pcoa = pcoa(vegdist(t(DGEList.noDay0.outRem.filtered.log),
-                          method = "euclidean") / 1000) #Export PCoA loadings
+                        method = "euclidean") / 1000) #Export PCoA loadings
 scores <- dds.pcoa$vectors # Create df of MDS vector loading
 percent <- dds.pcoa$values$Eigenvalues # Calculate % variation explained by each eigenvector
 cumulative_percent_variance <- (percent / sum( percent)) * 100 #Calculate cumulative percent variation
@@ -429,7 +423,7 @@ plot(
   cex.lab = 1.25,
   xlab = paste("PC1, ", round(cumulative_percent_variance[1], 2), "%"),
   ylab = paste("PC2, ", round(cumulative_percent_variance[2], 2), "%")
-  )
+)
 
 # Add visual groupings to pcoa plot
 ordihull(
@@ -439,12 +433,11 @@ ordihull(
   lty = 2,
   lwd = .5,
   label = F,
-  col =  c("lightblue4", "lightblue2", "steelblue1", plotColors[3],
-           "salmon4", "salmon2", "firebrick1", plotColors[1]),
+  col =  plotColors2,
   draw = "polygon",
   alpha = 100,
   cex = .5
-  )
+)
 
 ordispider(scores, as.factor(crabMetadata.noDay0.outRem$treatment_day), label = F) # Vectors connecting samples in same pCO2 x time group
 # ordilabel(scores, cex = 0.5) # Label sample IDs
@@ -452,45 +445,86 @@ ordispider(scores, as.factor(crabMetadata.noDay0.outRem$treatment_day), label = 
 # dev.off()
 ```
 
-Interestingly, there are not large differences in the transcriptome across temperature and time, even after filtering and outlier removal. My next step is to identify differentially expressed genes!
-
-# CODE IN PROGRESS BELOW HERE DON'T LOOK
+Interestingly, there are not large differences in the global transcriptome across temperature and time, even after filtering and outlier removal. My next step is to identify differentially expressed genes!
 
 # Differential gene expression analysis
 
-## Create design matrix
+## Estimate dispersion
 
 ```{r}
-design <- model.matrix(~ 0 + groups) #creates a table that tells edgeR which samples belong to which experimental group. The "0" tells Rstudio to give each group its own column. Tells us what samples belong to what groups for differnetial analysis. 
-colnames(design) <- levels(groups) #renames the columns to be the same as the group names "G5..." 
+estDisp.noDay0.outRem <- estimateDisp(DGEList.noDay0.outRem, robust = TRUE) #Estimate dispersion coefficients and mean dispersal
+plotBCV(estDisp.noDay0.outRem) #Plot tagwise dispersal and impose w/ mean dispersal and trendline
 ```
 
-## Fit DEG identification model
+The figure visualizes the biological coeffcient of variation (aka dispersion) fitted to individual genes (black circles), fitted across gene expression level (blue trend line), and averaged across the entire transcriptome (red horizontal line). The dispersion parameter represents the shape of the negative binomial distribution and can be put into the `edgeR` model which is why it is important to estimate it here.
+
+## Fit negative binomial GLM
+
+I will fit a GLM that codes two main effects (temperature and day) as well as the interaction between temperature and day. The `edgeR` manual (section 3.3.1) recommends combining interactive effect information into one column, and then explicitly testing the interaction by picking the necessary columns. This is slightly counterintuitive from the standard GLM notation, which would code each variable separately and then explicitly name an interaction effect.
 
 ```{r}
-y_estimateDisp <- estimateDisp(y_normalization, design, robust=TRUE) #compares the difference in gene expression between the same samples.robust = TRUE keeps outliers from making a huge impact on gene expression differences.  
-
-fit <- glmQLFit(y_estimateDisp, design, robust=TRUE) #estimates how gene expression changes between the treatment groups while tracking biological variation.
+crabMetadata.noDay0.outRem$treatment_day <- factor(paste0("T", crabMetadata.noDay0.outRem$treatment, #Paste "T" in front of all treatment information
+                                                          "_D", crabMetadata.noDay0.outRem$day) #Paste "_D" in front of all day information
+                                                   ) #Write over treatment_day to include R-appropriate synatx and convert to a factor
+head(crabMetadata.noDay0.outRem) #Confirm formatting changes
 ```
 
-## Identify DEGs for each contrast
 
 ```{r}
-my.contrasts_25vs5 <- makeContrasts(Group25_vs_5 = G25 - G5, levels = design) 
-qlf_25_vs_5 <- glmQLFTest(fit, contrast=my.contrasts_25vs5[,"Group25_vs_5"])
-topTags(qlf_25_vs_5, n=10)
-results_25vs5 <- topTags(qlf_25_vs_5, n=Inf)$table
-filtered_25vs5 <- subset(results_25vs5, FDR < 0.05)
-nrow(filtered_25vs5) # 29,272 DEGs 
-# Comparing the expressed genes in treatments 25ºC and 5ºC. Displays the top 10 expressed genes as well as the ones that are significant (P<0.05)   
+tempTimeDesign.noDay0.outRem <- model.matrix(~ 0 + #Do not include an intercept
+                                               crabMetadata.noDay0.outRem$treatment_day) #Create design matrix with interaction effects only (coded by a single variable)
+colnames(tempTimeDesign.noDay0.outRem) <- levels(crabMetadata.noDay0.outRem$treatment_day) #Assign column names to the design matrix
+rownames(tempTimeDesign.noDay0.outRem) <- crabMetadata.noDay0.outRem$crab.ID #Assign rownames to the design matrix
+head(tempTimeDesign.noDay0.outRem) #Confirm creation of design matrix
 ```
 
 ```{r}
-my.contrasts_25vs5 <- makeContrasts(Group25_vs_5 = G25 - G5, levels = design) 
-qlf_25_vs_5 <- glmQLFTest(fit, contrast=my.contrasts_25vs5[,"Group25_vs_5"])
-topTags(qlf_25_vs_5, n=10)
-results_25vs5 <- topTags(qlf_25_vs_5, n=Inf)$table
-filtered_25vs5 <- subset(results_25vs5, FDR < 0.05 & abs(logFC) >=2)
-nrow(filtered_25vs5)
-#only kept the genes that had a huge difference between the control group. logfold change of 2 keeps the ones that are twice as high or low compared to the control. Kept 1785 genes. 
+tempTimeModel.noDay0.outRem <- glmQLFit(estDisp.noDay0.outRem, #Dispersion estimate
+                                        tempTimeDesign.noDay0.outRem #Design matrix for model
+) #Fit quasi-likelihood negative binomial linear regression
 ```
+
+```{r}
+#Build a contrast matrix that will be used for the statistical tests
+tempTimeModel.contrasts <- makeContrasts(
+  temp.25vs5 = (T25C_D01 + T25C_D07 + T25C_D21 + T25C_D42)/4 - (T05C_D01 + T05C_D07 + T05C_D21 + T05C_D42)/4, #Average effect of temperature across all days
+  day.7vs1 = (T05C_D07 + T25C_D07)/2 - (T05C_D01 + T25C_D01)/2, #Average effect day 7 vs. day 1 across all temperatures
+  day.21vs1 = (T05C_D21 + T25C_D21)/2 - (T05C_D01 + T25C_D01)/2, #Average effect of day 21 vs. day 1 across all temperatures
+  day.42vs1 = (T05C_D42 + T25C_D42)/2 - (T05C_D01 + T25C_D01)/2, #Average effect of day 42 vs. day 1 across all temperatures
+  tempDay.7vs1 = (T25C_D07 - T05C_D07) - (T25C_D01 - T05C_D01), #Effect of temperature on difference in gene expression between days 7 and 1
+  tempDay.21vs1 = (T25C_D21 - T05C_D21) - (T25C_D01 - T05C_D01), #Effect of temperature on difference in gene expression between days 21 and 1
+  tempDay.42vs1 = (T25C_D42 - T05C_D42) - (T25C_D01 - T05C_D01), #Effect of temperature on difference in gene expression between days 42 and 1
+  levels = tempTimeDesign.noDay0.outRem #Specify the design matrix used to build contrast matrix
+)
+head(tempTimeModel.contrasts) #Confirm creation of contrast matrix
+```
+
+```{r}
+testResults.temp <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
+                             contrast = tempTimeModel.contrasts[, "temp.25vs5"] #Specify contrast from contrast matrix
+) #Obtain test estimates
+is.de_testResults.temp <- decideTests(testResults.temp, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
+summary(is.de_testResults.temp) #4432 DEG downregulated, 8725 DEG upregulated when comparing 25ºC vs 5ºC.
+```
+
+```{r}
+testResults.day <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
+                             contrast = tempTimeModel.contrasts[, c("day.7vs1", "day.21vs1", "day.42vs1")] #Specify contrast from contrast matrix
+) #Obtain test estimates
+is.de_testResults.day <- decideTests(testResults.day, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
+summary(is.de_testResults.day) #3875 significantly different when comparing across days irrespective of time.
+```
+
+```{r}
+testResults.tempDay <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
+                             contrast = tempTimeModel.contrasts[, c("tempDay.7vs1", "tempDay.21vs1", "tempDay.42vs1")] #Specify contrast from contrast matrix
+) #Obtain test estimates
+is.de_testResults.tempDay <- decideTests(testResults.tempDay, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
+summary(is.de_testResults.tempDay) #2920 significantly different when considering temperature x time effect
+```
+
+- figure out how to get more useful summaries similar to the temmp only summaries (down, not sig, up)
+- determine if these are actually the contrasts i want??
+- diagnostic plots post DEG identification
+- get summary lists for enrichment
+
