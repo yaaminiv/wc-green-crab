@@ -485,21 +485,21 @@ tempTimeModel.noDay0.outRem <- glmQLFit(estDisp.noDay0.outRem, #Dispersion estim
 ```
 
 ```{r}
-#Plot residuals to determine if a negative binomial distribution is the best choice for data
-
+#Calculate residual information from model fit
 y_tempTimeModel.noDay0.outRem <- tempTimeModel.noDay0.outRem$counts #Output observed
-
 mu_tempTimeModel.noDay0.outRem <- tempTimeModel.noDay0.outRem$fitted.values #Output fitted
-
 phi_tempTimeModel.noDay0.outRem <- tempTimeModel.noDay0.outRem$dispersion #Output dispersion or coefficient of variation
-
 v_tempTimeModel.noDay0.outRem <- mu_tempTimeModel.noDay0.outRem*(1+phi_tempTimeModel.noDay0.outRem*mu_tempTimeModel.noDay0.outRem) #Calculate denominator
-
 resid.pearson <- (y_tempTimeModel.noDay0.outRem-mu_tempTimeModel.noDay0.outRem) / sqrt(v_tempTimeModel.noDay0.outRem) #Calculate Pearson residuals
+```
 
+```{r}
+#Plot residuals to determine if a negative binomial distribution is the best choice for data
 resid.pearson %>% #Take residual information
   as.data.frame(.) %>% #Convert to a dataframe
-  reshape2::melt(., na.rm = TRUE) %>% #Convert dataframe to two columns: variable (crab.ID) and value (residual)
+  pivot_longer(., cols = everything(), 
+               names_to = "crab.ID", 
+               values_to = "value", values_drop_na = TRUE) %>% #Convert dataframe to two columns: crab.ID and residual value. Remove rows with NAs
   ggplot(., aes(x = value)) + # Plot distribution of Pearson residuals
   geom_histogram(fill = "grey") + #Plot a grey histogram
   xlim(-2.5, 5.0) + #Change limits of x-axis
@@ -511,7 +511,7 @@ resid.pearson %>% #Take residual information
 
 The distribution is slightly right skewed, not not egriously.
 
-## Create contrast matrix
+### Create contrast matrix
 
 ```{r}
 #Build a contrast matrix that will be used for the statistical tests
@@ -531,6 +531,7 @@ tempTimeModel.contrasts <- makeContrasts(
 )
 head(tempTimeModel.contrasts) #Confirm creation of contrast matrix
 ```
+
 ## Temperature only
 
 What are the transcriptional pathways activated at 25ºC vs. 5ºC? I use this information to identify genes that uniquely respond to temperature x time later on, but that may be done more effectively by including the 15ºC information.
@@ -539,14 +540,52 @@ What are the transcriptional pathways activated at 25ºC vs. 5ºC? I use this in
 testResults.temp <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
                                contrast = tempTimeModel.contrasts[, "temp.25vs5"] #Specify contrast from contrast matrix
 ) #Obtain test estimates
-is.de_testResults.temp <- decideTests(testResults.temp, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
-summary(is.de_testResults.temp) #4432 DEG downregulated, 8725 DEG upregulated when comparing 25ºC vs 5ºC.
 ```
 
 ```{r}
 plotMD(testResults.temp, main = "Temperature only") #Create MD plot for DEG
 abline(h=c(-1, 1), col="grey60") #Add lines indicating LFC = 1
 abline(h=c(-2, 2), col="grey20") #Add lines indicating LFC = 2
+```
+
+Based on the plot, I think using a log-fold change threshold of 2 may be a more conservative way to identify DEG. I think this is especially important considering the fact that I'm comparing 5ºC and 25ºC, not comparing each to 15ºC. 
+
+### Volcano plot
+
+```{bash}
+mkdir edgeR #Make subdirectory to store edgeR output
+mkdir edgeR/figures #Make subdirectory for edgeR figures
+```
+
+```{r}
+cbind(testResults.temp$genes, testResults.temp$table) %>% #Bind transcript ID with output from model
+  mutate(., p.adj = p.adjust(PValue, method = "fdr")) %>% #Calculate FDR adjusted p-value
+  mutate(., status = case_when(logFC < -2 & p.adj < 0.05 ~ "down",
+                               logFC > 2 & p.adj < 0.05 ~ "up")) %>% #Assign criteria for up- and downregulated transcripts in a new column
+  ggplot(., aes(x = logFC, y = -log10(p.adj), color = status)) + #Create a plot with logFC on the x-axis, 
+  geom_point(size = 2) + #Point plot
+  ylab("-log10(FDR)") + #Change y-axis label
+  scale_color_manual(name = "", #Remove label from legend
+                     labels = c("5ºC", "25ºC", "N/A"), #Assign labels (down = higher at 5ºC, up = higher at 25ºC)
+                     values = c(plotColors[3], plotColors[1], plotColors[2])) + #Assign colors based on plotColors
+  theme_classic(base_size = 12) #Change theme and font base size
+ggsave("edgeR/figures/volcano-plot-lfc2-temperature-only.pdf", height = 8.5, width = 11) #Save figure
+```
+
+### List of DEG
+
+```{r}
+is.de_testResults.temp <- decideTests(testResults.temp, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify if a gene is differentially expressed based on both adjusted p-value and LFC
+summary(is.de_testResults.temp) #485 DEG downregulated, 634 DEG upregulated when comparing 25ºC vs 5ºC.
+```
+
+```{r}
+DEG.temp <- cbind(testResults.temp$genes, testResults.temp$table) %>% #Bind transcript ID with output from model
+  mutate(., p.adj = p.adjust(PValue, method = "fdr")) %>% #Calculate FDR adjusted p-value
+  filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
+  arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
+head(DEG.temp) #Confirm creation of DEG list
+write.csv(DEG.temp, "edgeR/DEG-temperature-only.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
 ## Time only
