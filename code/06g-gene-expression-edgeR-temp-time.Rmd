@@ -458,7 +458,7 @@ plotBCV(estDisp.noDay0.outRem) #Plot tagwise dispersal and impose w/ mean disper
 
 The figure visualizes the biological coeffcient of variation (aka dispersion) fitted to individual genes (black circles), fitted across gene expression level (blue trend line), and averaged across the entire transcriptome (red horizontal line). The dispersion parameter represents the shape of the negative binomial distribution and can be put into the `edgeR` model which is why it is important to estimate it here.
 
-## Prepare to fit negative binomial GLM
+## Fit negative binomial GLM
 
 I will fit a GLM that codes two main effects (temperature and day) as well as the interaction between temperature and day. The `edgeR` manual (section 3.3.1) recommends combining interactive effect information into one column, and then explicitly testing the interaction by picking the necessary columns. This is slightly counterintuitive from the standard GLM notation, which would code each variable separately and then explicitly name an interaction effect.
 
@@ -483,6 +483,35 @@ tempTimeModel.noDay0.outRem <- glmQLFit(estDisp.noDay0.outRem, #Dispersion estim
                                         tempTimeDesign.noDay0.outRem #Design matrix for model
 ) #Fit quasi-likelihood negative binomial linear regression
 ```
+
+```{r}
+#Plot residuals to determine if a negative binomial distribution is the best choice for data
+
+y_tempTimeModel.noDay0.outRem <- tempTimeModel.noDay0.outRem$counts #Output observed
+
+mu_tempTimeModel.noDay0.outRem <- tempTimeModel.noDay0.outRem$fitted.values #Output fitted
+
+phi_tempTimeModel.noDay0.outRem <- tempTimeModel.noDay0.outRem$dispersion #Output dispersion or coefficient of variation
+
+v_tempTimeModel.noDay0.outRem <- mu_tempTimeModel.noDay0.outRem*(1+phi_tempTimeModel.noDay0.outRem*mu_tempTimeModel.noDay0.outRem) #Calculate denominator
+
+resid.pearson <- (y_tempTimeModel.noDay0.outRem-mu_tempTimeModel.noDay0.outRem) / sqrt(v_tempTimeModel.noDay0.outRem) #Calculate Pearson residuals
+
+resid.pearson %>% #Take residual information
+  as.data.frame(.) %>% #Convert to a dataframe
+  reshape2::melt(., na.rm = TRUE) %>% #Convert dataframe to two columns: variable (crab.ID) and value (residual)
+  ggplot(., aes(x = value)) + # Plot distribution of Pearson residuals
+  geom_histogram(fill = "grey") + #Plot a grey histogram
+  xlim(-2.5, 5.0) + #Change limits of x-axis
+  labs(title = "Distribution of negative binomial GLM residuals", #Change tilte
+       x = "Pearson residuals", #x label
+       y = "Density") + #y label
+  theme_classic() #Classic theme
+```
+
+The distribution is slightly right skewed, not not egriously.
+
+## Create contrast matrix
 
 ```{r}
 #Build a contrast matrix that will be used for the statistical tests
@@ -515,12 +544,10 @@ summary(is.de_testResults.temp) #4432 DEG downregulated, 8725 DEG upregulated wh
 ```
 
 ```{r}
-plotMD()
+plotMD(testResults.temp, main = "Temperature only") #Create MD plot for DEG
+abline(h=c(-1, 1), col="grey60") #Add lines indicating LFC = 1
+abline(h=c(-2, 2), col="grey20") #Add lines indicating LFC = 2
 ```
-
-
-
-
 
 ## Time only
 
