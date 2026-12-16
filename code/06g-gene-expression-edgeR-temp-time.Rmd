@@ -600,11 +600,19 @@ is.de_testResults.day <- decideTests(testResults.day, adjust.method = "fdr", p.v
 summary(is.de_testResults.day) #3875 significantly different when comparing across days irrespective of time. Summary does not break down up- and downregulated transcripts since there are more than two categories being compared.
 ```
 
-While I tested the main effect of day, I actually don't think this is as informative at the gene expression level. I think the more interesting contrast is understanding how time impacts the influence of temperature on gene expression, both through pairwise contrasts and by looking at an overall interaction.
+```{r}
+plotMD(testResults.day, main = "Day only") #Create MD plot for DEG
+abline(h=c(-1, 1), col="grey60") #Add lines indicating LFC = 1
+abline(h=c(-2, 2), col="grey20") #Add lines indicating LFC = 2
+```
+
+Based on the plot, I think using a log-fold change threshold of 2 may be a more conservative way to identify DEG. I think this is especially important considering the fact that I'm comparing 5ºC and 25ºC, not comparing each to 15ºC. 
 
 ## Pairwise temperature x time contrasts
 
 What are the specific transcriptional pathways activated at 25ºC and 5ºC for a specific day?
+
+### Temperature x Day 1
 
 ```{r}
 testResults.day1 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
@@ -615,27 +623,183 @@ summary(is.de_testResults.day1) #At day 1: 151 with higher expression at 5ºC, 4
 ```
 
 ```{r}
+plotMD(testResults.day1, main = "Temperature x Day 1") #Create MD plot for DEG
+abline(h=c(-1, 1), col="grey60") #Add lines indicating LFC = 1
+abline(h=c(-2, 2), col="grey20") #Add lines indicating LFC = 2
+```
+
+#### Volcano plot
+
+```{r}
+cbind(testResults.day1$genes, testResults.day1$table) %>% #Bind transcript ID with output from model
+  mutate(., p.adj = p.adjust(PValue, method = "fdr")) %>% #Calculate FDR adjusted p-value
+  mutate(., status = case_when(logFC < -2 & p.adj < 0.05 ~ "down",
+                               logFC > 2 & p.adj < 0.05 ~ "up")) %>% #Assign criteria for up- and downregulated transcripts in a new column
+  ggplot(., aes(x = logFC, y = -log10(p.adj), color = status)) + #Create a plot with logFC on the x-axis, 
+  geom_point(size = 2) + #Point plot
+  ylab("-log10(FDR)") + #Change y-axis label
+  scale_color_manual(name = "", #Remove label from legend
+                     labels = c("5ºC", "25ºC", "N/A"), #Assign labels (down = higher at 5ºC, up = higher at 25ºC)
+                     values = c(plotColors[3], plotColors[1], plotColors[2])) + #Assign colors based on plotColors
+  theme_classic(base_size = 12) #Change theme and font base size
+ggsave("edgeR/figures/volcano-plot-lfc2-temperature-day1.pdf", height = 8.5, width = 11) #Save figure
+```
+
+#### List of DEG
+
+```{r}
+is.de_testResults.day1 <- decideTests(testResults.day1, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify if a gene is differentially expressed based on both adjusted p-value and LFC
+summary(is.de_testResults.day1) #71 DEG downregulated, 90 DEG upregulated when comparing 25ºC vs 5ºC.
+```
+
+```{r}
+DEG.day1 <- cbind(testResults.day1$genes, testResults.day1$table) %>% #Bind transcript ID with output from model
+  mutate(., p.adj = p.adjust(PValue, method = "fdr")) %>% #Calculate FDR adjusted p-value
+  filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
+  arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
+head(DEG.day1) #Confirm creation of DEG list
+write.csv(DEG.day1, "edgeR/DEG-temperature-day1.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
+```
+
+### Temperature x Day 7
+
+```{r}
 testResults.day7 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
                               contrast = tempTimeModel.contrasts[, "day7.25v5"] #Specify contrast from contrast matrix
 ) #Obtain test estimates
-is.de_testResults.day7 <- decideTests(testResults.day7, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
-summary(is.de_testResults.day7) #At day 7: 1867 with higher expression at 5ºC, 1399 with higher expression at 25ºC
 ```
+
+```{r}
+plotMD(testResults.day7, main = "Temperature x Day 7") #Create MD plot for DEG
+abline(h=c(-1, 1), col="grey60") #Add lines indicating LFC = 1
+abline(h=c(-2, 2), col="grey20") #Add lines indicating LFC = 2
+```
+
+#### Volcano plot
+
+```{r}
+cbind(testResults.day7$genes, testResults.day7$table) %>% #Bind transcript ID with output from model
+  mutate(., p.adj = p.adjust(PValue, method = "fdr")) %>% #Calculate FDR adjusted p-value
+  mutate(., status = case_when(logFC < -2 & p.adj < 0.05 ~ "down",
+                               logFC > 2 & p.adj < 0.05 ~ "up")) %>% #Assign criteria for up- and downregulated transcripts in a new column
+  ggplot(., aes(x = logFC, y = -log10(p.adj), color = status)) + #Create a plot with logFC on the x-axis, 
+  geom_point(size = 2) + #Point plot
+  ylab("-log10(FDR)") + #Change y-axis label
+  scale_color_manual(name = "", #Remove label from legend
+                     labels = c("5ºC", "25ºC", "N/A"), #Assign labels (down = higher at 5ºC, up = higher at 25ºC)
+                     values = c(plotColors[3], plotColors[1], plotColors[2])) + #Assign colors based on plotColors
+  theme_classic(base_size = 12) #Change theme and font base size
+ggsave("edgeR/figures/volcano-plot-lfc2-temperature-day7.pdf", height = 8.5, width = 11) #Save figure
+```
+
+#### List of DEG
+
+```{r}
+is.de_testResults.day7 <- decideTests(testResults.day7, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify if a gene is differentially expressed based on both adjusted p-value and LFC
+summary(is.de_testResults.day7) #523 DEG downregulated, 640 DEG upregulated when comparing 25ºC vs 5ºC.
+```
+
+```{r}
+DEG.day7 <- cbind(testResults.day7$genes, testResults.day7$table) %>% #Bind transcript ID with output from model
+  mutate(., p.adj = p.adjust(PValue, method = "fdr")) %>% #Calculate FDR adjusted p-value
+  filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
+  arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
+head(DEG.day7) #Confirm creation of DEG list
+write.csv(DEG.day7, "edgeR/DEG-temperature-day7.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
+```
+
+### Temperature x Day 21
 
 ```{r}
 testResults.day21 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
                               contrast = tempTimeModel.contrasts[, "day21.25v5"] #Specify contrast from contrast matrix
 ) #Obtain test estimates
-is.de_testResults.day21 <- decideTests(testResults.day21, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
-summary(is.de_testResults.day21) #At day 21: 1611 with higher expression at 5ºC, 1901 with higher expression at 25ºC
 ```
+
+```{r}
+plotMD(testResults.day21, main = "Temperature x Day 21") #Create MD plot for DEG
+abline(h=c(-1, 1), col="grey60") #Add lines indicating LFC = 1
+abline(h=c(-2, 2), col="grey20") #Add lines indicating LFC = 2
+```
+
+#### Volcano plot
+
+```{r}
+cbind(testResults.day21$genes, testResults.day21$table) %>% #Bind transcript ID with output from model
+  mutate(., p.adj = p.adjust(PValue, method = "fdr")) %>% #Calculate FDR adjusted p-value
+  mutate(., status = case_when(logFC < -2 & p.adj < 0.05 ~ "down",
+                               logFC > 2 & p.adj < 0.05 ~ "up")) %>% #Assign criteria for up- and downregulated transcripts in a new column
+  ggplot(., aes(x = logFC, y = -log10(p.adj), color = status)) + #Create a plot with logFC on the x-axis, 
+  geom_point(size = 2) + #Point plot
+  ylab("-log10(FDR)") + #Change y-axis label
+  scale_color_manual(name = "", #Remove label from legend
+                     labels = c("5ºC", "25ºC", "N/A"), #Assign labels (down = higher at 5ºC, up = higher at 25ºC)
+                     values = c(plotColors[3], plotColors[1], plotColors[2])) + #Assign colors based on plotColors
+  theme_classic(base_size = 12) #Change theme and font base size
+ggsave("edgeR/figures/volcano-plot-lfc2-temperature-day21.pdf", height = 8.5, width = 11) #Save figure
+```
+
+#### List of DEG
+
+```{r}
+is.de_testResults.day21 <- decideTests(testResults.day21, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify if a gene is differentially expressed based on both adjusted p-value and LFC
+summary(is.de_testResults.day21) #71 DEG downregulated, 90 DEG upregulated when comparing 25ºC vs 5ºC.
+```
+
+```{r}
+DEG.day21 <- cbind(testResults.day21$genes, testResults.day21$table) %>% #Bind transcript ID with output from model
+  mutate(., p.adj = p.adjust(PValue, method = "fdr")) %>% #Calculate FDR adjusted p-value
+  filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
+  arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
+head(DEG.day21) #Confirm creation of DEG list
+write.csv(DEG.day21, "edgeR/DEG-temperature-day21.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
+```
+
+### Temperature x Day 42
 
 ```{r}
 testResults.day42 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
                               contrast = tempTimeModel.contrasts[, "day42.25v5"] #Specify contrast from contrast matrix
 ) #Obtain test estimates
-is.de_testResults.day42 <- decideTests(testResults.day42, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
-summary(is.de_testResults.day42) #At day 42: 4050 with higher expression at 5ºC, 11903 with higher expression at 25ºC
+```
+
+```{r}
+plotMD(testResults.day42, main = "Temperature x Day 42") #Create MD plot for DEG
+abline(h=c(-1, 1), col="grey60") #Add lines indicating LFC = 1
+abline(h=c(-2, 2), col="grey20") #Add lines indicating LFC = 2
+```
+
+#### Volcano plot
+
+```{r}
+cbind(testResults.day42$genes, testResults.day42$table) %>% #Bind transcript ID with output from model
+  mutate(., p.adj = p.adjust(PValue, method = "fdr")) %>% #Calculate FDR adjusted p-value
+  mutate(., status = case_when(logFC < -2 & p.adj < 0.05 ~ "down",
+                               logFC > 2 & p.adj < 0.05 ~ "up")) %>% #Assign criteria for up- and downregulated transcripts in a new column
+  ggplot(., aes(x = logFC, y = -log10(p.adj), color = status)) + #Create a plot with logFC on the x-axis, 
+  geom_point(size = 2) + #Point plot
+  ylab("-log10(FDR)") + #Change y-axis label
+  scale_color_manual(name = "", #Remove label from legend
+                     labels = c("5ºC", "25ºC", "N/A"), #Assign labels (down = higher at 5ºC, up = higher at 25ºC)
+                     values = c(plotColors[3], plotColors[1], plotColors[2])) + #Assign colors based on plotColors
+  theme_classic(base_size = 12) #Change theme and font base size
+ggsave("edgeR/figures/volcano-plot-lfc2-temperature-day42.pdf", height = 8.5, width = 11) #Save figure
+```
+
+#### List of DEG
+
+```{r}
+is.de_testResults.day42 <- decideTests(testResults.day42, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify if a gene is differentially expressed based on both adjusted p-value and LFC
+summary(is.de_testResults.day42) #1102 DEG downregulated, 2972 DEG upregulated when comparing 25ºC vs 5ºC.
+```
+
+```{r}
+DEG.day42 <- cbind(testResults.day42$genes, testResults.day42$table) %>% #Bind transcript ID with output from model
+  mutate(., p.adj = p.adjust(PValue, method = "fdr")) %>% #Calculate FDR adjusted p-value
+  filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
+  arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
+head(DEG.day42) #Confirm creation of DEG list
+write.csv(DEG.day42, "edgeR/DEG-temperature-day42.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
 ## Interaction between temperature and day
@@ -650,11 +814,4 @@ is.de_testResults.tempDay <- decideTests(testResults.tempDay, adjust.method = "f
 summary(is.de_testResults.tempDay) #2920 significantly different when considering temperature x time effect. Summary does not break down up- and downregulated transcripts since there are more than two categories being compared.
 ```
 
-
-
-
-- diagnostic plots post DEG identification
-  - residula plots to confirm neg binomial distribution is valid
-  - volcano plot for lfc information?
-- get summary lists for enrichment
-
+- heatmaps?
