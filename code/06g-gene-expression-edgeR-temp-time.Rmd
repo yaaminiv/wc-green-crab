@@ -601,12 +601,9 @@ summary(is.de_testResults.day) #3875 significantly different when comparing acro
 ```
 
 ```{r}
-plotMD(testResults.day, main = "Day only") #Create MD plot for DEG
-abline(h=c(-1, 1), col="grey60") #Add lines indicating LFC = 1
-abline(h=c(-2, 2), col="grey20") #Add lines indicating LFC = 2
+head(testResults.day$table)
 ```
 
-Based on the plot, I think using a log-fold change threshold of 2 may be a more conservative way to identify DEG. I think this is especially important considering the fact that I'm comparing 5ºC and 25ºC, not comparing each to 15ºC. 
 
 ## Pairwise temperature x time contrasts
 
@@ -814,4 +811,6 @@ is.de_testResults.tempDay <- decideTests(testResults.tempDay, adjust.method = "f
 summary(is.de_testResults.tempDay) #2920 significantly different when considering temperature x time effect. Summary does not break down up- and downregulated transcripts since there are more than two categories being compared.
 ```
 
+- PCA of just DEGs across temp, time, and interaction of temp/time
 - heatmaps?
+- should i have coded time as a continuous variable instead of a factor...?!
