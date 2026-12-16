@@ -458,14 +458,14 @@ plotBCV(estDisp.noDay0.outRem) #Plot tagwise dispersal and impose w/ mean disper
 
 The figure visualizes the biological coeffcient of variation (aka dispersion) fitted to individual genes (black circles), fitted across gene expression level (blue trend line), and averaged across the entire transcriptome (red horizontal line). The dispersion parameter represents the shape of the negative binomial distribution and can be put into the `edgeR` model which is why it is important to estimate it here.
 
-## Fit negative binomial GLM
+## Prepare to fit negative binomial GLM
 
 I will fit a GLM that codes two main effects (temperature and day) as well as the interaction between temperature and day. The `edgeR` manual (section 3.3.1) recommends combining interactive effect information into one column, and then explicitly testing the interaction by picking the necessary columns. This is slightly counterintuitive from the standard GLM notation, which would code each variable separately and then explicitly name an interaction effect.
 
 ```{r}
 crabMetadata.noDay0.outRem$treatment_day <- factor(paste0("T", crabMetadata.noDay0.outRem$treatment, #Paste "T" in front of all treatment information
                                                           "_D", crabMetadata.noDay0.outRem$day) #Paste "_D" in front of all day information
-                                                   ) #Write over treatment_day to include R-appropriate synatx and convert to a factor
+) #Write over treatment_day to include R-appropriate synatx and convert to a factor
 head(crabMetadata.noDay0.outRem) #Confirm formatting changes
 ```
 
@@ -491,6 +491,10 @@ tempTimeModel.contrasts <- makeContrasts(
   day.7vs1 = (T05C_D07 + T25C_D07)/2 - (T05C_D01 + T25C_D01)/2, #Average effect day 7 vs. day 1 across all temperatures
   day.21vs1 = (T05C_D21 + T25C_D21)/2 - (T05C_D01 + T25C_D01)/2, #Average effect of day 21 vs. day 1 across all temperatures
   day.42vs1 = (T05C_D42 + T25C_D42)/2 - (T05C_D01 + T25C_D01)/2, #Average effect of day 42 vs. day 1 across all temperatures
+  day1.25v5 = T25C_D01 - T05C_D01, #Effect of temperature at a specific day
+  day7.25v5 = T25C_D07 - T05C_D07, #Effect of temperature at a specific day
+  day21.25v5 = T25C_D21 - T05C_D21, #Effect of temperature at a specific day
+  day42.25v5 = T25C_D42 - T05C_D42, #Effect of temperature at a specific day
   tempDay.7vs1 = (T25C_D07 - T05C_D07) - (T25C_D01 - T05C_D01), #Effect of temperature on difference in gene expression between days 7 and 1
   tempDay.21vs1 = (T25C_D21 - T05C_D21) - (T25C_D01 - T05C_D01), #Effect of temperature on difference in gene expression between days 21 and 1
   tempDay.42vs1 = (T25C_D42 - T05C_D42) - (T25C_D01 - T05C_D01), #Effect of temperature on difference in gene expression between days 42 and 1
@@ -498,33 +502,93 @@ tempTimeModel.contrasts <- makeContrasts(
 )
 head(tempTimeModel.contrasts) #Confirm creation of contrast matrix
 ```
+## Temperature only
+
+What are the transcriptional pathways activated at 25ºC vs. 5ºC? I use this information to identify genes that uniquely respond to temperature x time later on, but that may be done more effectively by including the 15ºC information.
 
 ```{r}
 testResults.temp <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
-                             contrast = tempTimeModel.contrasts[, "temp.25vs5"] #Specify contrast from contrast matrix
+                               contrast = tempTimeModel.contrasts[, "temp.25vs5"] #Specify contrast from contrast matrix
 ) #Obtain test estimates
 is.de_testResults.temp <- decideTests(testResults.temp, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
 summary(is.de_testResults.temp) #4432 DEG downregulated, 8725 DEG upregulated when comparing 25ºC vs 5ºC.
 ```
 
 ```{r}
+plotMD()
+```
+
+
+
+
+
+## Time only
+
+What transcriptional pathways are dynamic over time?
+
+```{r}
 testResults.day <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
-                             contrast = tempTimeModel.contrasts[, c("day.7vs1", "day.21vs1", "day.42vs1")] #Specify contrast from contrast matrix
+                              contrast = tempTimeModel.contrasts[, c("day.7vs1", "day.21vs1", "day.42vs1")] #Specify contrast from contrast matrix
 ) #Obtain test estimates
 is.de_testResults.day <- decideTests(testResults.day, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
-summary(is.de_testResults.day) #3875 significantly different when comparing across days irrespective of time.
+summary(is.de_testResults.day) #3875 significantly different when comparing across days irrespective of time. Summary does not break down up- and downregulated transcripts since there are more than two categories being compared.
+```
+
+While I tested the main effect of day, I actually don't think this is as informative at the gene expression level. I think the more interesting contrast is understanding how time impacts the influence of temperature on gene expression, both through pairwise contrasts and by looking at an overall interaction.
+
+## Pairwise temperature x time contrasts
+
+What are the specific transcriptional pathways activated at 25ºC and 5ºC for a specific day?
+
+```{r}
+testResults.day1 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
+                              contrast = tempTimeModel.contrasts[, "day1.25v5"] #Specify contrast from contrast matrix
+) #Obtain test estimates
+is.de_testResults.day1 <- decideTests(testResults.day1, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
+summary(is.de_testResults.day1) #At day 1: 151 with higher expression at 5ºC, 422 with higher expression at 25ºC
 ```
 
 ```{r}
-testResults.tempDay <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
-                             contrast = tempTimeModel.contrasts[, c("tempDay.7vs1", "tempDay.21vs1", "tempDay.42vs1")] #Specify contrast from contrast matrix
+testResults.day7 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
+                              contrast = tempTimeModel.contrasts[, "day7.25v5"] #Specify contrast from contrast matrix
 ) #Obtain test estimates
-is.de_testResults.tempDay <- decideTests(testResults.tempDay, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
-summary(is.de_testResults.tempDay) #2920 significantly different when considering temperature x time effect
+is.de_testResults.day7 <- decideTests(testResults.day7, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
+summary(is.de_testResults.day7) #At day 7: 1867 with higher expression at 5ºC, 1399 with higher expression at 25ºC
 ```
 
-- figure out how to get more useful summaries similar to the temmp only summaries (down, not sig, up)
-- determine if these are actually the contrasts i want??
+```{r}
+testResults.day21 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
+                              contrast = tempTimeModel.contrasts[, "day21.25v5"] #Specify contrast from contrast matrix
+) #Obtain test estimates
+is.de_testResults.day21 <- decideTests(testResults.day21, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
+summary(is.de_testResults.day21) #At day 21: 1611 with higher expression at 5ºC, 1901 with higher expression at 25ºC
+```
+
+```{r}
+testResults.day42 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
+                              contrast = tempTimeModel.contrasts[, "day42.25v5"] #Specify contrast from contrast matrix
+) #Obtain test estimates
+is.de_testResults.day42 <- decideTests(testResults.day42, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
+summary(is.de_testResults.day42) #At day 42: 4050 with higher expression at 5ºC, 11903 with higher expression at 25ºC
+```
+
+## Interaction between temperature and day
+
+What are the general transcriptional pathways that are dynamic over time and temperature? This analysis likely more akin oto an ASCA, not I'm not sure how informative this output would be.
+
+```{r}
+testResults.tempDay <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
+                                  contrast = tempTimeModel.contrasts[, c("tempDay.7vs1", "tempDay.21vs1", "tempDay.42vs1")] #Specify contrast from contrast matrix
+) #Obtain test estimates
+is.de_testResults.tempDay <- decideTests(testResults.tempDay, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
+summary(is.de_testResults.tempDay) #2920 significantly different when considering temperature x time effect. Summary does not break down up- and downregulated transcripts since there are more than two categories being compared.
+```
+
+
+
+
 - diagnostic plots post DEG identification
+  - residula plots to confirm neg binomial distribution is valid
+  - volcano plot for lfc information?
 - get summary lists for enrichment
 
