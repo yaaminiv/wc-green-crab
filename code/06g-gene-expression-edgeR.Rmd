@@ -13,7 +13,7 @@ getwd() #saves to your working directory for your plots (ggsave)
 ```
 
 
-#loading required packages #don't need to reinstall the packages everytime 
+#loading required packages 
 ```{r}
 install.packages("tidyverse")
 require(tidyverse)
@@ -29,7 +29,7 @@ require("RColorBrewer")
 install.packages("pheatmap")
 require(pheatmap)
 ```
-# link for the dataset download (should not be chunk of code)
+# link for the dataset download 
 https://osf.io/ea8mq/files/xnt56
 
 
@@ -41,13 +41,14 @@ salmon.data <- read.delim("../../wc-green-crab/metadata/salmon.genes.counts.matr
 # "header = TRUE" tells the system that the first row is not numerical. "check.names = FALSE" tells the system to leave the headers exactly how they are. #downloads data and names it "salmon.data". *make sure to change the directory to where it is on your computer.
 ```
 
-# alter salmon.data so ID column doesn't mess with data
+#Renaming columns in Salmon dataset
+Alter salmon.data so ID column doesn't mess with data
 ```{r}
 colnames(salmon.data)[1] <- "ID" #changing the first columns name to "ID"
 head(salmon.data) #shows the first 6 rows of the dataset which allows you to see if your column name was changed accordingly 
 ```
 
-# making dataset renaming columns so they fit DGEList
+making dataset renaming columns so they fit DGEList
 ```{r}
 counts_data <- salmon.data #Creates a copy of the data set and names it "countsdata"
 rownames(counts_data) <- counts_data[, 1] #This brought all of the original rows with their titles, and also duplicated the first row, one with the "ID" title, and the original row without a title. 
@@ -59,7 +60,8 @@ counts_data <- counts_data[, -1] #Exclude column 1 with the "ID" as the title. K
 head(counts_data)
 ```
 
-#Renaming Specific Columns in the Counts_Data
+Renaming Specific Columns in the Counts_Data
+
 *colnames(counts_data) --> gathers the names of the columns in dataset
 * == "25-168" --> checks the columns with this name 
 * <- "15-168" --> changes the original name to this because it is the temperature used 
@@ -82,7 +84,7 @@ head(counts_data) #shows the names and order of the rows.
 
 
 
-#Making vectors in counts.data matrix 
+##Making vectors in counts.data matrix 
 ```{r}
 sample_names <- colnames(counts_data) #gets the column names from counts_data and stores them in a vector called sample_names, making it easier to change and look at them. Organizes the data that you want R to analyze.  
 ```
@@ -101,7 +103,7 @@ raw_groups
 groups <- factor(paste0("G", raw_groups)) #"paste0("G", raw_groups)" joins text together without spaces from the raw_groups. "G" is added in front of each number. Factor makes the labels "G#" into a category.
 ```
 
-# making DGEList object
+## Making DGEList object
 
 ```{r}
 y <- DGEList(counts = counts_data, group = groups) #function from the edgeR package that stores the count matrix, group labels, total reads per sample, normalization factors. "counts = counts_data" tells edgeR that they are the raw gene counts. "group = groups" tells edgeR which samples belong to which group.
@@ -109,7 +111,7 @@ y <- DGEList(counts = counts_data, group = groups) #function from the edgeR pack
 ```
 
 
-# filtering and normalization
+## Filtering and normalization
 * This filters out lowly expressed genes
 ```{r}
 keep <- filterByExpr(y) #filters out genes with very low expression 
@@ -119,14 +121,14 @@ y_filtered <- y[keep, , keep.lib.sizes=FALSE] #tells edgeR to get rid of the gen
 y_normalization <- calcNormFactors(y_filtered) #normalizes the dataset so that it can be compared. 
 ```
 
-# creating design matrix
+##Creating design matrix
 
 ```{r}
 design <- model.matrix(~ 0 + groups) #creates a table that tells edgeR which samples belong to which experimental group. The "0" tells Rstudio to give each group its own column. Tells us what samples belong to what groups for differnetial analysis. 
 colnames(design) <- levels(groups) #renames the columns to be the same as the group names "G5..." 
 ```
 
-# fitting model 
+##Fitting model 
 
 ```{r}
 y_estimateDisp <- estimateDisp(y_normalization, design, robust=TRUE) #compares the difference in gene expression between the same samples.robust = TRUE keeps outliers from making a huge impact on gene expression differences.  
@@ -137,7 +139,7 @@ fit <- glmQLFit(y_estimateDisp, design, robust=TRUE) #estimates how gene express
 
 
 
-# comparing 25C and 5C treatments
+### Comparing 25C and 5C treatments
 
 ```{r}
 my.contrasts_25vs5 <- makeContrasts(Group25_vs_5 = G25 - G5, levels = design) 
@@ -150,7 +152,7 @@ nrow(filtered_25vs5) # 29,272 DEGs
 ```
 
 
-# Logfold change > 2 on 25ºC and 5ºC treatments
+#### Logfold change > 2 on 25ºC and 5ºC treatments
 
 ```{r}
 my.contrasts_25vs5 <- makeContrasts(Group25_vs_5 = G25 - G5, levels = design) 
@@ -163,7 +165,7 @@ nrow(filtered_25vs5)
 ```
 
 
-# Comparing 15ºC and 5ºC treatments
+### Comparing 15ºC and 5ºC treatments
 
 ```{r}
 my.contrast_15vs5 <- makeContrasts(Group15_vs_5 = G15 - G5, levels = design) #tells edgeR which groups you want to compare and puts the data under a new group called "my.contrasts"
@@ -176,7 +178,7 @@ nrow(filtered_15vs5) # 19,150 DEGs
 ```
 
 
-#Log-fold-change >2 on 15ºC and 5ºC treatment 
+####Log-fold-change >2 on 15ºC and 5ºC treatment 
 
 ```{r}
 my.contrast_15vs5 <- makeContrasts(Group15_vs_5 = G15 - G5, levels = design) #tells edgeR which groups you want to compare and puts the data under a new group called "my.contrasts"
@@ -188,7 +190,7 @@ nrow(filtered_15vs5) # 669 DEGs
 #filter through the results and only keep the ones that are statistically significant. 
 ```
 
-# comparing 15C and 25C treatments
+###Comparing 15C and 25C treatments
 
 ```{r}
 my.contrasts_15vs25 <- makeContrasts(Group15_vs_25 = G15 - G25, levels = design)
@@ -199,7 +201,7 @@ filtered_15vs25 <- subset(results_15vs25, FDR < 0.05) #filters out the results t
 nrow(filtered_15vs25) # 11,115 DEGs #counts the # of rows in the new table 
 ```
 
-#Log-fold change >2 for 15ºC vs 25ºC treatment 
+####Log-fold change >2 for 15ºC vs 25ºC treatment 
 
 ```{r}
 my.contrasts_15vs25 <- makeContrasts(Group15_vs_25 = G15 - G25, levels = design)
@@ -213,7 +215,7 @@ nrow(filtered_15vs25)
 
 
 
-# making the PCA (Principal Component Analysis)
+## Making the PCA (Principal Component Analysis)
 ```{r}
 logCPM <- cpm(y, log = TRUE) #Converts the raw RNA-seq read counts into log Counts Per Million (logCPM) to normalize it.
 
@@ -232,7 +234,7 @@ pca_var_perc <- round(pca_var / sum(pca_var) * 100, 1) #Tells you the percent va
 
 
 
-#Outlier Identification
+##Outlier Identification
 The PCA graph has an outlier in the 5ºC treatment which is making the graph harder to read. I have good reason to take out the outlier since it does not fall within the confidence intervals of 95%. 
 
 
@@ -258,7 +260,7 @@ colnames(y)[57]
 #finding the exact column with the outlier in the PCA data frame and what the name of the column is. 
 ```
 
-#Removing Outlier sample 5-010
+##Removing Outlier sample 5-010
 ```{r}
 y <- y[, colnames(y) != "5-010"]
 groups <- groups[colnames(y)]
@@ -271,7 +273,7 @@ colnames(y)
 #making sure that the column was removed. 
 ```
 
-#Recalculating logCPM
+##Recalculating logCPM
 
 ```{r}
 logCPM <- cpm(y, log = TRUE)
@@ -293,7 +295,7 @@ table(groups)
 
 
 
-# Temperature PCA 
+##PCA for Temperature
 
 
 ```{r}
@@ -321,7 +323,7 @@ ggsave("../output/06f-gene-expression/EdgeR_PCAcraball.pdf", width = 11, height 
 
 
 
-#PCA for the Day only 
+#PCA for Day 
 
 <!-- #Importing dataset with day  -->
 ```{r}
@@ -395,7 +397,7 @@ ggplot(pca_data_day, aes(PC1, PC2, group = day, color = day, shape = day)) +
 
 
 
-#Temperature & Day PCA Plot
+#PCA: Temperature & Day
 
 ```{r}
 ggplot(pca_data_day, aes(PC1, PC2, group = day, color = day, shape = treatment)) +
@@ -565,9 +567,9 @@ ggsave("../output/06f-gene-expression/Temperature_Sex_PCA.pdf", width = 11, heig
 
 
 
+#Analyzing the crabs on left side of PCA's 
 
-
-#Histograms of the crabs depicted on the left of the PCA
+###Installing new datasets 
 
 ```{r}
 Metadata <- read.csv(file = "../metadata/crab-metadata.csv") 
@@ -599,7 +601,7 @@ Integument color will be a bar graph (x = integument color, y = number of crabs)
 Carapace width will be a histogram (numerical values) (x = carapace width, y = number of crabs)
 Weight is also a histogram (x = weight, y = number of crabs) 
 
-## Histogram of weight 
+### Histogram of weight 
 
 ```{r}
 hist(crabs_to_investigate_Metadata$weight)
@@ -607,7 +609,7 @@ ggsave("../output/06f-gene-expression/crabs-to-investigate-weight.pdf", width = 
 ```
 
 
-##Histogram for Carapce width
+###Histogram for Carapace width
 
 ```{r}
 hist(crabs_to_investigate_Metadata$carapace.width)
@@ -615,7 +617,7 @@ ggsave("../output/06f-gene-expression/crabs-to-investigate-width.pdf", width = 1
 ```
 
 
-##Bar Plot of Integument color 
+###Bar Plot of Integument color 
 
 ```{r}
 install.packages("ggplot2")
@@ -635,7 +637,8 @@ ggsave("../output/06f-gene-expression/IntegumentColor_barplot.pdf", width = 11, 
 
 
 
-##Bar Graph of Crab Sex (x = sex, y = number of crabs)
+##Bar Graph of Crab Sex 
+(x = sex, y = number of crabs)
 
 
 ```{r}
@@ -650,7 +653,8 @@ ggsave("../output/06f-gene-expression/Sex_Barplot.pdf", width = 11, height = 8.5
 
 
 
-##Genotype bar Graph (x = genotoype, y = number of crabs)
+##Genotype bar Graph 
+(x = genotoype, y = number of crabs)
 
 
 ```{r}
