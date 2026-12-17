@@ -576,7 +576,7 @@ ggsave("edgeR/figures/volcano-plot-lfc2-temperature-only.pdf", height = 8.5, wid
 
 ```{r}
 is.de_testResults.temp <- decideTests(testResults.temp, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify if a gene is differentially expressed based on both adjusted p-value and LFC
-summary(is.de_testResults.temp) #485 DEG downregulated, 634 DEG upregulated when comparing 25ºC vs 5ºC.
+summary(is.de_testResults.temp) #77 DEG downregulated, 94 DEG upregulated when comparing 25ºC vs 5ºC.
 ```
 
 ```{r}
@@ -585,6 +585,7 @@ DEG.temp <- cbind(testResults.temp$genes, testResults.temp$table) %>% #Bind tran
   filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
   arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
 head(DEG.temp) #Confirm creation of DEG list
+nrow(DEG.temp) #171 temperature DEG
 ```
 
 ```{r}
@@ -622,8 +623,8 @@ What transcriptional pathways are dynamic over time?
 testResults.day <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
                               contrast = tempTimeModel.contrasts[, c("day.7vs1", "day.21vs1", "day.42vs1")] #Specify contrast from contrast matrix
 ) #Obtain test estimates
-is.de_testResults.day <- decideTests(testResults.day, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
-summary(is.de_testResults.day) #3875 significantly different when comparing across days irrespective of time. Summary does not break down up- and downregulated transcripts since there are more than two categories being compared.
+is.de_testResults.day <- decideTests(testResults.day, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
+summary(is.de_testResults.day) #182 significantly different when comparing across days irrespective of time. Summary does not break down up- and downregulated transcripts since there are more than two categories being compared.
 ```
 
 ```{r}
@@ -641,8 +642,8 @@ What are the specific transcriptional pathways activated at 25ºC and 5ºC for a
 testResults.day1 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
                               contrast = tempTimeModel.contrasts[, "day1.25v5"] #Specify contrast from contrast matrix
 ) #Obtain test estimates
-is.de_testResults.day1 <- decideTests(testResults.day1, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
-summary(is.de_testResults.day1) #At day 1: 151 with higher expression at 5ºC, 422 with higher expression at 25ºC
+is.de_testResults.day1 <- decideTests(testResults.day1, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
+summary(is.de_testResults.day1) #At day 1: 49 with higher expression at 5ºC, 21 with higher expression at 25ºC
 ```
 
 ```{r}
@@ -672,7 +673,7 @@ ggsave("edgeR/figures/volcano-plot-lfc2-temperature-day1.pdf", height = 8.5, wid
 
 ```{r}
 is.de_testResults.day1 <- decideTests(testResults.day1, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify if a gene is differentially expressed based on both adjusted p-value and LFC
-summary(is.de_testResults.day1) #71 DEG downregulated, 90 DEG upregulated when comparing 25ºC vs 5ºC.
+summary(is.de_testResults.day1) #49 DEG downregulated, 21 DEG upregulated when comparing 25ºC vs 5ºC.
 ```
 
 ```{r}
@@ -722,7 +723,7 @@ ggsave("edgeR/figures/volcano-plot-lfc2-temperature-day7.pdf", height = 8.5, wid
 
 ```{r}
 is.de_testResults.day7 <- decideTests(testResults.day7, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify if a gene is differentially expressed based on both adjusted p-value and LFC
-summary(is.de_testResults.day7) #523 DEG downregulated, 640 DEG upregulated when comparing 25ºC vs 5ºC.
+summary(is.de_testResults.day7) #166 DEG downregulated, 323 DEG upregulated when comparing 25ºC vs 5ºC.
 ```
 
 ```{r}
@@ -772,7 +773,7 @@ ggsave("edgeR/figures/volcano-plot-lfc2-temperature-day21.pdf", height = 8.5, wi
 
 ```{r}
 is.de_testResults.day21 <- decideTests(testResults.day21, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify if a gene is differentially expressed based on both adjusted p-value and LFC
-summary(is.de_testResults.day21) #71 DEG downregulated, 90 DEG upregulated when comparing 25ºC vs 5ºC.
+summary(is.de_testResults.day21) #169 DEG downregulated, 397 DEG upregulated when comparing 25ºC vs 5ºC.
 ```
 
 ```{r}
@@ -822,7 +823,7 @@ ggsave("edgeR/figures/volcano-plot-lfc2-temperature-day42.pdf", height = 8.5, wi
 
 ```{r}
 is.de_testResults.day42 <- decideTests(testResults.day42, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify if a gene is differentially expressed based on both adjusted p-value and LFC
-summary(is.de_testResults.day42) #1102 DEG downregulated, 2972 DEG upregulated when comparing 25ºC vs 5ºC.
+summary(is.de_testResults.day42) #183 DEG downregulated, 322 DEG upregulated when comparing 25ºC vs 5ºC.
 ```
 
 ```{r}
@@ -846,8 +847,8 @@ What are the general transcriptional pathways that are dynamic over time and tem
 testResults.tempDay <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
                                   contrast = tempTimeModel.contrasts[, c("tempDay.7vs1", "tempDay.21vs1", "tempDay.42vs1")] #Specify contrast from contrast matrix
 ) #Obtain test estimates
-is.de_testResults.tempDay <- decideTests(testResults.tempDay, adjust.method = "fdr", p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
-summary(is.de_testResults.tempDay) #2920 significantly different when considering temperature x time effect. Summary does not break down up- and downregulated transcripts since there are more than two categories being compared.
+is.de_testResults.tempDay <- decideTests(testResults.tempDay, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
+summary(is.de_testResults.tempDay) #609 significantly different when considering temperature x time effect. Summary does not break down up- and downregulated transcripts since there are more than two categories being compared.
 ```
 
 - PCA of just DEGs across temp, time, and interaction of temp/time
