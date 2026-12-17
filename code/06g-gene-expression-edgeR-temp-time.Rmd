@@ -509,7 +509,7 @@ resid.pearson %>% #Take residual information
   theme_classic() #Classic theme
 ```
 
-The distribution is normally distributed!
+The distribution is normally distributed! There's the sliiiightest right skew, but the rest of the distribution looks good.
 
 ### Create contrast matrix
 
@@ -592,10 +592,51 @@ nrow(DEG.temp) #171 temperature DEG
 write.csv(DEG.temp, "edgeR/DEG-temperature-only.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
+### Heatmap of DEG
+
+```{r}
+heatmapTemp <- crabMetadata.noDay0.outRem %>% #Take metadata without outlier
+  mutate(., Temperature = case_when(treatment == "25C" ~ "25ºC",
+                                    treatment == "05C" ~ "5ºC")) %>% #Create a new column with temperature information for legend
+  dplyr::select(Temperature) #Keep only temperature information
+head(heatmapTemp) #Column annotation information
+```
+
+```{r}
+heatmapTempColors <- list(Temperature = c("25ºC" = plotColors[1],
+                                          "5ºC" = plotColors[3])) #Create a list of colors for column annotations
+heatmapTempColors #Column annotation colors
+```
+
+```{r}
+cpm.temp <- cbind(testResults.temp$genes, #Get list of transcripts
+                  cpm(DGEList.noDay0.outRem.filtered, prior.count = 1, log = TRUE)) %>% #Calculate CPM for genes
+  left_join(x = DEG.temp,
+            y = .,
+            by = "transcriptID") %>% #Join with list of DEGs
+  dplyr::select(-c(transcriptID, logFC:p.adj)) #Keep only count information
+head(cpm.temp) #Confirm CPM dataframe creation
+```
+
+```{r}
+# pdf("edgeR/figures/DEG-heatmap-treatment.pdf", width = 11, height = 8.5)
+
+ComplexHeatmap::pheatmap(as.matrix(cpm.temp), #Take CPM dataframe and convert to a matrix
+                         cluster_row = TRUE, show_rownames = FALSE, #Do not cluster by row (transcripts) and do not show transcript names
+                         scale = "row", #Scale by row
+                         cluster_cols = TRUE, show_colnames = FALSE, #Cluster by columns and do not show column names
+                         annotation_col = heatmapTemp, annotation_colors = heatmapTempColors, annotation_names_col = FALSE, #Add custom column annotation information and colors. Do not show names for column annotation tracks
+                         heatmap_legend_param = list(title = "") #Remove legend title
+) 
+
+# dev.off()
+```
+
 ### PCA of DEG
 
 ```{r}
-transCountMatrix.temp <- cbind(DGEList.noDay0.outRem.filtered$genes, DGEList.noDay0.outRem.filtered$counts) %>% #Combine transcript IDs with counts
+transCountMatrix.temp <- cbind(DGEList.noDay0.outRem.filtered$genes, 
+                               cpm(DGEList.noDay0.outRem.filtered, prior.count = 1, log = TRUE)) %>% #Combine transcript IDs with counts
   left_join(x = DEG.temp,
             y = .,
             by = "transcriptID") %>% #Join with list of DEGs
@@ -630,46 +671,6 @@ pcaPlot.DEG.temp <- autoplot(scaled.pca.DEG.temp, data = transCountMatrix.temp, 
                                         plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each treatment Do not include loadings. Manually define color, fill, and shapes.
 pcaPlot.DEG.temp
 ggsave("edgeR/figures/DEG-PCA-treatment.pdf", height = 8.5, width = 11)
-```
-
-### Heatmap of DEG
-
-```{r}
-heatmapTemp <- crabMetadata.noDay0.outRem %>% #Take metadata without outlier
-  mutate(., Temperature = case_when(treatment == "25C" ~ "25ºC",
-                                    treatment == "05C" ~ "5ºC")) %>% #Create a new column with temperature information for legend
-  dplyr::select(Temperature) #Keep only temperature information
-head(heatmapTemp) #Column annotation information
-```
-
-```{r}
-heatmapTempColors <- list(Temperature = c("25ºC" = plotColors[1],
-                                          "5ºC" = plotColors[3])) #Create a list of colors for column annotations
-heatmapTempColors #Column annotation colors
-```
-
-```{r}
-cpm.temp <- cbind(testResults.temp$genes, #Get list of transcripts
-                  cpm(testResults.temp, prior.count = 1, log = TRUE)) %>% #Calculate CPM for genes
-  left_join(x = DEG.temp,
-            y = .,
-            by = "transcriptID") %>% #Join with list of DEGs
-  dplyr::select(-c(transcriptID, logFC:p.adj)) #Keep only count information
-head(cpm.temp) #Confirm CPM dataframe creation
-```
-
-```{r}
-# pdf("edgeR/figures/DEG-heatmap-treatment.pdf", width = 11, height = 8.5)
-
-ComplexHeatmap::pheatmap(as.matrix(cpm.temp), #Take CPM dataframe and convert to a matrix
-                         cluster_row = TRUE, show_rownames = FALSE, #Do not cluster by row (transcripts) and do not show transcript names
-                         scale = "row", #Scale by row
-                         cluster_cols = TRUE, show_colnames = FALSE, #Cluster by columns and do not show column names
-                         annotation_col = heatmapTemp, annotation_colors = heatmapTempColors, annotation_names_col = FALSE, #Add custom column annotation information and colors. Do not show names for column annotation tracks
-                         heatmap_legend_param = list(title = "") #Remove legend title
-) 
-
-# dev.off()
 ```
 
 ## Time only
@@ -919,10 +920,63 @@ head(DEG.tempDay) #Confirm creation of DEG list
 write.csv(DEG.tempDay, "edgeR/DEG-temperature-day.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
+### Heatmap of DEG
+
+```{r}
+cpm.tempDay <- cbind(testResults.tempDay$genes, #Get list of transcripts
+                     cpm(DGEList.noDay0.outRem.filtered, prior.count = 1, log = TRUE)) %>% #Calculate CPM for genes
+  left_join(x = DEG.tempDay,
+            y = .,
+            by = "transcriptID") %>% #Join with list of DEGs
+  dplyr::select(-c(transcriptID, logFC.tempDay.7vs1:p.adj)) #Keep only count information
+head(cpm.tempDay) #Confirm  CPM dataframe creation
+```
+
+```{r}
+heatmapTempDay <- crabMetadata.noDay0.outRem %>% #Take metadata without outlier
+  mutate(., Treatment = case_when(treatment_day == "T25C_D01" ~ "25ºC at Day 01",
+                                  treatment_day == "T25C_D07" ~ "25ºC at Day 07",
+                                  treatment_day == "T25C_D21" ~ "25ºC at Day 21",
+                                  treatment_day == "T25C_D42" ~ "25ºC at Day 42",
+                                  treatment_day == "T05C_D01" ~ "5ºC at Day 01",
+                                  treatment_day == "T05C_D07" ~ "5ºC at Day 07",
+                                  treatment_day == "T05C_D21" ~ "5ºC at Day 21",
+                                  treatment_day == "T05C_D42" ~ "5ºC at Day 42")) %>% #Create a new column with treatment information for legend
+  dplyr::select(Treatment) #Keep only treatment information
+head(heatmapTempDay) #Column annotation information
+```
+
+```{r}
+heatmapTempDayColors <- list(Treatment = c("25ºC at Day 01" = plotColors3[5],
+                                        "25ºC at Day 07" = plotColors3[6],
+                                        "25ºC at Day 21" = plotColors3[7],
+                                        "25ºC at Day 42" = plotColors3[8],
+                                        "5ºC at Day 01" = plotColors3[1],
+                                        "5ºC at Day 07" = plotColors3[2],
+                                        "5ºC at Day 21" = plotColors3[3],
+                                        "5ºC at Day 42" = plotColors3[4])) #Create a list of colors for column annotations
+heatmapTempDayColors #Column annotation colors
+```
+
+```{r}
+#pdf("DEG-heatmap-treatment-day.pdf", width = 11, height = 8.5)
+
+ComplexHeatmap::pheatmap(as.matrix(cpm.tempDay), #Take CPM dataframe and convert to a matrix
+                         cluster_row = TRUE, show_rownames = FALSE, #Do not cluster by row (transcripts) and do not show transcript names
+                         scale = "row", #Scale by row
+                         cluster_cols = TRUE, show_colnames = FALSE, #Cluster by columns and do not show column names
+                         annotation_col = heatmapTempDay, annotation_colors = heatmapTempDayColors, annotation_names_col = FALSE, #Add custom column annotation information and colors. Do not show names for column annotation tracks
+                         heatmap_legend_param = list(title = "") #Remove legend title
+) 
+
+#dev.off()
+```
+
 ### PCA of DEG
 
 ```{r}
-transCountMatrix.tempDay <- cbind(DGEList.noDay0.outRem.filtered$genes, DGEList.noDay0.outRem.filtered$counts) %>% #Combine transcript IDs with counts
+transCountMatrix.tempDay <- cbind(DGEList.noDay0.outRem.filtered$genes, 
+                                  cpm(DGEList.noDay0.outRem.filtered, prior.count = 1, log = TRUE)) %>% #Combine transcript IDs with counts
   left_join(x = DEG.tempDay,
             y = .,
             by = "transcriptID") %>% #Join with list of DEGs
@@ -964,61 +1018,60 @@ pcaPlot.DEG.tempDay
 ggsave("edgeR/figures/DEG-PCA-treatment-day.pdf", height = 8.5, width = 11)
 ```
 
-### Heatmap of DEG
+### Conduct PERMANOVA
 
 ```{r}
-heatmapTempDay <- crabMetadata.noDay0.outRem %>% #Take metadata without outlier
-  mutate(., Treatment = case_when(treatment_day == "T25C_D01" ~ "25ºC at Day 01",
-                                  treatment_day == "T25C_D07" ~ "25ºC at Day 07",
-                                  treatment_day == "T25C_D21" ~ "25ºC at Day 21",
-                                  treatment_day == "T25C_D42" ~ "25ºC at Day 42",
-                                  treatment_day == "T05C_D01" ~ "5ºC at Day 01",
-                                  treatment_day == "T05C_D07" ~ "5ºC at Day 07",
-                                  treatment_day == "T05C_D21" ~ "5ºC at Day 21",
-                                  treatment_day == "T05C_D42" ~ "5ºC at Day 42")) %>% #Create a new column with treatment information for legend
-  dplyr::select(Treatment) #Keep only treatment information
-head(heatmapTempDay) #Column annotation information
+dissim.tempDay <- vegdist(scale((transMetabData %>% filter(., day != "0"))[-c(1:13)]), "euclidean") #Create euclidean dissimilarity matrix to use for perMANOVA and PERMDISP
 ```
 
 ```{r}
-heatmapTempDayColors <- list(Treatment = c("25ºC at Day 01" = plotColors3[5],
-                                        "25ºC at Day 07" = plotColors3[6],
-                                        "25ºC at Day 21" = plotColors3[7],
-                                        "25ºC at Day 42" = plotColors3[8],
-                                        "5ºC at Day 01" = plotColors3[1],
-                                        "5ºC at Day 07" = plotColors3[2],
-                                        "5ºC at Day 21" = plotColors3[3],
-                                        "5ºC at Day 42" = plotColors3[4])) #Create a list of colors for column annotations
-heatmapTempDayColors #Column annotation colors
+permanova.TT <- adonis2(dissim.TT ~ as.factor(treatment)*as.factor(day), data = (transMetabData %>% filter(., day != "0")), method = 'eu', by = "terms") #Conduct global PERMANOVA to assess significance of trends in PCA. Scale metabolomics data and assess influence of treatment, day, and treatment x day on metabolite profiles. Include "by = "terms"" to ensure test assess significance for each term.
+permanova.TT #Significant influence of temperature, day, and their interaction on metabolomes
 ```
 
 ```{r}
-cpm.tempDay <- cbind(testResults.tempDay$genes, #Get list of transcripts
-                     cpm(testResults.tempDay, prior.count = 1, log = TRUE)) %>% #Calculate CPM for genes
-  left_join(x = DEG.tempDay,
-            y = .,
-            by = "transcriptID") %>% #Join with list of DEGs
-  dplyr::select(-c(transcriptID, logFC.tempDay.7vs1:p.adj)) #Keep only count information
-head(cpm.tempDay) #Confirm CPM dataframe creation
+broom::tidy(permanova.TT) %>%
+  write.csv(., "PCA/all-data-PERMANOVA-temperatureDay.csv", quote = FALSE) #Save PERMANOVA output
 ```
 
 ```{r}
-#pdf("DEG-heatmap-treatment-day.pdf", width = 11, height = 8.5)
-
-ComplexHeatmap::pheatmap(as.matrix(cpm.tempDay), #Take CPM dataframe and convert to a matrix
-                         cluster_row = TRUE, show_rownames = FALSE, #Do not cluster by row (transcripts) and do not show transcript names
-                         scale = "row", #Scale by row
-                         cluster_cols = TRUE, show_colnames = FALSE, #Cluster by columns and do not show column names
-                         annotation_col = heatmapTempDay, annotation_colors = heatmapTempDayColors, annotation_names_col = FALSE, #Add custom column annotation information and colors. Do not show names for column annotation tracks
-                         heatmap_legend_param = list(title = "") #Remove legend title
-) 
-
-#dev.off()
+disp.TT.temp <- betadisper(dissim.TT, group = as.factor((transMetabData %>% filter(., day != "0"))$treatment), type = 'centroid') #Run a beta dispersion model to assess if significant differences are due to differences in group centroid or variance
+plot(disp.TT.temp) #Dispersion differences exist
+boxplot(disp.TT.temp) #Show distance to group centroids, can clearly see dispersion differences between 30 and the other two
+anova(disp.TT.temp) #Variance is different between groups. Temperature significance is due to centroid and dispersion differences
 ```
+
+```{r}
+disp.TT.day <- betadisper(dissim.TT, group = as.factor((transMetabData %>% filter(., day != "0"))$day), type = 'centroid') #Run a beta dispersion model to assess if significant differences are due to differences in group centroid or variance
+plot(disp.TT.day) #Dispersion differences exist
+boxplot(disp.TT.day) #Show distance to group centroids, can clearly see dispersion differences between 30 and the other two
+anova(disp.TT.day) #Variance is similar between groups. Day significance is due to centroid differences only
+```
+
+```{r}
+disp.TT.tempDay <- betadisper(dissim.TT, group = as.factor((transMetabData %>% filter(., day != "0"))$treatment_day), type = 'centroid') #Run a beta dispersion model to assess if significant differences are due to differences in group centroid or variance
+plot(disp.TT.tempDay) #Dispersion differences exist
+boxplot(disp.TT.tempDay) #Show distance to group centroids, can clearly see dispersion differences between 30 and the other two
+anova(disp.TT.tempDay) #Variance is not different between groups. Interaction significance is due to centroid differences only
+```
+
+```{r}
+rbind(broom::tidy(anova(disp.TT.temp)) %>%
+        mutate(var = "temperature"),
+      broom::tidy(anova(disp.TT.day)) %>%
+        mutate(var = "day"),
+      broom::tidy(anova(disp.TT.tempDay)) %>%
+        mutate(var = "interaction")) %>%
+  mutate(., p.adj = p.adjust(p.value, method = "bonferroni")) %>%
+  write.csv("PCA/all-data-PERMDISP-temperatureDay.csv", quote = FALSE, row.names = FALSE) #Combine PERMDISP output for each variable and add specifics for which variable was tested. Save output
+```
+
+
 
 
 # NOTES FOR NEXT TIME
 
-- heatmaps
+- remake PCAs with logCPM instead of raw counts?
 - permanova/permdisps for PCAs
 - early vs late (easier to map to metabolomics data)
+
