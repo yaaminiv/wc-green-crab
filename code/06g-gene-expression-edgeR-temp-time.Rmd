@@ -603,18 +603,42 @@ DEG.temp
 ```
 
 ```{r}
-cbind(DGEList.noDay0.outRem.filtered$genes, DGEList.noDay0.outRem.filtered$counts) %>%
+transCountMatrix.temp <- cbind(DGEList.noDay0.outRem.filtered$genes, DGEList.noDay0.outRem.filtered$counts) %>% #Combine transcript IDs with counts
   left_join(x = DEG.temp,
             y = .,
-            by = "transcriptID")
+            by = "transcriptID") %>% #Join with list of DEGs
+  dplyr::select(-c(logFC:p.adj)) %>% #Keep only count information
+  column_to_rownames(., var = "transcriptID") %>% #Convert column to rownames
+  t(.) %>% as.data.frame(.) %>% #Transpose and convert to a dataframe
+  rownames_to_column(., var = "crab.ID") %>% #Convert rownames to crab.ID column
+  left_join(x = crabMetadata.noDay0.outRem,
+            y = ., 
+            by = "crab.ID") #Join with metadata
 ```
-
 
 ```{r}
-plotMDS(DGEList.noDay0.outRem.filtered)
+scaled.pca.DEG.temp <- prcomp(transCountMatrix.temp[-c(1:8)], scale = TRUE, center = TRUE) #Use prcomp to perform a centered and scaled PCA calculation
+summary(scaled.pca.DEG.temp) #Standard deviations for each PC
 ```
 
-
+```{r}
+pcaPlot.DEG.temp <- autoplot(scaled.pca.DEG.temp, data = transCountMatrix.temp, x = 1, y = 2,
+                         size = 3, alpha = 0.8, colour = "treatment", shape = "treatment", 
+                         frame = TRUE, frame.colour = "treatment", loadings = FALSE) +
+  scale_color_manual(values = c(plotColors[3], plotColors[1]),
+                     labels = c("5", "25"),
+                     name = "Temperature (ºC)") +
+  scale_fill_manual(values = c(plotColors[3], plotColors[1]),
+                    labels = c("5", "25"),
+                    name = "Temperature (ºC)") +
+  scale_shape_manual(values = c(15, 17),
+                     labels = c("5", "25"),
+                     name = "Temperature (ºC)") +
+  theme_classic(base_size = 15) + theme(legend.position = "right",
+                                        plot.background = element_blank()) #Use autoplot to plot the prcomp object. Color points and confidence ellipses by treatment, and have different shapes for each treatment Do not include loadings. Manually define color, fill, and shapes.
+pcaPlot.DEG.temp
+ggsave("edgeR/figures/DEG-PCA-treatment.pdf", height = 8.5, width = 11)
+```
 ## Time only
 
 What transcriptional pathways are dynamic over time?
@@ -640,7 +664,7 @@ What are the specific transcriptional pathways activated at 25ºC and 5ºC for a
 
 ```{r}
 testResults.day1 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
-                              contrast = tempTimeModel.contrasts[, "day1.25v5"] #Specify contrast from contrast matrix
+                               contrast = tempTimeModel.contrasts[, "day1.25v5"] #Specify contrast from contrast matrix
 ) #Obtain test estimates
 is.de_testResults.day1 <- decideTests(testResults.day1, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
 summary(is.de_testResults.day1) #At day 1: 49 with higher expression at 5ºC, 21 with higher expression at 25ºC
@@ -692,7 +716,7 @@ write.csv(DEG.day1, "edgeR/DEG-temperature-day1.csv", row.names = FALSE, quote =
 
 ```{r}
 testResults.day7 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
-                              contrast = tempTimeModel.contrasts[, "day7.25v5"] #Specify contrast from contrast matrix
+                               contrast = tempTimeModel.contrasts[, "day7.25v5"] #Specify contrast from contrast matrix
 ) #Obtain test estimates
 ```
 
@@ -742,7 +766,7 @@ write.csv(DEG.day7, "edgeR/DEG-temperature-day7.csv", row.names = FALSE, quote =
 
 ```{r}
 testResults.day21 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
-                              contrast = tempTimeModel.contrasts[, "day21.25v5"] #Specify contrast from contrast matrix
+                                contrast = tempTimeModel.contrasts[, "day21.25v5"] #Specify contrast from contrast matrix
 ) #Obtain test estimates
 ```
 
@@ -792,7 +816,7 @@ write.csv(DEG.day21, "edgeR/DEG-temperature-day21.csv", row.names = FALSE, quote
 
 ```{r}
 testResults.day42 <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
-                              contrast = tempTimeModel.contrasts[, "day42.25v5"] #Specify contrast from contrast matrix
+                                contrast = tempTimeModel.contrasts[, "day42.25v5"] #Specify contrast from contrast matrix
 ) #Obtain test estimates
 ```
 
