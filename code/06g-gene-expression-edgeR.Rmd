@@ -260,7 +260,7 @@ colnames(y)[57]
 #finding the exact column with the outlier in the PCA data frame and what the name of the column is. 
 ```
 
-##Removing Outlier sample 5-010
+###Removing Outlier sample 5-010
 ```{r}
 y <- y[, colnames(y) != "5-010"]
 groups <- groups[colnames(y)]
@@ -273,7 +273,7 @@ colnames(y)
 #making sure that the column was removed. 
 ```
 
-##Recalculating logCPM
+###Recalculating logCPM
 
 ```{r}
 logCPM <- cpm(y, log = TRUE)
@@ -295,7 +295,7 @@ table(groups)
 
 
 
-##PCA for Temperature
+#PCA for Temperature
 
 
 ```{r}
