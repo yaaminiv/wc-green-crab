@@ -615,8 +615,8 @@ summary(scaled.pca.DEG.temp) #Standard deviations for each PC
 
 ```{r}
 pcaPlot.DEG.temp <- autoplot(scaled.pca.DEG.temp, data = transCountMatrix.temp, x = 1, y = 2,
-                         size = 3, alpha = 0.8, colour = "treatment", shape = "treatment", 
-                         frame = TRUE, frame.colour = "treatment", loadings = FALSE) +
+                             size = 3, alpha = 0.8, colour = "treatment", shape = "treatment", 
+                             frame = TRUE, frame.colour = "treatment", loadings = FALSE) +
   scale_color_manual(values = c(plotColors[3], plotColors[1]),
                      labels = c("5", "25"),
                      name = "Temperature (ºC)") +
@@ -632,6 +632,50 @@ pcaPlot.DEG.temp
 ggsave("edgeR/figures/DEG-PCA-treatment.pdf", height = 8.5, width = 11)
 ```
 
+### Heatmap of DEG
+
+```{r}
+heatmapTemp <- crabMetadata.noDay0.outRem %>% #Take metadata without outlier
+  mutate(., Temperature = case_when(treatment == "25C" ~ "25ºC",
+                                    treatment == "05C" ~ "5ºC")) %>% #Create a new column with temperature information for legend
+  dplyr::select(Temperature) #Keep only temperature information
+head(heatmapTemp) #Column annotation information
+```
+
+```{r}
+heatmapTempColors <- list(Temperature = c("25ºC" = plotColors[1],
+                                          "5ºC" = plotColors[3])) #Create a list of colors for column annotations
+heatmapTempColors #Column annotation colors
+```
+
+```{r}
+cpm.temp <- cbind(testResults.temp$genes, #Get list of transcripts
+                  cpm(testResults.temp, prior.count = 1, log = TRUE)) %>% #Calculate CPM for genes
+  left_join(x = DEG.temp,
+            y = .,
+            by = "transcriptID") %>% #Join with list of DEGs
+  dplyr::select(-c(transcriptID, logFC:p.adj)) #Keep only count information
+head(cpm.temp) #Confirm CPM dataframe creation
+```
+
+```{r}
+#pdf("DEG-heatmap-treatment.pdf", width = 11, height = 8.5)
+
+ComplexHeatmap::pheatmap(as.matrix(cpm.temp), #Take CPM dataframe and convert to a matrix
+                         cluster_row = TRUE, show_rownames = FALSE, #Do not cluster by row (transcripts) and do not show transcript names
+                         scale = "row", #Scale by row
+                         cluster_cols = TRUE, show_colnames = FALSE, #Cluster by columns and do not show column names
+                         annotation_col = heatmapTemp, annotation_colors = heatmapTempColors, annotation_names_col = FALSE, #Add custom column annotation information and colors. Do not show names for column annotation tracks
+                         heatmap_legend_param = list(title = "") #Remove legend title
+) 
+
+#dev.off()
+```
+
+
+
+
+
 ## Time only
 
 What transcriptional pathways are dynamic over time?
@@ -643,11 +687,6 @@ testResults.day <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit informatio
 is.de_testResults.day <- decideTests(testResults.day, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
 summary(is.de_testResults.day) #182 significantly different when comparing across days irrespective of time. Summary does not break down up- and downregulated transcripts since there are more than two categories being compared.
 ```
-
-```{r}
-head(testResults.day$table)
-```
-
 
 ## Pairwise temperature x time contrasts
 
@@ -908,8 +947,8 @@ summary(scaled.pca.DEG.tempDay) #Standard deviations for each PC
 
 ```{r}
 pcaPlot.DEG.tempDay <- autoplot(scaled.pca.DEG.tempDay, data = transCountMatrix.tempDay, x = 1, y = 2,
-                         size = 3, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
-                         frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
+                                size = 3, alpha = 0.8, colour = "treatment_day", shape = "treatment_day", 
+                                frame = TRUE, frame.colour = "treatment_day", loadings = FALSE) +
   scale_color_manual(values = plotColors3,
                      labels = c("5ºC at Day 1", "5ºC at Day 7", "5ºC at Day 21", "5ºC at Day 42",
                                 "25ºC at Day 1", "25ºC at Day 7", "25ºC at Day 21", "25ºC at Day 42"),
@@ -934,9 +973,8 @@ ggsave("edgeR/figures/DEG-PCA-treatment-day.pdf", height = 8.5, width = 11)
 
 
 
-
 # NOTES FOR NEXT TIME
 
-- PCA of just DEGs across temp, time, and interaction of temp/time
-- heatmaps?
-- should i have coded time as a continuous variable instead of a factor...?!
+- heatmaps
+- permanova/permdisps for PCAs
+- early vs late (easier to map to metabolomics data)
