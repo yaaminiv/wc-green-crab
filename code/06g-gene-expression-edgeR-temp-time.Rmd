@@ -659,7 +659,7 @@ head(cpm.temp) #Confirm CPM dataframe creation
 ```
 
 ```{r}
-#pdf("DEG-heatmap-treatment.pdf", width = 11, height = 8.5)
+# pdf("edgeR/figures/DEG-heatmap-treatment.pdf", width = 11, height = 8.5)
 
 ComplexHeatmap::pheatmap(as.matrix(cpm.temp), #Take CPM dataframe and convert to a matrix
                          cluster_row = TRUE, show_rownames = FALSE, #Do not cluster by row (transcripts) and do not show transcript names
@@ -669,12 +669,8 @@ ComplexHeatmap::pheatmap(as.matrix(cpm.temp), #Take CPM dataframe and convert to
                          heatmap_legend_param = list(title = "") #Remove legend title
 ) 
 
-#dev.off()
+# dev.off()
 ```
-
-
-
-
 
 ## Time only
 
@@ -968,9 +964,45 @@ pcaPlot.DEG.tempDay
 ggsave("edgeR/figures/DEG-PCA-treatment-day.pdf", height = 8.5, width = 11)
 ```
 
+### Heatmap of DEG
 
+```{r}
+heatmapTempDay <- crabMetadata.noDay0.outRem %>% #Take metadata without outlier
+  mutate(., Temperature = case_when(treatment == "25C" ~ "25ºC",
+                                    treatment == "05C" ~ "5ºC")) %>% #Create a new column with temperature information for legend
+  dplyr::select(Temperature) #Keep only temperature information
+head(heatmapTemp) #Column annotation information
+```
 
+```{r}
+heatmapTempColors <- list(Temperature = c("25ºC" = plotColors[1],
+                                          "5ºC" = plotColors[3])) #Create a list of colors for column annotations
+heatmapTempColors #Column annotation colors
+```
 
+```{r}
+cpm.tempDay <- cbind(testResults.tempDay$genes, #Get list of transcripts
+                  cpm(testResults.tempDay, prior.count = 1, log = TRUE)) %>% #Calculate CPM for genes
+  left_join(x = DEG.tempDay,
+            y = .,
+            by = "transcriptID") %>% #Join with list of DEGs
+  dplyr::select(-c(transcriptID, logFC:p.adj)) #Keep only count information
+head(cpm.tempDay) #Confirm CPM dataframe creation
+```
+
+```{r}
+#pdf("DEG-heatmap-treatment-.pdf", width = 11, height = 8.5)
+
+ComplexHeatmap::pheatmap(as.matrix(cpm.tempDay), #Take CPM dataframe and convert to a matrix
+                         cluster_row = TRUE, show_rownames = FALSE, #Do not cluster by row (transcripts) and do not show transcript names
+                         scale = "row", #Scale by row
+                         cluster_cols = TRUE, show_colnames = FALSE, #Cluster by columns and do not show column names
+                         annotation_col = heatmapTemp, annotation_colors = heatmapTempColors, annotation_names_col = FALSE, #Add custom column annotation information and colors. Do not show names for column annotation tracks
+                         heatmap_legend_param = list(title = "") #Remove legend title
+) 
+
+#dev.off()
+```
 
 
 # NOTES FOR NEXT TIME
