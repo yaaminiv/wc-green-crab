@@ -968,36 +968,48 @@ ggsave("edgeR/figures/DEG-PCA-treatment-day.pdf", height = 8.5, width = 11)
 
 ```{r}
 heatmapTempDay <- crabMetadata.noDay0.outRem %>% #Take metadata without outlier
-  mutate(., Temperature = case_when(treatment == "25C" ~ "25ºC",
-                                    treatment == "05C" ~ "5ºC")) %>% #Create a new column with temperature information for legend
-  dplyr::select(Temperature) #Keep only temperature information
-head(heatmapTemp) #Column annotation information
+  mutate(., Treatment = case_when(treatment_day == "T25C_D01" ~ "25ºC at Day 01",
+                                  treatment_day == "T25C_D07" ~ "25ºC at Day 07",
+                                  treatment_day == "T25C_D21" ~ "25ºC at Day 21",
+                                  treatment_day == "T25C_D42" ~ "25ºC at Day 42",
+                                  treatment_day == "T05C_D01" ~ "5ºC at Day 01",
+                                  treatment_day == "T05C_D07" ~ "5ºC at Day 07",
+                                  treatment_day == "T05C_D21" ~ "5ºC at Day 21",
+                                  treatment_day == "T05C_D42" ~ "5ºC at Day 42")) %>% #Create a new column with treatment information for legend
+  dplyr::select(Treatment) #Keep only treatment information
+head(heatmapTempDay) #Column annotation information
 ```
 
 ```{r}
-heatmapTempColors <- list(Temperature = c("25ºC" = plotColors[1],
-                                          "5ºC" = plotColors[3])) #Create a list of colors for column annotations
-heatmapTempColors #Column annotation colors
+heatmapTempDayColors <- list(Treatment = c("25ºC at Day 01" = plotColors3[5],
+                                        "25ºC at Day 07" = plotColors3[6],
+                                        "25ºC at Day 21" = plotColors3[7],
+                                        "25ºC at Day 42" = plotColors3[8],
+                                        "5ºC at Day 01" = plotColors3[1],
+                                        "5ºC at Day 07" = plotColors3[2],
+                                        "5ºC at Day 21" = plotColors3[3],
+                                        "5ºC at Day 42" = plotColors3[4])) #Create a list of colors for column annotations
+heatmapTempDayColors #Column annotation colors
 ```
 
 ```{r}
 cpm.tempDay <- cbind(testResults.tempDay$genes, #Get list of transcripts
-                  cpm(testResults.tempDay, prior.count = 1, log = TRUE)) %>% #Calculate CPM for genes
+                     cpm(testResults.tempDay, prior.count = 1, log = TRUE)) %>% #Calculate CPM for genes
   left_join(x = DEG.tempDay,
             y = .,
             by = "transcriptID") %>% #Join with list of DEGs
-  dplyr::select(-c(transcriptID, logFC:p.adj)) #Keep only count information
+  dplyr::select(-c(transcriptID, logFC.tempDay.7vs1:p.adj)) #Keep only count information
 head(cpm.tempDay) #Confirm CPM dataframe creation
 ```
 
 ```{r}
-#pdf("DEG-heatmap-treatment-.pdf", width = 11, height = 8.5)
+#pdf("DEG-heatmap-treatment-day.pdf", width = 11, height = 8.5)
 
 ComplexHeatmap::pheatmap(as.matrix(cpm.tempDay), #Take CPM dataframe and convert to a matrix
                          cluster_row = TRUE, show_rownames = FALSE, #Do not cluster by row (transcripts) and do not show transcript names
                          scale = "row", #Scale by row
                          cluster_cols = TRUE, show_colnames = FALSE, #Cluster by columns and do not show column names
-                         annotation_col = heatmapTemp, annotation_colors = heatmapTempColors, annotation_names_col = FALSE, #Add custom column annotation information and colors. Do not show names for column annotation tracks
+                         annotation_col = heatmapTempDay, annotation_colors = heatmapTempDayColors, annotation_names_col = FALSE, #Add custom column annotation information and colors. Do not show names for column annotation tracks
                          heatmap_legend_param = list(title = "") #Remove legend title
 ) 
 
