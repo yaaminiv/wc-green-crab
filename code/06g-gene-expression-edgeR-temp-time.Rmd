@@ -452,7 +452,7 @@ Interestingly, there are not large differences in the global transcriptome acros
 ## Estimate dispersion
 
 ```{r}
-estDisp.noDay0.outRem <- estimateDisp(DGEList.noDay0.outRem, robust = TRUE) #Estimate dispersion coefficients and mean dispersal
+estDisp.noDay0.outRem <- estimateDisp(DGEList.noDay0.outRem.filtered, robust = TRUE) #Estimate dispersion coefficients and mean dispersal
 plotBCV(estDisp.noDay0.outRem) #Plot tagwise dispersal and impose w/ mean dispersal and trendline
 ```
 
@@ -509,7 +509,7 @@ resid.pearson %>% #Take residual information
   theme_classic() #Classic theme
 ```
 
-The distribution is slightly right skewed, not not egriously.
+The distribution is normally distributed!
 
 ### Create contrast matrix
 
@@ -585,8 +585,34 @@ DEG.temp <- cbind(testResults.temp$genes, testResults.temp$table) %>% #Bind tran
   filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
   arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
 head(DEG.temp) #Confirm creation of DEG list
+```
+
+```{r}
 write.csv(DEG.temp, "edgeR/DEG-temperature-only.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
+
+### PCA of DEG
+
+```{r}
+head(DEG.temp)
+```
+
+```{r}
+DEG.temp
+```
+
+```{r}
+cbind(DGEList.noDay0.outRem.filtered$genes, DGEList.noDay0.outRem.filtered$counts) %>%
+  left_join(x = DEG.temp,
+            y = .,
+            by = "transcriptID")
+```
+
+
+```{r}
+plotMDS(DGEList.noDay0.outRem.filtered)
+```
+
 
 ## Time only
 
@@ -655,6 +681,9 @@ DEG.day1 <- cbind(testResults.day1$genes, testResults.day1$table) %>% #Bind tran
   filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
   arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
 head(DEG.day1) #Confirm creation of DEG list
+```
+
+```{r}
 write.csv(DEG.day1, "edgeR/DEG-temperature-day1.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
@@ -702,6 +731,9 @@ DEG.day7 <- cbind(testResults.day7$genes, testResults.day7$table) %>% #Bind tran
   filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
   arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
 head(DEG.day7) #Confirm creation of DEG list
+```
+
+```{r}
 write.csv(DEG.day7, "edgeR/DEG-temperature-day7.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
@@ -749,6 +781,9 @@ DEG.day21 <- cbind(testResults.day21$genes, testResults.day21$table) %>% #Bind t
   filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
   arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
 head(DEG.day21) #Confirm creation of DEG list
+```
+
+```{r}
 write.csv(DEG.day21, "edgeR/DEG-temperature-day21.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
@@ -796,8 +831,12 @@ DEG.day42 <- cbind(testResults.day42$genes, testResults.day42$table) %>% #Bind t
   filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
   arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
 head(DEG.day42) #Confirm creation of DEG list
+```
+
+```{r}
 write.csv(DEG.day42, "edgeR/DEG-temperature-day42.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
+
 
 ## Interaction between temperature and day
 
