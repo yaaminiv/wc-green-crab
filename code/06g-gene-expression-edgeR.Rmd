@@ -213,7 +213,7 @@ nrow(filtered_15vs25)
 #kept 463 DEG's
 ```
 
-####Removing Outlier sample 5-010
+##Removing Outlier sample 5-010
 ```{r}
 y <- y[, colnames(y) != "5-010"]
 groups <- groups[colnames(y)]
@@ -275,7 +275,7 @@ colnames(y)[57]
 
 
 
-##PCA for Temperature
+###PCA for Temperature
 
 
 ```{r}
@@ -304,7 +304,7 @@ ggsave("../output/06f-gene-expression/EdgeR_PCAcraball.pdf", width = 11, height 
 
 
 
-##PCA for Day 
+###PCA for Day 
 
 <!-- #Importing dataset with day  -->
 ```{r}
@@ -378,7 +378,7 @@ ggplot(pca_data_day, aes(PC1, PC2, group = day, color = day, shape = day)) +
 
 
 
-##PCA: Temperature & Day
+###PCA: Temperature & Day
 
 ```{r}
 ggplot(pca_data_day, aes(PC1, PC2, group = day, color = day, shape = treatment)) +
@@ -401,7 +401,7 @@ ggplot(pca_data_day, aes(PC1, PC2, group = day, color = day, shape = treatment))
 ggsave("../output/06f-gene-expression/Day_temperature_PCA.pdf", width = 11, height = 8.5) #has Rstudio save the image in the designated location.
 ```
 
-##PCA Temp & Genotype 
+###PCA Temp & Genotype 
 
 ```{r}
 Genotype_data <- read.csv(file = "../data/genotype/2023-crab-genotype.csv") %>%
@@ -471,7 +471,7 @@ ggsave("../output/06f-gene-expression/Temperature_Genotype_PCA.pdf", width = 11,
 
 
 
-##PCA Sex & Temperature  
+###PCA Sex & Temperature  
 
 
 ```{r}
