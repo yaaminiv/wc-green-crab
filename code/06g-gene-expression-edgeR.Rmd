@@ -601,7 +601,7 @@ Integument color will be a bar graph (x = integument color, y = number of crabs)
 Carapace width will be a histogram (numerical values) (x = carapace width, y = number of crabs)
 Weight is also a histogram (x = weight, y = number of crabs) 
 
-### Histogram of weight 
+#### Histogram of weight 
 
 ```{r}
 hist(crabs_to_investigate_Metadata$weight)
@@ -609,7 +609,7 @@ ggsave("../output/06f-gene-expression/crabs-to-investigate-weight.pdf", width = 
 ```
 
 
-###Histogram for Carapace width
+####Histogram for Carapace width
 
 ```{r}
 hist(crabs_to_investigate_Metadata$carapace.width)
@@ -617,7 +617,7 @@ ggsave("../output/06f-gene-expression/crabs-to-investigate-width.pdf", width = 1
 ```
 
 
-###Bar Plot of Integument color 
+####Bar Plot of Integument color 
 
 ```{r}
 install.packages("ggplot2")
@@ -637,7 +637,7 @@ ggsave("../output/06f-gene-expression/IntegumentColor_barplot.pdf", width = 11, 
 
 
 
-##Bar Graph of Crab Sex 
+####Bar Graph of Crab Sex 
 (x = sex, y = number of crabs)
 
 
@@ -653,7 +653,7 @@ ggsave("../output/06f-gene-expression/Sex_Barplot.pdf", width = 11, height = 8.5
 
 
 
-##Genotype bar Graph 
+####Genotype bar Graph 
 (x = genotoype, y = number of crabs)
 
 
