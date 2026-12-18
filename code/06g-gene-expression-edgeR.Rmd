@@ -48,7 +48,7 @@ colnames(salmon.data)[1] <- "ID" #changing the first columns name to "ID"
 head(salmon.data) #shows the first 6 rows of the dataset which allows you to see if your column name was changed accordingly 
 ```
 
-making dataset renaming columns so they fit DGEList
+Renaming columns so they fit DGEList
 ```{r}
 counts_data <- salmon.data #Creates a copy of the data set and names it "countsdata"
 rownames(counts_data) <- counts_data[, 1] #This brought all of the original rows with their titles, and also duplicated the first row, one with the "ID" title, and the original row without a title. 
@@ -103,7 +103,7 @@ raw_groups
 groups <- factor(paste0("G", raw_groups)) #"paste0("G", raw_groups)" joins text together without spaces from the raw_groups. "G" is added in front of each number. Factor makes the labels "G#" into a category.
 ```
 
-## Making DGEList object
+##Making DGEList object
 
 ```{r}
 y <- DGEList(counts = counts_data, group = groups) #function from the edgeR package that stores the count matrix, group labels, total reads per sample, normalization factors. "counts = counts_data" tells edgeR that they are the raw gene counts. "group = groups" tells edgeR which samples belong to which group.
@@ -111,7 +111,7 @@ y <- DGEList(counts = counts_data, group = groups) #function from the edgeR pack
 ```
 
 
-## Filtering and normalization
+##Filtering and normalization
 * This filters out lowly expressed genes
 ```{r}
 keep <- filterByExpr(y) #filters out genes with very low expression 
@@ -139,7 +139,7 @@ fit <- glmQLFit(y_estimateDisp, design, robust=TRUE) #estimates how gene express
 
 
 
-### Comparing 25C and 5C treatments
+###Comparing 25C and 5C treatments
 
 ```{r}
 my.contrasts_25vs5 <- makeContrasts(Group25_vs_5 = G25 - G5, levels = design) 
@@ -152,7 +152,7 @@ nrow(filtered_25vs5) # 29,272 DEGs
 ```
 
 
-#### Logfold change > 2 on 25ºC and 5ºC treatments
+####Logfold change > 2 on 25ºC and 5ºC treatments
 
 ```{r}
 my.contrasts_25vs5 <- makeContrasts(Group25_vs_5 = G25 - G5, levels = design) 
@@ -165,7 +165,7 @@ nrow(filtered_25vs5)
 ```
 
 
-### Comparing 15ºC and 5ºC treatments
+###Comparing 15ºC and 5ºC treatments
 
 ```{r}
 my.contrast_15vs5 <- makeContrasts(Group15_vs_5 = G15 - G5, levels = design) #tells edgeR which groups you want to compare and puts the data under a new group called "my.contrasts"
@@ -215,7 +215,7 @@ nrow(filtered_15vs25)
 
 
 
-## Making the PCA (Principal Component Analysis)
+##Making the PCA (Principal Component Analysis)
 ```{r}
 logCPM <- cpm(y, log = TRUE) #Converts the raw RNA-seq read counts into log Counts Per Million (logCPM) to normalize it.
 
