@@ -550,7 +550,7 @@ ggsave("../output/06f-gene-expression/Temperature_Sex_PCA.pdf", width = 11, heig
 
 #Analyzing the crabs on left side of PCA's 
 
-###Installing new datasets 
+###Installing crab-metadata set
 
 ```{r}
 Metadata <- read.csv(file = "../metadata/crab-metadata.csv") 
@@ -582,7 +582,7 @@ Integument color will be a bar graph (x = integument color, y = number of crabs)
 Carapace width will be a histogram (numerical values) (x = carapace width, y = number of crabs)
 Weight is also a histogram (x = weight, y = number of crabs) 
 
-#### Histogram of weight 
+#### Weight Histogram 
 
 ```{r}
 hist(crabs_to_investigate_Metadata$weight)
@@ -590,7 +590,7 @@ ggsave("../output/06f-gene-expression/crabs-to-investigate-weight.pdf", width = 
 ```
 
 
-####Histogram for Carapace width
+#### Carapace-Width Histogram
 
 ```{r}
 hist(crabs_to_investigate_Metadata$carapace.width)
@@ -598,7 +598,7 @@ ggsave("../output/06f-gene-expression/crabs-to-investigate-width.pdf", width = 1
 ```
 
 
-####Bar Plot of Integument color 
+#### Integument color Bar-Plot 
 
 ```{r}
 install.packages("ggplot2")
@@ -618,7 +618,7 @@ ggsave("../output/06f-gene-expression/IntegumentColor_barplot.pdf", width = 11, 
 
 
 
-####Bar Graph of Crab Sex 
+#### Crab Sex Bar Graph 
 (x = sex, y = number of crabs)
 
 
@@ -635,7 +635,7 @@ ggsave("../output/06f-gene-expression/Sex_Barplot.pdf", width = 11, height = 8.5
 
 
 ####Genotype bar Graph 
-(x = genotoype, y = number of crabs)
+(x = genotype, y = number of crabs)
 
 
 ```{r}
