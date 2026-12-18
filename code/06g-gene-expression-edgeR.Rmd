@@ -651,6 +651,12 @@ ggsave("../output/06f-gene-expression/Genotype_barplot.pdf", width = 11, height 
 
 
 
+#Transcriptome_entapContamRemoved Metadata
+
+
+```{r}
+Transcriptome <- read.delim("../../wc-green-crab/output/06e-entap/final_results/transcriptome_entapContamRemoved.fasta_salmon.TPM.not_cross_norm", header=TRUE , check.names = FALSE) 
+```
 
 
 
