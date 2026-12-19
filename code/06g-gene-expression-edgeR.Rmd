@@ -554,7 +554,7 @@ ggsave("../output/06f-gene-expression/crabs-to-investigate-weight.pdf", width = 
 
 ```{r}
 hist(crabs_to_investigate_Metadata$carapace.width)
-ggsave("../output/06f-gene-expression/crabs-to-investigate-width.pdf", width = 11, height = 8.5)
+ggsave("../output/06f-gene-expression/crabs-to-investigate-width.pdf", width = 11, height = 8.5) #Shows you where you are saving it on your device and its dimensions. 
 ```
 
 
@@ -579,14 +579,13 @@ ggsave("../output/06f-gene-expression/IntegumentColor_barplot.pdf", width = 11, 
 
 
 #### Crab Sex Bar Graph 
-(x = sex, y = number of crabs)
 
 
 ```{r}
 crabs_to_investigate_Metadata %>%
   ggplot(., aes(x = as.character(sex), fill = sex)) +
   geom_bar() +
-  labs(x = "Integument Color", y = "Number of Crabs") +
+  labs(x = "Sex", y = "Number of Crabs") +
   scale_fill_manual (values = c("pink", "blue")) +
   theme_classic() + theme(legend.position = "none")
 ggsave("../output/06f-gene-expression/Sex_Barplot.pdf", width = 11, height = 8.5)
@@ -595,7 +594,6 @@ ggsave("../output/06f-gene-expression/Sex_Barplot.pdf", width = 11, height = 8.5
 
 
 ####Genotype bar Graph 
-(x = genotype, y = number of crabs)
 
 
 ```{r}
@@ -612,7 +610,6 @@ ggsave("../output/06f-gene-expression/Genotype_barplot.pdf", width = 11, height 
 
 
 #Transcriptome_entapContamRemoved Metadata
-
 
 ```{r}
 Transcriptome <- read.delim("../../wc-green-crab/output/06e-entap/final_results/transcriptome_entapContamRemoved.fasta_salmon.TPM.not_cross_norm", header=TRUE , check.names = FALSE) 
