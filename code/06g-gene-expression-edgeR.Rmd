@@ -221,11 +221,6 @@ colnames(y) #Shows the column names in the dataset "y".
 ```
 
 
-```{r}
-"5-010" %in% colnames(y)
-#making sure that the column was removed. 
-```
-
 ####Recalculating logCPM
 
 ```{r}
