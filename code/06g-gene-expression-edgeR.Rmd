@@ -308,18 +308,19 @@ Date <- read.csv("../../wc-green-crab/metadata/metabolomics-sample-list.csv", he
 
 
 ```{r}
-head(Date)
+head(Date) #Shows me the column titles in the dataset. 
 ```
 
 
 ```{r}
-Day <- Date %>%
+Day <- Date %>% #Calling the imported datset "Day".
   rowwise %>% 
   mutate(., day = case_when(date == "6/28/23" ~ "0",
                             date == "6/29/23" ~ "01",
                             date == "7/5/23" ~ "07",
                             date == "7/19/23" ~ "21",
                             date == "8/9/23" ~ "42"))
+#Mutate allowed me to change the dates into specific days in the experiment.
 ```
 
 ```{r}
@@ -334,7 +335,7 @@ head(Day) #Confirm renaming
 <!-- #merging two data sets -->
 
 ```{r}
-head(pca_data)
+head(pca_data) #Shows column names 
 ```
 
 ```{r}
@@ -406,10 +407,12 @@ head(Genotype_data)
 ```
 
 ```{r}
-pca_data_day_gen <- left_join(x = pca_data_day, y = Genotype_data, by = "Sample")
-head(pca_data_day_gen)
+pca_data_day_gen <- left_join(x = pca_data_day, y = Genotype_data, by = "Sample") #Joining the two datasets to make it one.
+head(pca_data_day_gen) #shows column titles in joined dataset. 
 ```
 
+
+Putting in the genotypes for some of the crabs that were missing it 
 ```{r}
 pca_data_day_gen$final.genotype[12] <- "TT" 
 pca_data_day_gen$final.genotype[14] <- "CT"
@@ -424,22 +427,6 @@ pca_data_day_gen$final.genotype[79] <- "TT"
 pca_data_day_gen$final.genotype[82] <- "CT"
 pca_data_day_gen$final.genotype[85] <- "CT"
 ```
-
-
-this is just regular text! (identifying samples with missing genotype)
-
-Row 12: 15-051 = TT
-Row 14: 15-053 = CT
-Row 22: 15-110 = TT
-Row 29: 15-119 = CT
-Row 32: 15-168 = CC
-Row 47: 15-202 = TT
-Row 56: 15-009 = CC
-Row 67: 15-074 = CT
-Row 70: 15-122 = CT
-Row 79: 15-133 = TT
-Row 82: 15-182 = CT
-Row 85: 15-189 = CT
 
 
 
@@ -487,6 +474,7 @@ head(Sex_Temp)
 ```
 
 
+Identifying samples with missing sex 
 ```{r}
 pca_data_day_sex$sex[12] <- "F" 
 pca_data_day_sex$sex[14] <- "M"
@@ -501,22 +489,6 @@ pca_data_day_sex$sex[79] <- "F"
 pca_data_day_sex$sex[82] <- "F"
 pca_data_day_sex$sex[85] <- "F"
 ```
-
-
-this is just regular text! (identifying samples with missing SEX)
-
-Row 12: 15-051 = F
-Row 14: 15-053 = M  
-Row 22: 15-110 = M 
-Row 29: 15-119 = F
-Row 32: 15-168 = M
-Row 47: 15-202 = F
-Row 56: 15-009 = M
-Row 67: 15-074 = M
-Row 70: 15-122 = M
-Row 79: 15-133 = F
-Row 82: 15-182 = F
-Row 85: 15-189 = F
 
 
 
@@ -556,8 +528,6 @@ head(Metadata)
 
 List of the crab ID's I can see on the left 
 
-
-
 ```{r}
 crabs_to_investigate <- c("5-125", "5-131", "5-012", "5-066"," 5-128", "25-193", "5-007", "15-122", "25-059", "25-060", "15-033", "25-055", "25-186", "25-180", "25-185", "25-177", "25-170", "5-063", "25-195"," 25-054")
 length(crabs_to_investigate)
@@ -571,12 +541,7 @@ left_join(x = ., y = Genotype_data, by = c("Sample", "number")) #By is what is i
 head(crabs_to_investigate_Metadata)
 ```
 
-Sex plot will be a bar graph (x = sex, y = number of crabs) 
-Genotype will be a bar graph (x = genotoype, y = number of crabs)
-Integument color will be a bar graph (x = integument color, y = number of crabs) 
-Carapace width will be a histogram (numerical values) (x = carapace width, y = number of crabs)
-Weight is also a histogram (x = weight, y = number of crabs) 
-
+ 
 #### Weight Histogram 
 
 ```{r}
