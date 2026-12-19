@@ -57,7 +57,7 @@ rownames(counts_data) <- counts_data[, 1] #This brought all of the original rows
 
 ```{r}
 counts_data <- counts_data[, -1] #Exclude column 1 with the "ID" as the title. Kept the original row without a title name.
-head(counts_data)
+head(counts_data) #Shows the column names in "counts_data".  
 ```
 
 Renaming Specific Columns in the Counts_Data
@@ -90,7 +90,7 @@ sample_names <- colnames(counts_data) #gets the column names from counts_data an
 ```
 
 ```{r}
-sample_names #This shows me what the sample names are
+sample_names #Shows what the sample names are. 
 ```
 
 
@@ -131,9 +131,9 @@ colnames(design) <- levels(groups) #renames the columns to be the same as the gr
 ##Fitting model 
 
 ```{r}
-y_estimateDisp <- estimateDisp(y_normalization, design, robust=TRUE) #compares the difference in gene expression between the same samples.robust = TRUE keeps outliers from making a huge impact on gene expression differences.  
+y_estimateDisp <- estimateDisp(y_normalization, design, robust=TRUE) #Compares the difference in gene expression between the same samples.Robust = TRUE keeps outliers from making a huge impact on gene expression differences.  
 
-fit <- glmQLFit(y_estimateDisp, design, robust=TRUE) #estimates how gene expression changes between the treatment groups while tracking biological variation.
+fit <- glmQLFit(y_estimateDisp, design, robust=TRUE) #Estimates how gene expression changes between the treatment groups while tracking biological variation.
 ```
 
 
@@ -148,7 +148,7 @@ topTags(qlf_25_vs_5, n=10)
 results_25vs5 <- topTags(qlf_25_vs_5, n=Inf)$table
 filtered_25vs5 <- subset(results_25vs5, FDR < 0.05)
 nrow(filtered_25vs5) # 29,272 DEGs 
-# Comparing the expressed genes in treatments 25ºC and 5ºC. Displays the top 10 expressed genes as well as the ones that are significant (P<0.05)   
+#Comparing the expressed genes in treatments 25ºC and 5ºC. Displays the top 10 expressed genes as well as the ones that are significant (P<0.05). Kept 29,272 genes.    
 ```
 
 
@@ -161,7 +161,7 @@ topTags(qlf_25_vs_5, n=10)
 results_25vs5 <- topTags(qlf_25_vs_5, n=Inf)$table
 filtered_25vs5 <- subset(results_25vs5, FDR < 0.05 & abs(logFC) >=2)
 nrow(filtered_25vs5)
-#only kept the genes that had a huge difference between the control group. logfold change of 2 keeps the ones that are twice as high or low compared to the control. Kept 1785 genes. 
+#Only kept the genes that had a huge difference between the control group. logfold change of 2 keeps the ones that are twice as high or low compared to the control. Kept 1785 genes. 
 ```
 
 
@@ -215,9 +215,9 @@ nrow(filtered_15vs25)
 
 ##Removing Outlier sample 5-010
 ```{r}
-y <- y[, colnames(y) != "5-010"]
-groups <- groups[colnames(y)]
-colnames(y)
+y <- y[, colnames(y) != "5-010"] #Removes sample 5-010 from the dataset called "y". 
+groups <- groups[colnames(y)] #updates the "groups" vector to make the datasets match. 
+colnames(y) #Shows the column names in the dataset "y".
 ```
 
 
@@ -229,13 +229,13 @@ colnames(y)
 ####Recalculating logCPM
 
 ```{r}
-logCPM <- cpm(y, log = TRUE)
+logCPM <- cpm(y, log = TRUE) #Recounting the logCPM with the updated dataset.
 ```
 
 ```{r}
-ncol(y)
-length(groups)
-colnames(y)[1:10]
+ncol(y) #Tells me the number of columns. 
+length(groups) #Tells me the number of genes in each group. Needs to match the "ncol".
+colnames(y)[1:10] #Shows me the names of the first 10 columns. 
 ```
 ```{r}
 groups <- factor(paste0("G", sub("-.*", "", colnames(y))))
