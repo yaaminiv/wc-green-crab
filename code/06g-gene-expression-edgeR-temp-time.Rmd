@@ -445,7 +445,68 @@ ordispider(scores, as.factor(crabMetadata.noDay0.outRem$treatment_day), label = 
 # dev.off()
 ```
 
-Interestingly, there are not large differences in the global transcriptome across temperature and time, even after filtering and outlier removal. My next step is to identify differentially expressed genes!
+Interestingly, there are not large differences in the global transcriptome across temperature and time, even after filtering and outlier removal. My next step is to compare the visual inspection with statistical investigation.
+
+### Conduct PERMANOVA
+
+```{r}
+transCountMatrix.noDay0.outRem <- countMatrix.noDay0.outRem %>% #Take count matrix
+  column_to_rownames(., var = "transcriptID") %>% #Convert column to rownames
+  t() %>% as.data.frame() %>% #Transpose and convert to a dataframe
+  rownames_to_column(., var = "crab.ID") %>% #Convert rownames to crab.ID column
+  left_join(x = crabMetadata.noDay0.outRem,
+            y = .,
+            by = "crab.ID") #Join with crab metadata
+head(transCountMatrix.noDay0.outRem) #Confirm dataframe creation
+```
+
+```{r}
+dissim.tempDay <- vegdist(scale((transCountMatrix.noDay0.outRem)[-c(1:8)]), "euclidean", na.rm = TRUE) #Create euclidean dissimilarity matrix to use for perMANOVA and PERMDISP
+```
+
+```{r}
+permanova.tempDay <- adonis2(dissim.tempDay ~ treatment*day, 
+                        data = transCountMatrix.noDay0.outRem, 
+                        method = 'eu', by = "terms") #Conduct global PERMANOVA to assess significance of trends in PCA. Include "by = "terms" to ensure test assess significance for each term.
+permanova.tempDay #Significant influence of temperature, day, and their interaction on DEG
+```
+
+```{r}
+broom::tidy(permanova.tempDay) %>%
+  write.csv(., "PCA/filtered-data-PERMANOVA-temperatureDay.csv", quote = FALSE) #Save PERMANOVA output
+```
+
+```{r}
+disp.temp <- betadisper(dissim.tempDay, group = transCountMatrix.noDay0.outRem$treatment, type = 'centroid') #Run a beta dispersion model to assess if significant differences are due to differences in group centroid or variance
+plot(disp.temp) #PCoA of sample points
+boxplot(disp.temp) #Show distance to group centroids
+anova(disp.temp) #Variance is not different between groups. Temperature significance is due to centroid differences only
+```
+
+```{r}
+disp.day <- betadisper(dissim.tempDay, group = transCountMatrix.noDay0.outRem$day, type = 'centroid') #Run a beta dispersion model to assess if significant differences are due to differences in group centroid or variance
+plot(disp.day) #PCoA of sample points
+boxplot(disp.day) #Show distance to group centroids
+anova(disp.day) #Variance is similar between groups. Day significance is due to centroid differences only
+```
+
+```{r}
+disp.tempDay <- betadisper(dissim.tempDay, group = transCountMatrix.noDay0.outRem$treatment_day, type = 'centroid') #Run a beta dispersion model to assess if significant differences are due to differences in group centroid or variance
+plot(disp.tempDay) #PCoA of sample points
+boxplot(disp.tempDay) #Show distance to group centroids=
+anova(disp.tempDay) #Variance is not different between groups. Interaction significance is due to centroid differences only
+```
+
+```{r}
+rbind(broom::tidy(anova(disp.temp)) %>%
+        mutate(var = "temperature"),
+      broom::tidy(anova(disp.day)) %>%
+        mutate(var = "day"),
+      broom::tidy(anova(disp.tempDay)) %>%
+        mutate(var = "interaction")) %>%
+  mutate(., p.adj = p.adjust(p.value, method = "bonferroni")) %>%
+  write.csv("PCA/filtered-data-PERMDISP-temperatureDay.csv", quote = FALSE, row.names = FALSE) #Combine PERMDISP output for each variable and add specifics for which variable was tested. Save output
+```
 
 # Differential gene expression analysis
 
@@ -1017,57 +1078,6 @@ pcaPlot.DEG.tempDay <- autoplot(scaled.pca.DEG.tempDay, data = transCountMatrix.
 pcaPlot.DEG.tempDay
 ggsave("edgeR/figures/DEG-PCA-treatment-day.pdf", height = 8.5, width = 11)
 ```
-
-### Conduct PERMANOVA
-
-```{r}
-dissim.tempDay <- vegdist(scale((transMetabData %>% filter(., day != "0"))[-c(1:13)]), "euclidean") #Create euclidean dissimilarity matrix to use for perMANOVA and PERMDISP
-```
-
-```{r}
-permanova.TT <- adonis2(dissim.TT ~ as.factor(treatment)*as.factor(day), data = (transMetabData %>% filter(., day != "0")), method = 'eu', by = "terms") #Conduct global PERMANOVA to assess significance of trends in PCA. Scale metabolomics data and assess influence of treatment, day, and treatment x day on metabolite profiles. Include "by = "terms"" to ensure test assess significance for each term.
-permanova.TT #Significant influence of temperature, day, and their interaction on metabolomes
-```
-
-```{r}
-broom::tidy(permanova.TT) %>%
-  write.csv(., "PCA/all-data-PERMANOVA-temperatureDay.csv", quote = FALSE) #Save PERMANOVA output
-```
-
-```{r}
-disp.TT.temp <- betadisper(dissim.TT, group = as.factor((transMetabData %>% filter(., day != "0"))$treatment), type = 'centroid') #Run a beta dispersion model to assess if significant differences are due to differences in group centroid or variance
-plot(disp.TT.temp) #Dispersion differences exist
-boxplot(disp.TT.temp) #Show distance to group centroids, can clearly see dispersion differences between 30 and the other two
-anova(disp.TT.temp) #Variance is different between groups. Temperature significance is due to centroid and dispersion differences
-```
-
-```{r}
-disp.TT.day <- betadisper(dissim.TT, group = as.factor((transMetabData %>% filter(., day != "0"))$day), type = 'centroid') #Run a beta dispersion model to assess if significant differences are due to differences in group centroid or variance
-plot(disp.TT.day) #Dispersion differences exist
-boxplot(disp.TT.day) #Show distance to group centroids, can clearly see dispersion differences between 30 and the other two
-anova(disp.TT.day) #Variance is similar between groups. Day significance is due to centroid differences only
-```
-
-```{r}
-disp.TT.tempDay <- betadisper(dissim.TT, group = as.factor((transMetabData %>% filter(., day != "0"))$treatment_day), type = 'centroid') #Run a beta dispersion model to assess if significant differences are due to differences in group centroid or variance
-plot(disp.TT.tempDay) #Dispersion differences exist
-boxplot(disp.TT.tempDay) #Show distance to group centroids, can clearly see dispersion differences between 30 and the other two
-anova(disp.TT.tempDay) #Variance is not different between groups. Interaction significance is due to centroid differences only
-```
-
-```{r}
-rbind(broom::tidy(anova(disp.TT.temp)) %>%
-        mutate(var = "temperature"),
-      broom::tidy(anova(disp.TT.day)) %>%
-        mutate(var = "day"),
-      broom::tidy(anova(disp.TT.tempDay)) %>%
-        mutate(var = "interaction")) %>%
-  mutate(., p.adj = p.adjust(p.value, method = "bonferroni")) %>%
-  write.csv("PCA/all-data-PERMDISP-temperatureDay.csv", quote = FALSE, row.names = FALSE) #Combine PERMDISP output for each variable and add specifics for which variable was tested. Save output
-```
-
-
-
 
 # NOTES FOR NEXT TIME
 
