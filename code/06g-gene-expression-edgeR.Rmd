@@ -142,8 +142,8 @@ fit <- glmQLFit(y_estimateDisp, design, robust=TRUE) #Estimates how gene express
 ###Comparing 25C and 5C treatments
 
 ```{r}
-my.contrasts_25vs5 <- makeContrasts(Group25_vs_5 = G25 - G5, levels = design) 
-qlf_25_vs_5 <- glmQLFTest(fit, contrast=my.contrasts_25vs5[,"Group25_vs_5"])
+my.contrasts_25vs5 <- makeContrasts(Group25_vs_5 = G25 - G5, levels = design) #tells edgeR which groups you want to compare and puts the data under a new group called "my.contrasts"
+qlf_25_vs_5 <- glmQLFTest(fit, contrast=my.contrasts_25vs5[,"Group25_vs_5"]) #looks at which genes are expressed differently between 5 and 25ºC groups and then stores the test results for each gene. 
 topTags(qlf_25_vs_5, n=10)
 results_25vs5 <- topTags(qlf_25_vs_5, n=Inf)$table #Puts the results into a table. 
 filtered_25vs5 <- subset(results_25vs5, FDR < 0.05)
@@ -170,7 +170,7 @@ nrow(filtered_25vs5)
 
 ```{r}
 my.contrast_15vs5 <- makeContrasts(Group15_vs_5 = G15 - G5, levels = design) #tells edgeR which groups you want to compare and puts the data under a new group called "my.contrasts"
-qlf_15_vs_5 <- glmQLFTest(fit, contrast=my.contrast_15vs5[,"Group15_vs_5"]) #looks at which genes are expressed differently between 5 and 15ºC groups and htens tores the test results for each gene. 
+qlf_15_vs_5 <- glmQLFTest(fit, contrast=my.contrast_15vs5[,"Group15_vs_5"]) #looks at which genes are expressed differently between 5 and 15ºC groups and then stores the test results for each gene. 
 topTags(qlf_15_vs_5, n=10) 
 results_15vs5 <- topTags(qlf_15_vs_5, n=Inf)$table #makes the results from the previous line and formats them into a table 
 filtered_15vs5 <- subset(results_15vs5, FDR < 0.05)
@@ -325,7 +325,7 @@ Day <- Date %>% #Calling the imported datset "Day".
 ```
 
 ```{r}
-head(Day)
+head(Day) #Shows the column names. 
 ```
 ```{r}
 colnames(Day)[1] <- "Sample" #Rename crab.ID to Sample
@@ -336,7 +336,7 @@ head(Day) #Confirm renaming
 <!-- #merging two data sets -->
 
 ```{r}
-head(pca_data) #Shows column names 
+head(pca_data) #Shows column names. 
 ```
 
 ```{r}
