@@ -41,7 +41,7 @@ salmon.data <- read.delim("../../wc-green-crab/metadata/salmon.genes.counts.matr
 # "header = TRUE" tells the system that the first row is not numerical. "check.names = FALSE" tells the system to leave the headers exactly how they are. #downloads data and names it "salmon.data". *make sure to change the directory to where it is on your computer.
 ```
 
-#Renaming columns in Salmon dataset
+#Renaming 1st column to "ID"
 Alter salmon.data so ID column doesn't mess with data
 ```{r}
 colnames(salmon.data)[1] <- "ID" #changing the first columns name to "ID"
@@ -609,7 +609,7 @@ ggsave("../output/06f-gene-expression/Genotype_barplot.pdf", width = 11, height 
 
 
 
-#Transcriptome_entapContamRemoved Metadata
+#Installing Transcriptome_entapContamRemoved Metadata
 
 ```{r}
 Transcriptome <- read.delim("../../wc-green-crab/output/06e-entap/final_results/transcriptome_entapContamRemoved.fasta_salmon.TPM.not_cross_norm", header=TRUE , check.names = FALSE) 
