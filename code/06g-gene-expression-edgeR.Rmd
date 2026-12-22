@@ -380,7 +380,7 @@ ggplot(pca_data_day, aes(PC1, PC2, group = day, color = day, shape = day)) +
 ```{r}
 ggplot(pca_data_day, aes(PC1, PC2, group = day, color = day, shape = treatment)) +
   geom_point(size=1.5,
-             position = position_jitter(width = 10, height = 10)) + #making a ggplot 
+             position = position_jitter(width = 10, height = 10)) + #making a ggplot. Position Jitter spaces the data points out. Width shifts the points 10 units on the x-axis. Height shifts the points up by 10 units on y-axis   
   stat_ellipse() + #Add 95% confidence interval ellipses around data 
   xlab(paste0("PC1: ",pca_var_perc[1],"% variance")) + #Labels the x-axis with the PC1 % values.
   ylab(paste0("PC2: ",pca_var_perc[2],"% variance")) + #labels the y-axis with PC2 % values 
@@ -401,19 +401,19 @@ ggsave("../output/06f-gene-expression/Day_temperature_PCA.pdf", width = 11, heig
 ###PCA Temp & Genotype 
 
 ```{r}
-Genotype_data <- read.csv(file = "../data/genotype/2023-crab-genotype.csv") %>%
-  select(c(crab.ID,number, final.genotype)) %>% #Select only the crab.ID and final.genotype columns
-  dplyr::rename(Sample = "crab.ID")
-head(Genotype_data)
+Genotype_data <- read.csv(file = "../data/genotype/2023-crab-genotype.csv") %>% #Inserting a new dataset.
+  select(c(crab.ID,number, final.genotype)) %>% #Select only the crab.ID and final.genotype columns.
+  dplyr::rename(Sample = "crab.ID") #dplyr allows us to make changes to the dataframe. We are renaming the Sample column to crab.ID. 
+head(Genotype_data) #Shows the column names. 
 ```
 
 ```{r}
-pca_data_day_gen <- left_join(x = pca_data_day, y = Genotype_data, by = "Sample") #Joining the two datasets to make it one.
+pca_data_day_gen <- left_join(x = pca_data_day, y = Genotype_data, by = "Sample") #Joining the two datasets to make it one. Left Join keeps all of the columns from the first (left) table the same and adds matching columns from the 2nd (right) table.   
 head(pca_data_day_gen) #shows column titles in joined dataset. 
 ```
 
 
-Putting in the genotypes for some of the crabs that were missing it 
+<!-- Putting in the genotypes for some of the crabs that were missing it --> 
 ```{r}
 pca_data_day_gen$final.genotype[12] <- "TT" 
 pca_data_day_gen$final.genotype[14] <- "CT"
@@ -458,24 +458,24 @@ ggsave("../output/06f-gene-expression/Temperature_Genotype_PCA.pdf", width = 11,
 
 
 ```{r}
-Sex_Temp <- read.csv(file = "../../wc-green-crab/metadata/crab-metadata.csv") %>%
+Sex_Temp <- read.csv(file = "../../wc-green-crab/metadata/crab-metadata.csv") %>% #Adding in new data set. 
   select(c(ID, treatment, sex)) %>% #Select only the crab.ID and final.genotype columns
   dplyr::rename(Sample = "ID")
-head(Sex_Temp)
+head(Sex_Temp) #Show column names. 
 ```
 
 ```{r}
-head(pca_data_day)
+head(pca_data_day) #Showing the column names of the 2nd table that has already been downloaded to compare with Sex_temp. 
 ```
 
 
 ```{r}
-pca_data_day_sex <- left_join(x = pca_data_day, y = Sex_Temp, by = "Sample") 
-head(Sex_Temp) 
+pca_data_day_sex <- left_join(x = pca_data_day, y = Sex_Temp, by = "Sample") #Joining pca_data_day with the Sex_Temp data. 
+head(Sex_Temp) #Looking at the column names. 
 ```
 
 
-Identifying samples with missing sex 
+<!--Identifying samples with missing sex -->
 ```{r}
 pca_data_day_sex$sex[12] <- "F" 
 pca_data_day_sex$sex[14] <- "M"
@@ -521,40 +521,40 @@ ggsave("../output/06f-gene-expression/Temperature_Sex_PCA.pdf", width = 11, heig
 ###Installing crab-metadata set
 
 ```{r}
-Metadata <- read.csv(file = "../metadata/crab-metadata.csv") 
-head(Metadata)
+Metadata <- read.csv(file = "../metadata/crab-metadata.csv") #Added new data table. 
+head(Metadata) #Looking at the data table's column names. 
 ```
 
-<!-- #Integument Color  -->
 
-List of the crab ID's I can see on the left 
+
+<!-- List of the crab ID's I can see on the left --> 
 
 ```{r}
 crabs_to_investigate <- c("5-125", "5-131", "5-012", "5-066"," 5-128", "25-193", "5-007", "15-122", "25-059", "25-060", "15-033", "25-055", "25-186", "25-180", "25-185", "25-177", "25-170", "5-063", "25-195"," 25-054")
-length(crabs_to_investigate)
+length(crabs_to_investigate) #Tells you the number of crabs that are being investigated. 
 ```
 
 ```{r}
 crabs_to_investigate_Metadata <- Metadata %>%
-  filter(., ID %in% crabs_to_investigate) %>% #Filter data to retain specified rows
+  filter(., ID %in% crabs_to_investigate) %>% #Filter data to retain specified rows.
    dplyr::rename(Sample = "ID") %>%
-left_join(x = ., y = Genotype_data, by = c("Sample", "number")) #By is what is in both datasets that allows them to be joined. 
-head(crabs_to_investigate_Metadata)
+left_join(x = ., y = Genotype_data, by = c("Sample", "number")) #"By" is what is in both datasets that allows them to be joined. 
+head(crabs_to_investigate_Metadata) #Shows column names. 
 ```
 
  
 #### Weight Histogram 
 
 ```{r}
-hist(crabs_to_investigate_Metadata$weight)
-ggsave("../output/06f-gene-expression/crabs-to-investigate-weight.pdf", width = 11, height = 8.5)
+hist(crabs_to_investigate_Metadata$weight) #Creates a histogram.
+ggsave("../output/06f-gene-expression/crabs-to-investigate-weight.pdf", width = 11, height = 8.5) #Use this code to tell R where you want to save your image, and in what dimensions. 
 ```
 
 
 #### Carapace-Width Histogram
 
 ```{r}
-hist(crabs_to_investigate_Metadata$carapace.width)
+hist(crabs_to_investigate_Metadata$carapace.width) #Makes a histogram. 
 ggsave("../output/06f-gene-expression/crabs-to-investigate-width.pdf", width = 11, height = 8.5) #Shows you where you are saving it on your device and its dimensions. 
 ```
 
@@ -562,16 +562,16 @@ ggsave("../output/06f-gene-expression/crabs-to-investigate-width.pdf", width = 1
 #### Integument color Bar-Plot 
 
 ```{r}
-install.packages("ggplot2")
-library(ggplot2)
+install.packages("ggplot2") #Downloading ggplot2 package to allow me to customize the bar graph.  
+library(ggplot2) #This opens the package, allowing us to use it. 
 ```
 
 
 ```{r}
- crabs_to_investigate_Metadata %>%
-  ggplot(., aes(x = as.character(integument.color), fill = integument.color)) +
+ crabs_to_investigate_Metadata %>% #The pipe (%>%) tells the following code that it is editing the same data. 
+  ggplot(., aes(x = as.character(integument.color), fill = integument.color)) + #The x-axis is the integument color. Fill makes the bars a solid color. 
   geom_bar() +
-  labs(x = "Integument Color", y = "Number of Crabs") +
+  labs(x = "Integument Color", y = "Number of Crabs") + #This allows us to name the axes. 
   scale_fill_manual (values = c("darkgreen", "yellow", "yellowgreen")) +
   theme_classic() + theme(legend.position = "none")
 ggsave("../output/06f-gene-expression/IntegumentColor_barplot.pdf", width = 11, height = 8.5)
@@ -586,10 +586,12 @@ ggsave("../output/06f-gene-expression/IntegumentColor_barplot.pdf", width = 11, 
 crabs_to_investigate_Metadata %>%
   ggplot(., aes(x = as.character(sex), fill = sex)) +
   geom_bar() +
-  labs(x = "Sex", y = "Number of Crabs") +
-  scale_fill_manual (values = c("pink", "blue")) +
+  labs(x = "Sex", y = "Number of Crabs") + #Names the axes.
+  scale_fill_manual (values = c("pink", "blue")) + #Colors the bars
   theme_classic() + theme(legend.position = "none")
 ggsave("../output/06f-gene-expression/Sex_Barplot.pdf", width = 11, height = 8.5)
+
+#Using the crabs_to_investigate data to make a bar graph to show the number of crabs that are male and female. "Labs" lets us name the axes, scale_fill_manual lets us pick the colors of the bars. Theme classic makes the background white. Legend.position = "none" gets rid of a legend. 
 ```
 
 
@@ -605,6 +607,8 @@ crabs_to_investigate_Metadata %>%
   scale_fill_manual (values = c("lightblue", "grey", "red")) +
   theme_classic() + theme(legend.position = "none")
 ggsave("../output/06f-gene-expression/Genotype_barplot.pdf", width = 11, height = 8.5)
+
+#Making a bar graph with genoype on the x-axis and number of crabs on the y-axis. The bars are being filled based on the genotype. Scale_fill_manual lets us pick the colors of the bars, which correspond with the treatment. 
 ```
 
 
@@ -614,12 +618,14 @@ ggsave("../output/06f-gene-expression/Genotype_barplot.pdf", width = 11, height 
 
 ```{r}
 Transcriptome <- read.delim("../../wc-green-crab/output/06e-entap/final_results/transcriptome_entapContamRemoved.fasta_salmon.TPM.not_cross_norm", header=TRUE , check.names = FALSE) 
+
+#Adding the new metadata into the Environment. header = TRUE tells R that the 1st row are the column names. check.names = FALSE tells R to keep the names the same.  
 ```
 
 ##Temperature PCA 
 
 ```{r}
-head(Transcriptome) #Tells me the column names 
+head(Transcriptome) #Tells me the column names. 
 ```
 
 
