@@ -145,10 +145,11 @@ fit <- glmQLFit(y_estimateDisp, design, robust=TRUE) #Estimates how gene express
 my.contrasts_25vs5 <- makeContrasts(Group25_vs_5 = G25 - G5, levels = design) 
 qlf_25_vs_5 <- glmQLFTest(fit, contrast=my.contrasts_25vs5[,"Group25_vs_5"])
 topTags(qlf_25_vs_5, n=10)
-results_25vs5 <- topTags(qlf_25_vs_5, n=Inf)$table
+results_25vs5 <- topTags(qlf_25_vs_5, n=Inf)$table #Puts the results into a table. 
 filtered_25vs5 <- subset(results_25vs5, FDR < 0.05)
 nrow(filtered_25vs5) # 29,272 DEGs 
-#Comparing the expressed genes in treatments 25ºC and 5ºC. Displays the top 10 expressed genes as well as the ones that are significant (P<0.05). Kept 29,272 genes.    
+
+#Comparing the expressed genes in treatments 25ºC and 5ºC. Displays the top 10 expressed genes as well as the ones that are significant (P<0.05). Kept 29,272 genes. glmQLFTest is used to find DEG's by using a quasi-liklihood F-test.    
 ```
 
 
