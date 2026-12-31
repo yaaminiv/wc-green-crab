@@ -34,6 +34,7 @@ getwd()
 # BiocManager::install('WGCNA')
 # BiocManager::install('dendsort')
 # BiocManager::install('ComplexHeatmap')
+# BiocManager::install("topGO")
 # install.packages("svglite")
 # install.packages("ggfortify")
 # install.packages("patchwork")
@@ -49,6 +50,7 @@ library(genefilter)
 library(WGCNA)
 library(dendsort)
 library(ComplexHeatmap)
+library(topGO)
 library(svglite)
 library(ggfortify)
 library(patchwork)
@@ -122,6 +124,35 @@ transCountMatrix <- salmonCountMatrix %>% #Take count matrix
   rownames_to_column(., var = "crab.ID") %>% #Convert rownames to crab.ID column
   right_join(x = crabMetadata, y = ., by = "crab.ID") #Join metadata with transposed count matrix, keeping only samples that have sequencing information
 head(transCountMatrix) #Confirm dataframe creation
+```
+
+## Gene enrichment
+
+```{bash}
+mkdir topGO
+```
+
+```{r}
+geneAnnotations <- read.delim("../06e-entap/final_results/annotated_without_contam_gene_ontology_terms.tsv", header = TRUE, sep = "\t", col.names = c("transcriptID", "GOID", "GOterm", "category")) #Import gene annotation information from transcriptome without contamination from EnTAP. Rename columns when importing
+head(geneAnnotations) #Confirm import
+```
+
+```{r}
+geneID2GO <- geneAnnotations %>% #Take gene annotation list
+  dplyr::select(transcriptID, GOID) %>% #Keep only transcripts and GO IDs
+  group_by(transcriptID) %>% #Group by transcript ID
+  summarize(GOID = paste0(GOID, collapse = ",")) #Use summarize to combine rows with information for the same transcript ID
+head(geneID2GO) #Confirm creation of geneID2GO for functional enrichment
+```
+
+```{r}
+geneNames <- geneID2GO$transcriptID #Extract names to use as gene universe
+head(geneNames) #Confirm gene universe creation
+```
+
+```{r}
+colnames(geneID2GO) <- "" #Remove column names from geneID2GO
+head(geneID2GO) #Confirm formatting changes
 ```
 
 # Initial PCA
@@ -466,8 +497,8 @@ dissim.tempDay <- vegdist(scale((transCountMatrix.noDay0.outRem)[-c(1:8)]), "euc
 
 ```{r}
 permanova.tempDay <- adonis2(dissim.tempDay ~ treatment*day, 
-                        data = transCountMatrix.noDay0.outRem, 
-                        method = 'eu', by = "terms") #Conduct global PERMANOVA to assess significance of trends in PCA. Include "by = "terms" to ensure test assess significance for each term.
+                             data = transCountMatrix.noDay0.outRem, 
+                             method = 'eu', by = "terms") #Conduct global PERMANOVA to assess significance of trends in PCA. Include "by = "terms" to ensure test assess significance for each term.
 permanova.tempDay #Significant influence of temperature, day, and their interaction on DEG
 ```
 
@@ -526,10 +557,9 @@ I will fit a GLM that codes two main effects (temperature and day) as well as th
 ```{r}
 crabMetadata.noDay0.outRem$treatment_day <- factor(paste0("T", crabMetadata.noDay0.outRem$treatment, #Paste "T" in front of all treatment information
                                                           "_D", crabMetadata.noDay0.outRem$day) #Paste "_D" in front of all day information
-) #Write over treatment_day to include R-appropriate synatx and convert to a factor
+) #Write over treatment_day to include R-appropriate syntax and convert to a factor
 head(crabMetadata.noDay0.outRem) #Confirm formatting changes
 ```
-
 
 ```{r}
 tempTimeDesign.noDay0.outRem <- model.matrix(~ 0 + #Do not include an intercept
@@ -952,9 +982,9 @@ head(DEG.day42) #Confirm creation of DEG list
 write.csv(DEG.day42, "edgeR/DEG-temperature-day42.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
-## Interaction between temperature and day
+### Interaction between temperature and day
 
-What are the general transcriptional pathways that are dynamic over time and temperature? This analysis likely more akin oto an ASCA, not I'm not sure how informative this output would be.
+What are the general transcriptional pathways that are dynamic over time and temperature?
 
 ```{r}
 testResults.tempDay <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit information
@@ -981,7 +1011,7 @@ head(DEG.tempDay) #Confirm creation of DEG list
 write.csv(DEG.tempDay, "edgeR/DEG-temperature-day.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
-### Heatmap of DEG
+#### Heatmap of DEG
 
 ```{r}
 cpm.tempDay <- cbind(testResults.tempDay$genes, #Get list of transcripts
@@ -1009,18 +1039,18 @@ head(heatmapTempDay) #Column annotation information
 
 ```{r}
 heatmapTempDayColors <- list(Treatment = c("25ºC at Day 01" = plotColors3[5],
-                                        "25ºC at Day 07" = plotColors3[6],
-                                        "25ºC at Day 21" = plotColors3[7],
-                                        "25ºC at Day 42" = plotColors3[8],
-                                        "5ºC at Day 01" = plotColors3[1],
-                                        "5ºC at Day 07" = plotColors3[2],
-                                        "5ºC at Day 21" = plotColors3[3],
-                                        "5ºC at Day 42" = plotColors3[4])) #Create a list of colors for column annotations
+                                           "25ºC at Day 07" = plotColors3[6],
+                                           "25ºC at Day 21" = plotColors3[7],
+                                           "25ºC at Day 42" = plotColors3[8],
+                                           "5ºC at Day 01" = plotColors3[1],
+                                           "5ºC at Day 07" = plotColors3[2],
+                                           "5ºC at Day 21" = plotColors3[3],
+                                           "5ºC at Day 42" = plotColors3[4])) #Create a list of colors for column annotations
 heatmapTempDayColors #Column annotation colors
 ```
 
 ```{r}
-#pdf("DEG-heatmap-treatment-day.pdf", width = 11, height = 8.5)
+#pdf("edgeR/figures/DEG-heatmap-treatment-day.pdf", width = 11, height = 8.5)
 
 ComplexHeatmap::pheatmap(as.matrix(cpm.tempDay), #Take CPM dataframe and convert to a matrix
                          cluster_row = TRUE, show_rownames = FALSE, #Do not cluster by row (transcripts) and do not show transcript names
@@ -1033,7 +1063,7 @@ ComplexHeatmap::pheatmap(as.matrix(cpm.tempDay), #Take CPM dataframe and convert
 #dev.off()
 ```
 
-### PCA of DEG
+#### PCA of DEG
 
 ```{r}
 transCountMatrix.tempDay <- cbind(DGEList.noDay0.outRem.filtered$genes, 
@@ -1079,9 +1109,54 @@ pcaPlot.DEG.tempDay
 ggsave("edgeR/figures/DEG-PCA-treatment-day.pdf", height = 8.5, width = 11)
 ```
 
-# NOTES FOR NEXT TIME
+#### Gene enrichment
 
-- remake PCAs with logCPM instead of raw counts?
-- permanova/permdisps for PCAs
+I will conduct a gene enrichment with `topGO` to understand which terms are associated with genes that are dynamic over temperature and time.
+
+##### Format data for `topGO`
+
+```{r}
+DEG.tempDay %>% #Take list of DEGs
+  left_join(x = .,
+            y = geneAnnotations,
+            by = "transcriptID") %>% #Join with annotations
+  dplyr::select(transcriptID, GOID:category) %>% #Select only annotation columns
+  filter(., is.na(GOID) == FALSE) %>% #Only keep transcripts with annotations
+  dplyr::select(transcriptID) %>% unique(.) %>% nrow(.) #84 genes with annotations
+```
+
+```{r}
+DEG.tempDay.annot <- DEG.tempDay %>% #Take list of DEGs
+  left_join(x = .,
+            y = geneAnnotations,
+            by = "transcriptID") %>% #Join with annotations
+  dplyr::select(transcriptID, GOID:category) %>% #Select only annotation columns
+  filter(., is.na(GOID) == FALSE) #Only keep transcripts with annotations
+head(DEG.tempDay.annot) #Confirm dataframe creation
+```
+
+```{r}
+DEG.tempDay.geneList <- factor(as.integer(geneNames %in% DEG.tempDay$transcriptID)) #Convert DEG into factors (1 = DEG, 0 = not DEG)
+names(DEG.tempDay.geneList) <- DEG.tempDay$transcriptID #Assign names from sig DEGs
+str(DEG.tempDay.geneList) #Confirm structure
+```
+
+##### Run enrichment
+
+```{r}
+DEG.tempDay.GOdataBP <- new("DEG.tempDay.BP",  #Description of study
+                            ontology = "BP", #Ontology of interest
+                            allGenes = DEG.tempDay.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                            annot = annFUN.gene2GO, #Annotation function
+                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+) #Create biological process topGO object
+DEG.tempDay.GOdataBP #Get summary of object
+```
+
+# NOTES FOR AFTER SICB
+
+- add 15ºC data back for edgeR (can be specific about what contrasts are needed)
+- figure out how to add 15ºC back for perMANOVA
 - early vs late (easier to map to metabolomics data)
+- improve annotations
 
