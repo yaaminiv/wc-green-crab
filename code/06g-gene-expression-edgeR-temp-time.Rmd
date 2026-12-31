@@ -140,6 +140,12 @@ head(geneAnnotations) #Confirm import
 ```
 
 ```{r}
+geneAnnotations %>%
+  dplyr::select(transcriptID) %>% 
+  unique() %>% nrow(.) #10894 transcripts annotated
+```
+
+```{r}
 geneID2GO <- split(geneAnnotations$GOID, geneAnnotations$transcriptID) #Take the GO ID vector and divide it into separate groups based on transcript ID vector
 str(head(geneID2GO)) #Confirm creation of geneID2GO for functional enrichment. Object should be a list of transcript IDs and corresponding GO IDs
 ```
@@ -794,11 +800,11 @@ str(DEG.temp.geneList) #Confirm structure
 
 ```{r}
 DEG.temp.GOdataBP <- new("topGOdata", #Object to create
-                            description = "DEG.temp.BP", #Description of study
-                            ontology = "BP", #Ontology of interest
-                            allGenes = DEG.temp.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
-                            annot = annFUN.gene2GO, #Annotation function
-                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+                         description = "DEG.temp.BP", #Description of study
+                         ontology = "BP", #Ontology of interest
+                         allGenes = DEG.temp.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                         annot = annFUN.gene2GO, #Annotation function
+                         gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
 ) #Create biological process topGO object
 DEG.temp.GOdataBP #Get summary of object
 ```
@@ -827,11 +833,11 @@ write.csv(allRes.DEG.tempBP, "topGO/DEG-temp-BP-FisherTestResults.csv", quote = 
 
 ```{r}
 DEG.temp.GOdataMF <- new("topGOdata", #Object to create
-                            description = "DEG.temp.MF", #Description of study
-                            ontology = "MF", #Ontology of interest
-                            allGenes = DEG.temp.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
-                            annot = annFUN.gene2GO, #Annotation function
-                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+                         description = "DEG.temp.MF", #Description of study
+                         ontology = "MF", #Ontology of interest
+                         allGenes = DEG.temp.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                         annot = annFUN.gene2GO, #Annotation function
+                         gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
 ) #Create biological process topGO object
 DEG.temp.GOdataMF #Get summary of object
 ```
@@ -958,11 +964,11 @@ str(DEG.day1.geneList) #Confirm structure
 
 ```{r}
 DEG.day1.GOdataBP <- new("topGOdata", #Object to create
-                            description = "DEG.day1.BP", #Description of study
-                            ontology = "BP", #Ontology of interest
-                            allGenes = DEG.day1.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
-                            annot = annFUN.gene2GO, #Annotation function
-                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+                         description = "DEG.day1.BP", #Description of study
+                         ontology = "BP", #Ontology of interest
+                         allGenes = DEG.day1.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                         annot = annFUN.gene2GO, #Annotation function
+                         gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
 ) #Create biological process topGO object
 DEG.day1.GOdataBP #Get summary of object
 ```
@@ -991,11 +997,11 @@ write.csv(allRes.DEG.day1BP, "topGO/DEG-day1-BP-FisherTestResults.csv", quote = 
 
 ```{r}
 DEG.day1.GOdataMF <- new("topGOdata", #Object to create
-                            description = "DEG.day1.MF", #Description of study
-                            ontology = "MF", #Ontology of interest
-                            allGenes = DEG.day1.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
-                            annot = annFUN.gene2GO, #Annotation function
-                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+                         description = "DEG.day1.MF", #Description of study
+                         ontology = "MF", #Ontology of interest
+                         allGenes = DEG.day1.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                         annot = annFUN.gene2GO, #Annotation function
+                         gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
 ) #Create biological process topGO object
 DEG.day1.GOdataMF #Get summary of object
 ```
@@ -1104,11 +1110,11 @@ str(DEG.day7.geneList) #Confirm structure
 
 ```{r}
 DEG.day7.GOdataBP <- new("topGOdata", #Object to create
-                            description = "DEG.day7.BP", #Description of study
-                            ontology = "BP", #Ontology of interest
-                            allGenes = DEG.day7.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
-                            annot = annFUN.gene2GO, #Annotation function
-                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+                         description = "DEG.day7.BP", #Description of study
+                         ontology = "BP", #Ontology of interest
+                         allGenes = DEG.day7.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                         annot = annFUN.gene2GO, #Annotation function
+                         gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
 ) #Create biological process topGO object
 DEG.day7.GOdataBP #Get summary of object
 ```
@@ -1137,11 +1143,11 @@ write.csv(allRes.DEG.day7BP, "topGO/DEG-day7-BP-FisherTestResults.csv", quote = 
 
 ```{r}
 DEG.day7.GOdataMF <- new("topGOdata", #Object to create
-                            description = "DEG.day7.MF", #Description of study
-                            ontology = "MF", #Ontology of interest
-                            allGenes = DEG.day7.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
-                            annot = annFUN.gene2GO, #Annotation function
-                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+                         description = "DEG.day7.MF", #Description of study
+                         ontology = "MF", #Ontology of interest
+                         allGenes = DEG.day7.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                         annot = annFUN.gene2GO, #Annotation function
+                         gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
 ) #Create biological process topGO object
 DEG.day7.GOdataMF #Get summary of object
 ```
@@ -1250,11 +1256,11 @@ str(DEG.day21.geneList) #Confirm structure
 
 ```{r}
 DEG.day21.GOdataBP <- new("topGOdata", #Object to create
-                            description = "DEG.day21.BP", #Description of study
-                            ontology = "BP", #Ontology of interest
-                            allGenes = DEG.day21.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
-                            annot = annFUN.gene2GO, #Annotation function
-                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+                          description = "DEG.day21.BP", #Description of study
+                          ontology = "BP", #Ontology of interest
+                          allGenes = DEG.day21.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                          annot = annFUN.gene2GO, #Annotation function
+                          gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
 ) #Create biological process topGO object
 DEG.day21.GOdataBP #Get summary of object
 ```
@@ -1283,11 +1289,11 @@ write.csv(allRes.DEG.day21BP, "topGO/DEG-day21-BP-FisherTestResults.csv", quote 
 
 ```{r}
 DEG.day21.GOdataMF <- new("topGOdata", #Object to create
-                            description = "DEG.day21.MF", #Description of study
-                            ontology = "MF", #Ontology of interest
-                            allGenes = DEG.day21.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
-                            annot = annFUN.gene2GO, #Annotation function
-                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+                          description = "DEG.day21.MF", #Description of study
+                          ontology = "MF", #Ontology of interest
+                          allGenes = DEG.day21.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                          annot = annFUN.gene2GO, #Annotation function
+                          gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
 ) #Create biological process topGO object
 DEG.day21.GOdataMF #Get summary of object
 ```
@@ -1396,11 +1402,11 @@ str(DEG.day42.geneList) #Confirm structure
 
 ```{r}
 DEG.day42.GOdataBP <- new("topGOdata", #Object to create
-                            description = "DEG.day42.BP", #Description of study
-                            ontology = "BP", #Ontology of interest
-                            allGenes = DEG.day42.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
-                            annot = annFUN.gene2GO, #Annotation function
-                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+                          description = "DEG.day42.BP", #Description of study
+                          ontology = "BP", #Ontology of interest
+                          allGenes = DEG.day42.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                          annot = annFUN.gene2GO, #Annotation function
+                          gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
 ) #Create biological process topGO object
 DEG.day42.GOdataBP #Get summary of object
 ```
@@ -1429,11 +1435,11 @@ write.csv(allRes.DEG.day42BP, "topGO/DEG-day42-BP-FisherTestResults.csv", quote 
 
 ```{r}
 DEG.day42.GOdataMF <- new("topGOdata", #Object to create
-                            description = "DEG.day42.MF", #Description of study
-                            ontology = "MF", #Ontology of interest
-                            allGenes = DEG.day42.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
-                            annot = annFUN.gene2GO, #Annotation function
-                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+                          description = "DEG.day42.MF", #Description of study
+                          ontology = "MF", #Ontology of interest
+                          allGenes = DEG.day42.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                          annot = annFUN.gene2GO, #Annotation function
+                          gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
 ) #Create biological process topGO object
 DEG.day42.GOdataMF #Get summary of object
 ```
@@ -1681,10 +1687,14 @@ head(allRes.DEG.tempDayMF)
 write.csv(allRes.DEG.tempDayMF, "topGO/DEG-tempDay-MF-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
 ```
 
+
+# ASCA
+
+
 # NOTES FOR AFTER SICB
 
 - add 15ºC data back for edgeR (can be specific about what contrasts are needed)
 - figure out how to add 15ºC back for perMANOVA
 - early vs late (easier to map to metabolomics data)
-- improve annotations
+- improve annotations to improve enrichment results???
 
