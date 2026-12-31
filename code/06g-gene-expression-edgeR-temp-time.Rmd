@@ -1168,7 +1168,38 @@ head(allRes.DEG.tempDayBP)
 write.csv(allRes.DEG.tempDayBP, "topGO/DEG-tempDay-BP-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
 ```
 
+##### Molecular function enrichment
 
+```{r}
+DEG.tempDay.GOdataMF <- new("topGOdata", #Object to create
+                            description = "DEG.tempDay.MF", #Description of study
+                            ontology = "MF", #Ontology of interest
+                            allGenes = DEG.tempDay.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                            annot = annFUN.gene2GO, #Annotation function
+                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+) #Create biological process topGO object
+DEG.tempDay.GOdataMF #Get summary of object
+```
+
+```{r}
+test.stat <- new("classicCount", testStatistic = GOFisherTest, name = "Fisher test")
+resultFisher.DEG.tempDayMF <- getSigGroups(DEG.tempDay.GOdataMF, test.stat)
+resultFisher.DEG.tempDayMF #No significantly enriched GO terms
+```
+
+```{r}
+pvalFis.DEG.tempDayMF <- score(resultFisher.DEG.tempDayMF) #Extract p-values
+head(pvalFis.DEG.tempDayMF) #View pvalue object
+```
+
+```{r}
+allRes.DEG.tempDayMF <- GenTable(DEG.tempDay.GOdataMF, classic = resultFisher.DEG.tempDayMF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.tempDayMF)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+head(allRes.DEG.tempDayMF)
+```
+
+```{r}
+write.csv(allRes.DEG.tempDayMF, "topGO/DEG-tempDay-MF-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
+```
 
 # NOTES FOR AFTER SICB
 
