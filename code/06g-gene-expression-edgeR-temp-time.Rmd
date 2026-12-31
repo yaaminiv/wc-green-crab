@@ -926,6 +926,7 @@ DEG.day1 <- cbind(testResults.day1$genes, testResults.day1$table) %>% #Bind tran
   filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
   arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
 head(DEG.day1) #Confirm creation of DEG list
+nrow(DEG.day1) #Number of DEG
 ```
 
 ```{r}
@@ -1074,6 +1075,7 @@ DEG.day7 <- cbind(testResults.day7$genes, testResults.day7$table) %>% #Bind tran
   filter(., p.adj < 0.05 & abs(logFC) >= 2) %>% #Retain transcripts with FDR-adjusted p-value < 0.05 and absolute logFC ≥ 2
   arrange(., desc(logFC)) #Sort by descending logFC (upregulated transcripts before downregulated transcripts)
 head(DEG.day7) #Confirm creation of DEG list
+nrow(DEG.day7)
 ```
 
 ```{r}
@@ -1141,6 +1143,12 @@ head(allRes.DEG.day7BP)
 ```
 
 ```{r}
+allRes.DEG.day7BP %>%
+  filter(., pvalue < 0.05) %>%
+  nrow(.) #65 enriched GOterms
+```
+
+```{r}
 write.csv(allRes.DEG.day7BP, "topGO/DEG-day7-BP-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
 ```
 
@@ -1172,6 +1180,12 @@ head(pvalFis.DEG.day7MF) #View pvalue object
 allRes.DEG.day7MF <- GenTable(DEG.day7.GOdataMF, classic = resultFisher.DEG.day7MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day7MF))  %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
   dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.day7MF)
+```
+
+```{r}
+allRes.DEG.day7MF %>%
+  filter(., pvalue < 0.05) %>%
+  nrow(.) #7 enriched GOterms
 ```
 
 ```{r}
