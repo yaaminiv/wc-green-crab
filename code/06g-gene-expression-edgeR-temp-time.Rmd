@@ -91,6 +91,8 @@ sessionInfo()
 
 # Import and format data
 
+## Differential gene expression
+
 ```{r}
 salmonCountMatrix <- read.delim("../06e-entap/final_results/transcriptome_entapContamRemoved.fasta_salmon.TPM.not_cross_norm", header = TRUE, check.names = FALSE) #Import count matrix from cleaned EnTAP data
 colnames(salmonCountMatrix)[1] <- "transcriptID" #Rename first column
@@ -138,21 +140,13 @@ head(geneAnnotations) #Confirm import
 ```
 
 ```{r}
-geneID2GO <- geneAnnotations %>% #Take gene annotation list
-  dplyr::select(transcriptID, GOID) %>% #Keep only transcripts and GO IDs
-  group_by(transcriptID) %>% #Group by transcript ID
-  summarize(GOID = paste0(GOID, collapse = ",")) #Use summarize to combine rows with information for the same transcript ID
-head(geneID2GO) #Confirm creation of geneID2GO for functional enrichment
+geneID2GO <- split(geneAnnotations$GOID, geneAnnotations$transcriptID) #Take the GO ID vector and divide it into separate groups based on transcript ID vector
+str(head(geneID2GO)) #Confirm creation of geneID2GO for functional enrichment. Object should be a list of transcript IDs and corresponding GO IDs
 ```
 
 ```{r}
-geneNames <- geneID2GO$transcriptID #Extract names to use as gene universe
+geneNames <- names(geneID2GO) #Extract names to use as gene universe
 head(geneNames) #Confirm gene universe creation
-```
-
-```{r}
-colnames(geneID2GO) <- "" #Remove column names from geneID2GO
-head(geneID2GO) #Confirm formatting changes
 ```
 
 # Initial PCA
@@ -1141,10 +1135,11 @@ names(DEG.tempDay.geneList) <- DEG.tempDay$transcriptID #Assign names from sig D
 str(DEG.tempDay.geneList) #Confirm structure
 ```
 
-##### Run enrichment
+##### Biological process enrichment
 
 ```{r}
-DEG.tempDay.GOdataBP <- new("DEG.tempDay.BP",  #Description of study
+DEG.tempDay.GOdataBP <- new("topGOdata", #Object to create
+                            description = "DEG.tempDay.BP", #Description of study
                             ontology = "BP", #Ontology of interest
                             allGenes = DEG.tempDay.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
                             annot = annFUN.gene2GO, #Annotation function
@@ -1152,6 +1147,28 @@ DEG.tempDay.GOdataBP <- new("DEG.tempDay.BP",  #Description of study
 ) #Create biological process topGO object
 DEG.tempDay.GOdataBP #Get summary of object
 ```
+
+```{r}
+test.stat <- new("classicCount", testStatistic = GOFisherTest, name = "Fisher test")
+resultFisher.DEG.tempDayBP <- getSigGroups(DEG.tempDay.GOdataBP, test.stat)
+resultFisher.DEG.tempDayBP #No significantly enriched GO terms
+```
+
+```{r}
+pvalFis.DEG.tempDayBP <- score(resultFisher.DEG.tempDayBP) #Extract p-values
+head(pvalFis.DEG.tempDayBP) #View pvalue object
+```
+
+```{r}
+allRes.DEG.tempDayBP <- GenTable(DEG.tempDay.GOdataBP, classic = resultFisher.DEG.tempDayBP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.tempDayBP)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+head(allRes.DEG.tempDayBP)
+```
+
+```{r}
+write.csv(allRes.DEG.tempDayBP, "topGO/DEG-tempDay-BP-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
+```
+
+
 
 # NOTES FOR AFTER SICB
 
