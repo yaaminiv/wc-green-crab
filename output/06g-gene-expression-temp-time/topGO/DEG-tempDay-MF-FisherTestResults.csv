@@ -1,4 +1,4 @@
-GO.ID,Term,Annotated,Significant,Expected,classic
+GO.ID,Term,Annotated,Significant,Expected,pvalue
 GO:0000049,tRNA binding,1,0,0,1
 GO:0000146,microfilament motor activity,8,0,0,1
 GO:0000166,nucleotide binding,5,0,0,1

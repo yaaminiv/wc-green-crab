@@ -1,4 +1,4 @@
-GO.ID,Term,Annotated,Significant,Expected,classic
+GO.ID,Term,Annotated,Significant,Expected,pvalue
 GO:0032451,demethylase activity,1,1,0.02,0.015
 GO:0035514,DNA demethylase activity,1,1,0.02,0.015
 GO:0035516,broad specificity oxidative DNA demethyl...,1,1,0.02,0.015

@@ -1,4 +1,4 @@
-GO.ID,Term,Annotated,Significant,Expected,classic
+GO.ID,Term,Annotated,Significant,Expected,pvalue
 GO:0048732,gland development,8,2,0.12,0.0030
 GO:0002520,immune system development,11,2,0.16,0.0059
 GO:0048534,hematopoietic or lymphoid organ developm...,11,2,0.16,0.0059

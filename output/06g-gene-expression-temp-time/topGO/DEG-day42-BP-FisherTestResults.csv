@@ -1,4 +1,4 @@
-GO.ID,Term,Annotated,Significant,Expected,classic
+GO.ID,Term,Annotated,Significant,Expected,pvalue
 GO:0000082,G1/S transition of mitotic cell cycle,1,0,0,1
 GO:0000086,G2/M transition of mitotic cell cycle,1,0,0,1
 GO:0000122,negative regulation of transcription by ...,4,0,0,1

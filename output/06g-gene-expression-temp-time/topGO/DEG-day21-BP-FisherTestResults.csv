@@ -1,4 +1,4 @@
-GO.ID,Term,Annotated,Significant,Expected,classic
+GO.ID,Term,Annotated,Significant,Expected,pvalue
 GO:0007297,follicle cell of egg chamber migration,11,1,0.13,0.13
 GO:0007298,border follicle cell migration,11,1,0.13,0.13
 GO:0030707,follicle cell of egg chamber development,11,1,0.13,0.13

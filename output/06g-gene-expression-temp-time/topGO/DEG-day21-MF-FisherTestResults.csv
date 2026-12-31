@@ -1,4 +1,4 @@
-GO.ID,Term,Annotated,Significant,Expected,classic
+GO.ID,Term,Annotated,Significant,Expected,pvalue
 GO:0000146,microfilament motor activity,11,1,0.13,0.13
 GO:0003774,cytoskeletal motor activity,11,1,0.13,0.13
 GO:0051015,actin filament binding,11,1,0.13,0.13

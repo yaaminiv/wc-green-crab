@@ -1,4 +1,4 @@
-GO.ID,Term,Annotated,Significant,Expected,classic
+GO.ID,Term,Annotated,Significant,Expected,pvalue
 GO:0000027,ribosomal large subunit assembly,1,0,0,1
 GO:0000041,transition metal ion transport,1,0,0,1
 GO:0000082,G1/S transition of mitotic cell cycle,2,0,0,1

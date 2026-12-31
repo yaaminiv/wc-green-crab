@@ -1,4 +1,4 @@
-GO.ID,Term,Annotated,Significant,Expected,classic
+GO.ID,Term,Annotated,Significant,Expected,pvalue
 GO:0000146,microfilament motor activity,2,0,0,1
 GO:0000166,nucleotide binding,3,0,0,1
 GO:0000217,DNA secondary structure binding,1,0,0,1

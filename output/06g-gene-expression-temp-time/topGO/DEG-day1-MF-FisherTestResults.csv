@@ -1,4 +1,4 @@
-GO.ID,Term,Annotated,Significant,Expected,classic
+GO.ID,Term,Annotated,Significant,Expected,pvalue
 GO:0000166,nucleotide binding,1,0,0,1
 GO:0000976,transcription cis-regulatory region bind...,1,0,0,1
 GO:0000977,RNA polymerase II transcription regulato...,1,0,0,1

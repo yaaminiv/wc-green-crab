@@ -821,7 +821,8 @@ head(pvalFis.DEG.tempBP) #View pvalue object
 ```
 
 ```{r}
-allRes.DEG.tempBP <- GenTable(DEG.temp.GOdataBP, classic = resultFisher.DEG.tempBP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.tempBP)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+allRes.DEG.tempBP <- GenTable(DEG.temp.GOdataBP, classic = resultFisher.DEG.tempBP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.tempBP))  %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+  dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.tempBP)
 ```
 
@@ -854,7 +855,8 @@ head(pvalFis.DEG.tempMF) #View pvalue object
 ```
 
 ```{r}
-allRes.DEG.tempMF <- GenTable(DEG.temp.GOdataMF, classic = resultFisher.DEG.tempMF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.tempMF)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+allRes.DEG.tempMF <- GenTable(DEG.temp.GOdataMF, classic = resultFisher.DEG.tempMF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.tempMF))  %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+  dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.tempMF)
 ```
 
@@ -985,7 +987,8 @@ head(pvalFis.DEG.day1BP) #View pvalue object
 ```
 
 ```{r}
-allRes.DEG.day1BP <- GenTable(DEG.day1.GOdataBP, classic = resultFisher.DEG.day1BP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day1BP)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+allRes.DEG.day1BP <- GenTable(DEG.day1.GOdataBP, classic = resultFisher.DEG.day1BP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day1BP))  %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+  dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.day1BP)
 ```
 
@@ -1018,7 +1021,8 @@ head(pvalFis.DEG.day1MF) #View pvalue object
 ```
 
 ```{r}
-allRes.DEG.day1MF <- GenTable(DEG.day1.GOdataMF, classic = resultFisher.DEG.day1MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day1MF)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+allRes.DEG.day1MF <- GenTable(DEG.day1.GOdataMF, classic = resultFisher.DEG.day1MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day1MF))  %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+  dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.day1MF)
 ```
 
@@ -1131,7 +1135,8 @@ head(pvalFis.DEG.day7BP) #View pvalue object
 ```
 
 ```{r}
-allRes.DEG.day7BP <- GenTable(DEG.day7.GOdataBP, classic = resultFisher.DEG.day7BP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day7BP)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+allRes.DEG.day7BP <- GenTable(DEG.day7.GOdataBP, classic = resultFisher.DEG.day7BP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day7BP))  %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+  dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.day7BP)
 ```
 
@@ -1164,7 +1169,8 @@ head(pvalFis.DEG.day7MF) #View pvalue object
 ```
 
 ```{r}
-allRes.DEG.day7MF <- GenTable(DEG.day7.GOdataMF, classic = resultFisher.DEG.day7MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day7MF)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+allRes.DEG.day7MF <- GenTable(DEG.day7.GOdataMF, classic = resultFisher.DEG.day7MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day7MF))  %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+  dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.day7MF)
 ```
 
@@ -1277,7 +1283,8 @@ head(pvalFis.DEG.day21BP) #View pvalue object
 ```
 
 ```{r}
-allRes.DEG.day21BP <- GenTable(DEG.day21.GOdataBP, classic = resultFisher.DEG.day21BP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day21BP)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+allRes.DEG.day21BP <- GenTable(DEG.day21.GOdataBP, classic = resultFisher.DEG.day21BP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day21BP))  %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+  dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.day21BP)
 ```
 
@@ -1310,7 +1317,8 @@ head(pvalFis.DEG.day21MF) #View pvalue object
 ```
 
 ```{r}
-allRes.DEG.day21MF <- GenTable(DEG.day21.GOdataMF, classic = resultFisher.DEG.day21MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day21MF)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+allRes.DEG.day21MF <- GenTable(DEG.day21.GOdataMF, classic = resultFisher.DEG.day21MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day21MF))  %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+  dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.day21MF)
 ```
 
@@ -1423,7 +1431,8 @@ head(pvalFis.DEG.day42BP) #View pvalue object
 ```
 
 ```{r}
-allRes.DEG.day42BP <- GenTable(DEG.day42.GOdataBP, classic = resultFisher.DEG.day42BP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day42BP)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+allRes.DEG.day42BP <- GenTable(DEG.day42.GOdataBP, classic = resultFisher.DEG.day42BP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day42BP))  %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+  dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.day42BP)
 ```
 
@@ -1456,7 +1465,8 @@ head(pvalFis.DEG.day42MF) #View pvalue object
 ```
 
 ```{r}
-allRes.DEG.day42MF <- GenTable(DEG.day42.GOdataMF, classic = resultFisher.DEG.day42MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day42MF)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+allRes.DEG.day42MF <- GenTable(DEG.day42.GOdataMF, classic = resultFisher.DEG.day42MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day42MF))  %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+  dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.day42MF)
 ```
 
@@ -1646,7 +1656,8 @@ head(pvalFis.DEG.tempDayBP) #View pvalue object
 ```
 
 ```{r}
-allRes.DEG.tempDayBP <- GenTable(DEG.tempDay.GOdataBP, classic = resultFisher.DEG.tempDayBP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.tempDayBP)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+allRes.DEG.tempDayBP <- GenTable(DEG.tempDay.GOdataBP, classic = resultFisher.DEG.tempDayBP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.tempDayBP)) %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+  dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.tempDayBP)
 ```
 
@@ -1679,7 +1690,8 @@ head(pvalFis.DEG.tempDayMF) #View pvalue object
 ```
 
 ```{r}
-allRes.DEG.tempDayMF <- GenTable(DEG.tempDay.GOdataMF, classic = resultFisher.DEG.tempDayMF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.tempDayMF)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+allRes.DEG.tempDayMF <- GenTable(DEG.tempDay.GOdataMF, classic = resultFisher.DEG.tempDayMF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.tempDayMF))  %>% #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+  dplyr::rename(., pvalue = "classic")
 head(allRes.DEG.tempDayMF)
 ```
 

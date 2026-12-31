@@ -1,4 +1,4 @@
-GO.ID,Term,Annotated,Significant,Expected,classic
+GO.ID,Term,Annotated,Significant,Expected,pvalue
 GO:0000122,negative regulation of transcription by ...,1,0,0,1
 GO:0000165,MAPK cascade,1,0,0,1
 GO:0000184,nuclear-transcribed mRNA catabolic proce...,1,0,0,1
