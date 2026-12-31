@@ -758,6 +758,104 @@ pcaPlot.DEG.temp
 ggsave("edgeR/figures/DEG-PCA-treatment.pdf", height = 8.5, width = 11)
 ```
 
+### Gene enrichment
+
+I will conduct a gene enrichment with `topGO` to understand which terms are associated with genes that are dynamic over temperature and time.
+
+#### Format data for `topGO`
+
+```{r}
+DEG.temp %>% #Take list of DEGs
+  left_join(x = .,
+            y = geneAnnotations,
+            by = "transcriptID") %>% #Join with annotations
+  dplyr::select(transcriptID, GOID:category) %>% #Select only annotation columns
+  filter(., is.na(GOID) == FALSE) %>% #Only keep transcripts with annotations
+  dplyr::select(transcriptID) %>% unique(.) %>% nrow(.) #30 genes with annotations
+```
+
+```{r}
+DEG.temp.annot <- DEG.temp %>% #Take list of DEGs
+  left_join(x = .,
+            y = geneAnnotations,
+            by = "transcriptID") %>% #Join with annotations
+  dplyr::select(transcriptID, GOID:category) %>% #Select only annotation columns
+  filter(., is.na(GOID) == FALSE) #Only keep transcripts with annotations
+head(DEG.temp.annot) #Confirm dataframe creation
+```
+
+```{r}
+DEG.temp.geneList <- factor(as.integer(geneNames %in% DEG.temp$transcriptID)) #Convert DEG into factors (1 = DEG, 0 = not DEG)
+names(DEG.temp.geneList) <- DEG.temp$transcriptID #Assign names from sig DEGs
+str(DEG.temp.geneList) #Confirm structure
+```
+
+#### Biological process enrichment
+
+```{r}
+DEG.temp.GOdataBP <- new("topGOdata", #Object to create
+                            description = "DEG.temp.BP", #Description of study
+                            ontology = "BP", #Ontology of interest
+                            allGenes = DEG.temp.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                            annot = annFUN.gene2GO, #Annotation function
+                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+) #Create biological process topGO object
+DEG.temp.GOdataBP #Get summary of object
+```
+
+```{r}
+test.stat <- new("classicCount", testStatistic = GOFisherTest, name = "Fisher test")
+resultFisher.DEG.tempBP <- getSigGroups(DEG.temp.GOdataBP, test.stat)
+resultFisher.DEG.tempBP #No significantly enriched GO terms
+```
+
+```{r}
+pvalFis.DEG.tempBP <- score(resultFisher.DEG.tempBP) #Extract p-values
+head(pvalFis.DEG.tempBP) #View pvalue object
+```
+
+```{r}
+allRes.DEG.tempBP <- GenTable(DEG.temp.GOdataBP, classic = resultFisher.DEG.tempBP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.tempBP)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+head(allRes.DEG.tempBP)
+```
+
+```{r}
+write.csv(allRes.DEG.tempBP, "topGO/DEG-temp-BP-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
+```
+
+#### Molecular function enrichment
+
+```{r}
+DEG.temp.GOdataMF <- new("topGOdata", #Object to create
+                            description = "DEG.temp.MF", #Description of study
+                            ontology = "MF", #Ontology of interest
+                            allGenes = DEG.temp.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                            annot = annFUN.gene2GO, #Annotation function
+                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+) #Create biological process topGO object
+DEG.temp.GOdataMF #Get summary of object
+```
+
+```{r}
+test.stat <- new("classicCount", testStatistic = GOFisherTest, name = "Fisher test")
+resultFisher.DEG.tempMF <- getSigGroups(DEG.temp.GOdataMF, test.stat)
+resultFisher.DEG.tempMF #No significantly enriched GO terms
+```
+
+```{r}
+pvalFis.DEG.tempMF <- score(resultFisher.DEG.tempMF) #Extract p-values
+head(pvalFis.DEG.tempMF) #View pvalue object
+```
+
+```{r}
+allRes.DEG.tempMF <- GenTable(DEG.temp.GOdataMF, classic = resultFisher.DEG.tempMF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.tempMF)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+head(allRes.DEG.tempMF)
+```
+
+```{r}
+write.csv(allRes.DEG.tempMF, "topGO/DEG-temp-MF-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
+```
+
 ## Time only
 
 What transcriptional pathways are dynamic over time?
@@ -826,6 +924,102 @@ head(DEG.day1) #Confirm creation of DEG list
 write.csv(DEG.day1, "edgeR/DEG-temperature-day1.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
+#### Gene enrichment
+
+##### Format data for `topGO`
+
+```{r}
+DEG.day1 %>% #Take list of DEGs
+  left_join(x = .,
+            y = geneAnnotations,
+            by = "transcriptID") %>% #Join with annotations
+  dplyr::select(transcriptID, GOID:category) %>% #Select only annotation columns
+  filter(., is.na(GOID) == FALSE) %>% #Only keep transcripts with annotations
+  dplyr::select(transcriptID) %>% unique(.) %>% nrow(.) #9 genes with annotations
+```
+
+```{r}
+DEG.day1.annot <- DEG.day1 %>% #Take list of DEGs
+  left_join(x = .,
+            y = geneAnnotations,
+            by = "transcriptID") %>% #Join with annotations
+  dplyr::select(transcriptID, GOID:category) %>% #Select only annotation columns
+  filter(., is.na(GOID) == FALSE) #Only keep transcripts with annotations
+head(DEG.day1.annot) #Confirm dataframe creation
+```
+
+```{r}
+DEG.day1.geneList <- factor(as.integer(geneNames %in% DEG.day1$transcriptID)) #Convert DEG into factors (1 = DEG, 0 = not DEG)
+names(DEG.day1.geneList) <- DEG.day1$transcriptID #Assign names from sig DEGs
+str(DEG.day1.geneList) #Confirm structure
+```
+
+##### Biological process enrichment
+
+```{r}
+DEG.day1.GOdataBP <- new("topGOdata", #Object to create
+                            description = "DEG.day1.BP", #Description of study
+                            ontology = "BP", #Ontology of interest
+                            allGenes = DEG.day1.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                            annot = annFUN.gene2GO, #Annotation function
+                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+) #Create biological process topGO object
+DEG.day1.GOdataBP #Get summary of object
+```
+
+```{r}
+test.stat <- new("classicCount", testStatistic = GOFisherTest, name = "Fisher test")
+resultFisher.DEG.day1BP <- getSigGroups(DEG.day1.GOdataBP, test.stat)
+resultFisher.DEG.day1BP #No significantly enriched GO terms
+```
+
+```{r}
+pvalFis.DEG.day1BP <- score(resultFisher.DEG.day1BP) #Extract p-values
+head(pvalFis.DEG.day1BP) #View pvalue object
+```
+
+```{r}
+allRes.DEG.day1BP <- GenTable(DEG.day1.GOdataBP, classic = resultFisher.DEG.day1BP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day1BP)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+head(allRes.DEG.day1BP)
+```
+
+```{r}
+write.csv(allRes.DEG.day1BP, "topGO/DEG-day1-BP-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
+```
+
+##### Molecular function enrichment
+
+```{r}
+DEG.day1.GOdataMF <- new("topGOdata", #Object to create
+                            description = "DEG.day1.MF", #Description of study
+                            ontology = "MF", #Ontology of interest
+                            allGenes = DEG.day1.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                            annot = annFUN.gene2GO, #Annotation function
+                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+) #Create biological process topGO object
+DEG.day1.GOdataMF #Get summary of object
+```
+
+```{r}
+test.stat <- new("classicCount", testStatistic = GOFisherTest, name = "Fisher test")
+resultFisher.DEG.day1MF <- getSigGroups(DEG.day1.GOdataMF, test.stat)
+resultFisher.DEG.day1MF #No significantly enriched GO terms
+```
+
+```{r}
+pvalFis.DEG.day1MF <- score(resultFisher.DEG.day1MF) #Extract p-values
+head(pvalFis.DEG.day1MF) #View pvalue object
+```
+
+```{r}
+allRes.DEG.day1MF <- GenTable(DEG.day1.GOdataMF, classic = resultFisher.DEG.day1MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day1MF)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+head(allRes.DEG.day1MF)
+```
+
+```{r}
+write.csv(allRes.DEG.day1MF, "topGO/DEG-day1-MF-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
+```
+
 ### Temperature x Day 7
 
 ```{r}
@@ -874,6 +1068,102 @@ head(DEG.day7) #Confirm creation of DEG list
 
 ```{r}
 write.csv(DEG.day7, "edgeR/DEG-temperature-day7.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
+```
+
+#### Gene enrichment
+
+##### Format data for `topGO`
+
+```{r}
+DEG.day7 %>% #Take list of DEGs
+  left_join(x = .,
+            y = geneAnnotations,
+            by = "transcriptID") %>% #Join with annotations
+  dplyr::select(transcriptID, GOID:category) %>% #Select only annotation columns
+  filter(., is.na(GOID) == FALSE) %>% #Only keep transcripts with annotations
+  dplyr::select(transcriptID) %>% unique(.) %>% nrow(.) #150 genes with annotations
+```
+
+```{r}
+DEG.day7.annot <- DEG.day7 %>% #Take list of DEGs
+  left_join(x = .,
+            y = geneAnnotations,
+            by = "transcriptID") %>% #Join with annotations
+  dplyr::select(transcriptID, GOID:category) %>% #Select only annotation columns
+  filter(., is.na(GOID) == FALSE) #Only keep transcripts with annotations
+head(DEG.day7.annot) #Confirm dataframe creation
+```
+
+```{r}
+DEG.day7.geneList <- factor(as.integer(geneNames %in% DEG.day7$transcriptID)) #Convert DEG into factors (1 = DEG, 0 = not DEG)
+names(DEG.day7.geneList) <- DEG.day7$transcriptID #Assign names from sig DEGs
+str(DEG.day7.geneList) #Confirm structure
+```
+
+##### Biological process enrichment
+
+```{r}
+DEG.day7.GOdataBP <- new("topGOdata", #Object to create
+                            description = "DEG.day7.BP", #Description of study
+                            ontology = "BP", #Ontology of interest
+                            allGenes = DEG.day7.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                            annot = annFUN.gene2GO, #Annotation function
+                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+) #Create biological process topGO object
+DEG.day7.GOdataBP #Get summary of object
+```
+
+```{r}
+test.stat <- new("classicCount", testStatistic = GOFisherTest, name = "Fisher test")
+resultFisher.DEG.day7BP <- getSigGroups(DEG.day7.GOdataBP, test.stat)
+resultFisher.DEG.day7BP #No significantly enriched GO terms
+```
+
+```{r}
+pvalFis.DEG.day7BP <- score(resultFisher.DEG.day7BP) #Extract p-values
+head(pvalFis.DEG.day7BP) #View pvalue object
+```
+
+```{r}
+allRes.DEG.day7BP <- GenTable(DEG.day7.GOdataBP, classic = resultFisher.DEG.day7BP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day7BP)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+head(allRes.DEG.day7BP)
+```
+
+```{r}
+write.csv(allRes.DEG.day7BP, "topGO/DEG-day7-BP-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
+```
+
+##### Molecular function enrichment
+
+```{r}
+DEG.day7.GOdataMF <- new("topGOdata", #Object to create
+                            description = "DEG.day7.MF", #Description of study
+                            ontology = "MF", #Ontology of interest
+                            allGenes = DEG.day7.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                            annot = annFUN.gene2GO, #Annotation function
+                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+) #Create biological process topGO object
+DEG.day7.GOdataMF #Get summary of object
+```
+
+```{r}
+test.stat <- new("classicCount", testStatistic = GOFisherTest, name = "Fisher test")
+resultFisher.DEG.day7MF <- getSigGroups(DEG.day7.GOdataMF, test.stat)
+resultFisher.DEG.day7MF #No significantly enriched GO terms
+```
+
+```{r}
+pvalFis.DEG.day7MF <- score(resultFisher.DEG.day7MF) #Extract p-values
+head(pvalFis.DEG.day7MF) #View pvalue object
+```
+
+```{r}
+allRes.DEG.day7MF <- GenTable(DEG.day7.GOdataMF, classic = resultFisher.DEG.day7MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day7MF)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+head(allRes.DEG.day7MF)
+```
+
+```{r}
+write.csv(allRes.DEG.day7MF, "topGO/DEG-day7-MF-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
 ```
 
 ### Temperature x Day 21
@@ -926,6 +1216,102 @@ head(DEG.day21) #Confirm creation of DEG list
 write.csv(DEG.day21, "edgeR/DEG-temperature-day21.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
+#### Gene enrichment
+
+##### Format data for `topGO`
+
+```{r}
+DEG.day21 %>% #Take list of DEGs
+  left_join(x = .,
+            y = geneAnnotations,
+            by = "transcriptID") %>% #Join with annotations
+  dplyr::select(transcriptID, GOID:category) %>% #Select only annotation columns
+  filter(., is.na(GOID) == FALSE) %>% #Only keep transcripts with annotations
+  dplyr::select(transcriptID) %>% unique(.) %>% nrow(.) #96 genes with annotations
+```
+
+```{r}
+DEG.day21.annot <- DEG.day21 %>% #Take list of DEGs
+  left_join(x = .,
+            y = geneAnnotations,
+            by = "transcriptID") %>% #Join with annotations
+  dplyr::select(transcriptID, GOID:category) %>% #Select only annotation columns
+  filter(., is.na(GOID) == FALSE) #Only keep transcripts with annotations
+head(DEG.day21.annot) #Confirm dataframe creation
+```
+
+```{r}
+DEG.day21.geneList <- factor(as.integer(geneNames %in% DEG.day21$transcriptID)) #Convert DEG into factors (1 = DEG, 0 = not DEG)
+names(DEG.day21.geneList) <- DEG.day21$transcriptID #Assign names from sig DEGs
+str(DEG.day21.geneList) #Confirm structure
+```
+
+##### Biological process enrichment
+
+```{r}
+DEG.day21.GOdataBP <- new("topGOdata", #Object to create
+                            description = "DEG.day21.BP", #Description of study
+                            ontology = "BP", #Ontology of interest
+                            allGenes = DEG.day21.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                            annot = annFUN.gene2GO, #Annotation function
+                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+) #Create biological process topGO object
+DEG.day21.GOdataBP #Get summary of object
+```
+
+```{r}
+test.stat <- new("classicCount", testStatistic = GOFisherTest, name = "Fisher test")
+resultFisher.DEG.day21BP <- getSigGroups(DEG.day21.GOdataBP, test.stat)
+resultFisher.DEG.day21BP #No significantly enriched GO terms
+```
+
+```{r}
+pvalFis.DEG.day21BP <- score(resultFisher.DEG.day21BP) #Extract p-values
+head(pvalFis.DEG.day21BP) #View pvalue object
+```
+
+```{r}
+allRes.DEG.day21BP <- GenTable(DEG.day21.GOdataBP, classic = resultFisher.DEG.day21BP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day21BP)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+head(allRes.DEG.day21BP)
+```
+
+```{r}
+write.csv(allRes.DEG.day21BP, "topGO/DEG-day21-BP-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
+```
+
+##### Molecular function enrichment
+
+```{r}
+DEG.day21.GOdataMF <- new("topGOdata", #Object to create
+                            description = "DEG.day21.MF", #Description of study
+                            ontology = "MF", #Ontology of interest
+                            allGenes = DEG.day21.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                            annot = annFUN.gene2GO, #Annotation function
+                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+) #Create biological process topGO object
+DEG.day21.GOdataMF #Get summary of object
+```
+
+```{r}
+test.stat <- new("classicCount", testStatistic = GOFisherTest, name = "Fisher test")
+resultFisher.DEG.day21MF <- getSigGroups(DEG.day21.GOdataMF, test.stat)
+resultFisher.DEG.day21MF #No significantly enriched GO terms
+```
+
+```{r}
+pvalFis.DEG.day21MF <- score(resultFisher.DEG.day21MF) #Extract p-values
+head(pvalFis.DEG.day21MF) #View pvalue object
+```
+
+```{r}
+allRes.DEG.day21MF <- GenTable(DEG.day21.GOdataMF, classic = resultFisher.DEG.day21MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day21MF)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+head(allRes.DEG.day21MF)
+```
+
+```{r}
+write.csv(allRes.DEG.day21MF, "topGO/DEG-day21-MF-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
+```
+
 ### Temperature x Day 42
 
 ```{r}
@@ -976,7 +1362,103 @@ head(DEG.day42) #Confirm creation of DEG list
 write.csv(DEG.day42, "edgeR/DEG-temperature-day42.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
-### Interaction between temperature and day
+#### Gene enrichment
+
+##### Format data for `topGO`
+
+```{r}
+DEG.day42 %>% #Take list of DEGs
+  left_join(x = .,
+            y = geneAnnotations,
+            by = "transcriptID") %>% #Join with annotations
+  dplyr::select(transcriptID, GOID:category) %>% #Select only annotation columns
+  filter(., is.na(GOID) == FALSE) %>% #Only keep transcripts with annotations
+  dplyr::select(transcriptID) %>% unique(.) %>% nrow(.) #73 genes with annotations
+```
+
+```{r}
+DEG.day42.annot <- DEG.day42 %>% #Take list of DEGs
+  left_join(x = .,
+            y = geneAnnotations,
+            by = "transcriptID") %>% #Join with annotations
+  dplyr::select(transcriptID, GOID:category) %>% #Select only annotation columns
+  filter(., is.na(GOID) == FALSE) #Only keep transcripts with annotations
+head(DEG.day42.annot) #Confirm dataframe creation
+```
+
+```{r}
+DEG.day42.geneList <- factor(as.integer(geneNames %in% DEG.day42$transcriptID)) #Convert DEG into factors (1 = DEG, 0 = not DEG)
+names(DEG.day42.geneList) <- DEG.day42$transcriptID #Assign names from sig DEGs
+str(DEG.day42.geneList) #Confirm structure
+```
+
+##### Biological process enrichment
+
+```{r}
+DEG.day42.GOdataBP <- new("topGOdata", #Object to create
+                            description = "DEG.day42.BP", #Description of study
+                            ontology = "BP", #Ontology of interest
+                            allGenes = DEG.day42.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                            annot = annFUN.gene2GO, #Annotation function
+                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+) #Create biological process topGO object
+DEG.day42.GOdataBP #Get summary of object
+```
+
+```{r}
+test.stat <- new("classicCount", testStatistic = GOFisherTest, name = "Fisher test")
+resultFisher.DEG.day42BP <- getSigGroups(DEG.day42.GOdataBP, test.stat)
+resultFisher.DEG.day42BP #No significantly enriched GO terms
+```
+
+```{r}
+pvalFis.DEG.day42BP <- score(resultFisher.DEG.day42BP) #Extract p-values
+head(pvalFis.DEG.day42BP) #View pvalue object
+```
+
+```{r}
+allRes.DEG.day42BP <- GenTable(DEG.day42.GOdataBP, classic = resultFisher.DEG.day42BP, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day42BP)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+head(allRes.DEG.day42BP)
+```
+
+```{r}
+write.csv(allRes.DEG.day42BP, "topGO/DEG-day42-BP-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
+```
+
+##### Molecular function enrichment
+
+```{r}
+DEG.day42.GOdataMF <- new("topGOdata", #Object to create
+                            description = "DEG.day42.MF", #Description of study
+                            ontology = "MF", #Ontology of interest
+                            allGenes = DEG.day42.geneList, #List of genes that specifies if a gene is of interest (1) or not (0)
+                            annot = annFUN.gene2GO, #Annotation function
+                            gene2GO = geneID2GO #Object that matches gene IDs to all associated GO terms
+) #Create biological process topGO object
+DEG.day42.GOdataMF #Get summary of object
+```
+
+```{r}
+test.stat <- new("classicCount", testStatistic = GOFisherTest, name = "Fisher test")
+resultFisher.DEG.day42MF <- getSigGroups(DEG.day42.GOdataMF, test.stat)
+resultFisher.DEG.day42MF #No significantly enriched GO terms
+```
+
+```{r}
+pvalFis.DEG.day42MF <- score(resultFisher.DEG.day42MF) #Extract p-values
+head(pvalFis.DEG.day42MF) #View pvalue object
+```
+
+```{r}
+allRes.DEG.day42MF <- GenTable(DEG.day42.GOdataMF, classic = resultFisher.DEG.day42MF, ranksOf = "classic", orderBy = "classic", topNodes = length(pvalFis.DEG.day42MF)) #Create a statistical results table with statistical test results. Order by p-value (classic), and include all results (topNodes)
+head(allRes.DEG.day42MF)
+```
+
+```{r}
+write.csv(allRes.DEG.day42MF, "topGO/DEG-day42-MF-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
+```
+
+## Interaction between temperature and day
 
 What are the general transcriptional pathways that are dynamic over time and temperature?
 
@@ -986,7 +1468,7 @@ testResults.tempDay <- glmQLFTest(tempTimeModel.noDay0.outRem, #Model fit inform
 ) #Obtain test estimates
 ```
 
-#### List of DEG
+### List of DEG
 
 ```{r}
 is.de_testResults.tempDay <- decideTests(testResults.tempDay, adjust.method = "fdr", lfc = 2, p.value = 0.05) # Adjust p-values using FDR and identify which genes are differentially expressed
@@ -1005,7 +1487,7 @@ head(DEG.tempDay) #Confirm creation of DEG list
 write.csv(DEG.tempDay, "edgeR/DEG-temperature-day.csv", row.names = FALSE, quote = FALSE) #Save DEG list as a csv
 ```
 
-#### Heatmap of DEG
+### Heatmap of DEG
 
 ```{r}
 cpm.tempDay <- cbind(testResults.tempDay$genes, #Get list of transcripts
@@ -1057,7 +1539,7 @@ ComplexHeatmap::pheatmap(as.matrix(cpm.tempDay), #Take CPM dataframe and convert
 #dev.off()
 ```
 
-#### PCA of DEG
+### PCA of DEG
 
 ```{r}
 transCountMatrix.tempDay <- cbind(DGEList.noDay0.outRem.filtered$genes, 
@@ -1103,11 +1585,9 @@ pcaPlot.DEG.tempDay
 ggsave("edgeR/figures/DEG-PCA-treatment-day.pdf", height = 8.5, width = 11)
 ```
 
-#### Gene enrichment
+### Gene enrichment
 
-I will conduct a gene enrichment with `topGO` to understand which terms are associated with genes that are dynamic over temperature and time.
-
-##### Format data for `topGO`
+#### Format data for `topGO`
 
 ```{r}
 DEG.tempDay %>% #Take list of DEGs
@@ -1135,7 +1615,7 @@ names(DEG.tempDay.geneList) <- DEG.tempDay$transcriptID #Assign names from sig D
 str(DEG.tempDay.geneList) #Confirm structure
 ```
 
-##### Biological process enrichment
+#### Biological process enrichment
 
 ```{r}
 DEG.tempDay.GOdataBP <- new("topGOdata", #Object to create
@@ -1168,7 +1648,7 @@ head(allRes.DEG.tempDayBP)
 write.csv(allRes.DEG.tempDayBP, "topGO/DEG-tempDay-BP-FisherTestResults.csv", quote = FALSE, row.names = FALSE) #Save dataframe
 ```
 
-##### Molecular function enrichment
+#### Molecular function enrichment
 
 ```{r}
 DEG.tempDay.GOdataMF <- new("topGOdata", #Object to create

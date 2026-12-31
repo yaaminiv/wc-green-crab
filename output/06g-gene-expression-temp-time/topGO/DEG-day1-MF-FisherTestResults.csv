@@ -1,0 +1,86 @@
+GO.ID,Term,Annotated,Significant,Expected,classic
+GO:0000166,nucleotide binding,1,0,0,1
+GO:0000976,transcription cis-regulatory region bind...,1,0,0,1
+GO:0000977,RNA polymerase II transcription regulato...,1,0,0,1
+GO:0000978,RNA polymerase II cis-regulatory region ...,1,0,0,1
+GO:0000987,cis-regulatory region sequence-specific ...,1,0,0,1
+GO:0001067,transcription regulatory region nucleic ...,1,0,0,1
+GO:0002039,p53 binding,1,0,0,1
+GO:0003674,molecular_function,7,0,0,1
+GO:0003676,nucleic acid binding,1,0,0,1
+GO:0003677,DNA binding,1,0,0,1
+GO:0003682,chromatin binding,1,0,0,1
+GO:0003690,double-stranded DNA binding,1,0,0,1
+GO:0003712,transcription coregulator activity,1,0,0,1
+GO:0003714,transcription corepressor activity,1,0,0,1
+GO:0003735,structural constituent of ribosome,1,0,0,1
+GO:0003810,protein-glutamine gamma-glutamyltransfer...,1,0,0,1
+GO:0003824,catalytic activity,5,0,0,1
+GO:0004129,cytochrome-c oxidase activity,1,0,0,1
+GO:0004175,endopeptidase activity,2,0,0,1
+GO:0004177,aminopeptidase activity,1,0,0,1
+GO:0004252,serine-type endopeptidase activity,2,0,0,1
+GO:0005102,signaling receptor binding,1,0,0,1
+GO:0005198,structural molecule activity,1,0,0,1
+GO:0005215,transporter activity,1,0,0,1
+GO:0005488,binding,4,0,0,1
+GO:0005515,protein binding,4,0,0,1
+GO:0008134,transcription factor binding,1,0,0,1
+GO:0008168,methyltransferase activity,1,0,0,1
+GO:0008170,N-methyltransferase activity,1,0,0,1
+GO:0008233,peptidase activity,2,0,0,1
+GO:0008236,serine-type peptidase activity,2,0,0,1
+GO:0008238,exopeptidase activity,1,0,0,1
+GO:0008270,zinc ion binding,1,0,0,1
+GO:0008276,protein methyltransferase activity,1,0,0,1
+GO:0008324,monoatomic cation transmembrane transpor...,1,0,0,1
+GO:0008327,methyl-CpG binding,1,0,0,1
+GO:0008757,S-adenosylmethionine-dependent methyltra...,1,0,0,1
+GO:0009055,electron transfer activity,1,0,0,1
+GO:0015075,monoatomic ion transmembrane transporter...,1,0,0,1
+GO:0015078,proton transmembrane transporter activit...,1,0,0,1
+GO:0015399,primary active transmembrane transporter...,1,0,0,1
+GO:0015453,oxidoreduction-driven active transmembra...,1,0,0,1
+GO:0016273,arginine N-methyltransferase activity,1,0,0,1
+GO:0016274,protein-arginine N-methyltransferase act...,1,0,0,1
+GO:0016491,oxidoreductase activity,1,0,0,1
+GO:0016675,oxidoreductase activity, acting on a hem...,1,0,0,1
+GO:0016740,transferase activity,2,0,0,1
+GO:0016741,transferase activity, transferring one-c...,1,0,0,1
+GO:0016746,acyltransferase activity,1,0,0,1
+GO:0016755,aminoacyltransferase activity,1,0,0,1
+GO:0016787,hydrolase activity,2,0,0,1
+GO:0017171,serine hydrolase activity,2,0,0,1
+GO:0019899,enzyme binding,1,0,0,1
+GO:0022804,active transmembrane transporter activit...,1,0,0,1
+GO:0022853,active monoatomic ion transmembrane tran...,1,0,0,1
+GO:0022857,transmembrane transporter activity,1,0,0,1
+GO:0030674,protein-macromolecule adaptor activity,1,0,0,1
+GO:0035241,protein-arginine omega-N monomethyltrans...,1,0,0,1
+GO:0035243,protein-arginine omega-N symmetric methy...,1,0,0,1
+GO:0036094,small molecule binding,2,0,0,1
+GO:0042054,histone methyltransferase activity,1,0,0,1
+GO:0042802,identical protein binding,2,0,0,1
+GO:0042803,protein homodimerization activity,1,0,0,1
+GO:0042826,histone deacetylase binding,1,0,0,1
+GO:0043021,ribonucleoprotein complex binding,1,0,0,1
+GO:0043167,ion binding,1,0,0,1
+GO:0043169,cation binding,1,0,0,1
+GO:0043565,sequence-specific DNA binding,1,0,0,1
+GO:0044020,histone H4R3 methyltransferase activity,1,0,0,1
+GO:0044877,protein-containing complex binding,1,0,0,1
+GO:0046872,metal ion binding,1,0,0,1
+GO:0046914,transition metal ion binding,1,0,0,1
+GO:0046982,protein heterodimerization activity,1,0,0,1
+GO:0046983,protein dimerization activity,2,0,0,1
+GO:0060090,molecular adaptor activity,1,0,0,1
+GO:0070008,serine-type exopeptidase activity,1,0,0,1
+GO:0070009,serine-type aminopeptidase activity,1,0,0,1
+GO:0070888,E-box binding,1,0,0,1
+GO:0140096,catalytic activity, acting on a protein,4,0,0,1
+GO:0140110,transcription regulator activity,1,0,0,1
+GO:0140939,histone H4 methyltransferase activity,1,0,0,1
+GO:0140993,histone modifying activity,1,0,0,1
+GO:1901265,nucleoside phosphate binding,1,0,0,1
+GO:1901363,heterocyclic compound binding,1,0,0,1
+GO:1990837,sequence-specific double-stranded DNA bi...,1,0,0,1

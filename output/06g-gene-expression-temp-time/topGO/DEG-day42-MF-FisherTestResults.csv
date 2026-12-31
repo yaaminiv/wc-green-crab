@@ -1,0 +1,341 @@
+GO.ID,Term,Annotated,Significant,Expected,classic
+GO:0000146,microfilament motor activity,8,0,0,1
+GO:0000166,nucleotide binding,4,0,0,1
+GO:0000217,DNA secondary structure binding,1,0,0,1
+GO:0000400,four-way junction DNA binding,1,0,0,1
+GO:0000401,open form four-way junction DNA binding,1,0,0,1
+GO:0000402,crossed form four-way junction DNA bindi...,1,0,0,1
+GO:0000405,bubble DNA binding,1,0,0,1
+GO:0000976,transcription cis-regulatory region bind...,4,0,0,1
+GO:0000977,RNA polymerase II transcription regulato...,3,0,0,1
+GO:0000978,RNA polymerase II cis-regulatory region ...,3,0,0,1
+GO:0000981,DNA-binding transcription factor activit...,2,0,0,1
+GO:0000987,cis-regulatory region sequence-specific ...,3,0,0,1
+GO:0001067,transcription regulatory region nucleic ...,4,0,0,1
+GO:0001216,DNA-binding transcription activator acti...,2,0,0,1
+GO:0001228,DNA-binding transcription activator acti...,2,0,0,1
+GO:0001530,lipopolysaccharide binding,2,0,0,1
+GO:0001540,amyloid-beta binding,2,0,0,1
+GO:0001618,virus receptor activity,1,0,0,1
+GO:0001664,G protein-coupled receptor binding,2,0,0,1
+GO:0001786,phosphatidylserine binding,1,0,0,1
+GO:0001872,(1->3)-beta-D-glucan binding,1,0,0,1
+GO:0001882,nucleoside binding,2,0,0,1
+GO:0001883,purine nucleoside binding,2,0,0,1
+GO:0002039,p53 binding,1,0,0,1
+GO:0003674,molecular_function,64,0,0,1
+GO:0003676,nucleic acid binding,6,0,0,1
+GO:0003677,DNA binding,5,0,0,1
+GO:0003681,bent DNA binding,1,0,0,1
+GO:0003682,chromatin binding,2,0,0,1
+GO:0003684,damaged DNA binding,1,0,0,1
+GO:0003690,double-stranded DNA binding,4,0,0,1
+GO:0003697,single-stranded DNA binding,1,0,0,1
+GO:0003700,DNA-binding transcription factor activit...,3,0,0,1
+GO:0003712,transcription coregulator activity,3,0,0,1
+GO:0003713,transcription coactivator activity,2,0,0,1
+GO:0003714,transcription corepressor activity,1,0,0,1
+GO:0003723,RNA binding,3,0,0,1
+GO:0003725,double-stranded RNA binding,1,0,0,1
+GO:0003727,single-stranded RNA binding,1,0,0,1
+GO:0003729,mRNA binding,1,0,0,1
+GO:0003774,cytoskeletal motor activity,8,0,0,1
+GO:0003779,actin binding,11,0,0,1
+GO:0003796,lysozyme activity,1,0,0,1
+GO:0003810,protein-glutamine gamma-glutamyltransfer...,2,0,0,1
+GO:0003823,antigen binding,3,0,0,1
+GO:0003824,catalytic activity,40,0,0,1
+GO:0003954,NADH dehydrogenase activity,1,0,0,1
+GO:0003955,NAD(P)H dehydrogenase (quinone) activity,1,0,0,1
+GO:0004097,catechol oxidase activity,1,0,0,1
+GO:0004129,cytochrome-c oxidase activity,1,0,0,1
+GO:0004175,endopeptidase activity,3,0,0,1
+GO:0004180,carboxypeptidase activity,1,0,0,1
+GO:0004181,metallocarboxypeptidase activity,1,0,0,1
+GO:0004222,metalloendopeptidase activity,1,0,0,1
+GO:0004252,serine-type endopeptidase activity,2,0,0,1
+GO:0004352,L-glutamate dehydrogenase (NAD+) activit...,1,0,0,1
+GO:0004353,L-glutamate dehydrogenase [NAD(P)+] acti...,1,0,0,1
+GO:0004364,glutathione transferase activity,2,0,0,1
+GO:0004497,monooxygenase activity,4,0,0,1
+GO:0004503,tyrosinase activity,1,0,0,1
+GO:0004508,steroid 17-alpha-monooxygenase activity,1,0,0,1
+GO:0004553,hydrolase activity, hydrolyzing O-glycos...,2,0,0,1
+GO:0004556,alpha-amylase activity,1,0,0,1
+GO:0004601,peroxidase activity,1,0,0,1
+GO:0004672,protein kinase activity,1,0,0,1
+GO:0004674,protein serine/threonine kinase activity,1,0,0,1
+GO:0004857,enzyme inhibitor activity,1,0,0,1
+GO:0004860,protein kinase inhibitor activity,1,0,0,1
+GO:0004888,transmembrane signaling receptor activit...,2,0,0,1
+GO:0004930,G protein-coupled receptor activity,1,0,0,1
+GO:0005080,protein kinase C binding,1,0,0,1
+GO:0005085,guanyl-nucleotide exchange factor activi...,1,0,0,1
+GO:0005096,GTPase activator activity,1,0,0,1
+GO:0005102,signaling receptor binding,7,0,0,1
+GO:0005109,frizzled binding,1,0,0,1
+GO:0005125,cytokine activity,1,0,0,1
+GO:0005178,integrin binding,1,0,0,1
+GO:0005198,structural molecule activity,14,0,0,1
+GO:0005200,structural constituent of cytoskeleton,2,0,0,1
+GO:0005212,structural constituent of eye lens,4,0,0,1
+GO:0005215,transporter activity,4,0,0,1
+GO:0005243,gap junction channel activity,1,0,0,1
+GO:0005319,lipid transporter activity,1,0,0,1
+GO:0005488,binding,50,0,0,1
+GO:0005496,steroid binding,1,0,0,1
+GO:0005509,calcium ion binding,2,0,0,1
+GO:0005515,protein binding,35,0,0,1
+GO:0005523,tropomyosin binding,1,0,0,1
+GO:0005524,ATP binding,1,0,0,1
+GO:0005525,GTP binding,2,0,0,1
+GO:0005537,D-mannose binding,1,0,0,1
+GO:0005539,glycosaminoglycan binding,2,0,0,1
+GO:0005543,phospholipid binding,1,0,0,1
+GO:0008017,microtubule binding,3,0,0,1
+GO:0008047,enzyme activator activity,3,0,0,1
+GO:0008092,cytoskeletal protein binding,12,0,0,1
+GO:0008097,5S rRNA binding,1,0,0,1
+GO:0008115,sarcosine oxidase activity,1,0,0,1
+GO:0008119,thiopurine S-methyltransferase activity,1,0,0,1
+GO:0008134,transcription factor binding,8,0,0,1
+GO:0008137,NADH dehydrogenase (ubiquinone) activity,1,0,0,1
+GO:0008168,methyltransferase activity,3,0,0,1
+GO:0008170,N-methyltransferase activity,1,0,0,1
+GO:0008171,O-methyltransferase activity,1,0,0,1
+GO:0008172,S-methyltransferase activity,1,0,0,1
+GO:0008173,RNA methyltransferase activity,1,0,0,1
+GO:0008201,heparin binding,1,0,0,1
+GO:0008233,peptidase activity,4,0,0,1
+GO:0008235,metalloexopeptidase activity,1,0,0,1
+GO:0008236,serine-type peptidase activity,2,0,0,1
+GO:0008237,metallopeptidase activity,2,0,0,1
+GO:0008238,exopeptidase activity,1,0,0,1
+GO:0008252,nucleotidase activity,1,0,0,1
+GO:0008253,5'-nucleotidase activity,1,0,0,1
+GO:0008270,zinc ion binding,3,0,0,1
+GO:0008276,protein methyltransferase activity,1,0,0,1
+GO:0008289,lipid binding,2,0,0,1
+GO:0008301,DNA binding, bending,1,0,0,1
+GO:0008307,structural constituent of muscle,8,0,0,1
+GO:0008324,monoatomic cation transmembrane transpor...,2,0,0,1
+GO:0008327,methyl-CpG binding,1,0,0,1
+GO:0008391,arachidonate monooxygenase activity,1,0,0,1
+GO:0008392,arachidonate epoxygenase activity,1,0,0,1
+GO:0008395,steroid hydroxylase activity,3,0,0,1
+GO:0008426,protein kinase C inhibitor activity,1,0,0,1
+GO:0008649,rRNA methyltransferase activity,1,0,0,1
+GO:0008650,rRNA (uridine-2'-O-)-methyltransferase a...,1,0,0,1
+GO:0008757,S-adenosylmethionine-dependent methyltra...,3,0,0,1
+GO:0009055,electron transfer activity,2,0,0,1
+GO:0010858,calcium-dependent protein kinase regulat...,1,0,0,1
+GO:0015075,monoatomic ion transmembrane transporter...,2,0,0,1
+GO:0015078,proton transmembrane transporter activit...,2,0,0,1
+GO:0015267,channel activity,1,0,0,1
+GO:0015399,primary active transmembrane transporter...,2,0,0,1
+GO:0015453,oxidoreduction-driven active transmembra...,2,0,0,1
+GO:0015485,cholesterol binding,1,0,0,1
+GO:0015631,tubulin binding,3,0,0,1
+GO:0016160,amylase activity,1,0,0,1
+GO:0016209,antioxidant activity,1,0,0,1
+GO:0016273,arginine N-methyltransferase activity,1,0,0,1
+GO:0016274,protein-arginine N-methyltransferase act...,1,0,0,1
+GO:0016301,kinase activity,2,0,0,1
+GO:0016435,rRNA (guanine) methyltransferase activit...,1,0,0,1
+GO:0016436,rRNA (uridine) methyltransferase activit...,1,0,0,1
+GO:0016462,pyrophosphatase activity,11,0,0,1
+GO:0016491,oxidoreductase activity,12,0,0,1
+GO:0016597,amino acid binding,1,0,0,1
+GO:0016603,glutaminyl-peptide cyclotransferase acti...,1,0,0,1
+GO:0016638,oxidoreductase activity, acting on the C...,1,0,0,1
+GO:0016639,oxidoreductase activity, acting on the C...,1,0,0,1
+GO:0016645,oxidoreductase activity, acting on the C...,1,0,0,1
+GO:0016647,oxidoreductase activity, acting on the C...,1,0,0,1
+GO:0016651,oxidoreductase activity, acting on NAD(P...,1,0,0,1
+GO:0016655,oxidoreductase activity, acting on NAD(P...,1,0,0,1
+GO:0016675,oxidoreductase activity, acting on a hem...,1,0,0,1
+GO:0016679,oxidoreductase activity, acting on diphe...,1,0,0,1
+GO:0016682,oxidoreductase activity, acting on diphe...,1,0,0,1
+GO:0016684,oxidoreductase activity, acting on perox...,1,0,0,1
+GO:0016705,oxidoreductase activity, acting on paire...,5,0,0,1
+GO:0016706,2-oxoglutarate-dependent dioxygenase act...,2,0,0,1
+GO:0016712,oxidoreductase activity, acting on paire...,1,0,0,1
+GO:0016716,oxidoreductase activity, acting on paire...,1,0,0,1
+GO:0016740,transferase activity,10,0,0,1
+GO:0016741,transferase activity, transferring one-c...,3,0,0,1
+GO:0016746,acyltransferase activity,3,0,0,1
+GO:0016755,aminoacyltransferase activity,3,0,0,1
+GO:0016765,transferase activity, transferring alkyl...,2,0,0,1
+GO:0016772,transferase activity, transferring phosp...,2,0,0,1
+GO:0016773,phosphotransferase activity, alcohol gro...,2,0,0,1
+GO:0016787,hydrolase activity,19,0,0,1
+GO:0016788,hydrolase activity, acting on ester bond...,1,0,0,1
+GO:0016791,phosphatase activity,1,0,0,1
+GO:0016798,hydrolase activity, acting on glycosyl b...,2,0,0,1
+GO:0016817,hydrolase activity, acting on acid anhyd...,11,0,0,1
+GO:0016818,hydrolase activity, acting on acid anhyd...,11,0,0,1
+GO:0016829,lyase activity,2,0,0,1
+GO:0016830,carbon-carbon lyase activity,1,0,0,1
+GO:0016832,aldehyde-lyase activity,1,0,0,1
+GO:0016853,isomerase activity,11,0,0,1
+GO:0016887,ATP hydrolysis activity,11,0,0,1
+GO:0016922,nuclear receptor binding,1,0,0,1
+GO:0017022,myosin binding,3,0,0,1
+GO:0017025,TBP-class protein binding,4,0,0,1
+GO:0017076,purine nucleotide binding,3,0,0,1
+GO:0017111,ribonucleoside triphosphate phosphatase ...,11,0,0,1
+GO:0017147,Wnt-protein binding,1,0,0,1
+GO:0017171,serine hydrolase activity,2,0,0,1
+GO:0019001,guanyl nucleotide binding,2,0,0,1
+GO:0019205,nucleobase-containing compound kinase ac...,1,0,0,1
+GO:0019207,kinase regulator activity,2,0,0,1
+GO:0019209,kinase activator activity,1,0,0,1
+GO:0019210,kinase inhibitor activity,1,0,0,1
+GO:0019797,procollagen-proline 3-dioxygenase activi...,2,0,0,1
+GO:0019798,procollagen-proline dioxygenase activity,2,0,0,1
+GO:0019825,oxygen binding,1,0,0,1
+GO:0019843,rRNA binding,1,0,0,1
+GO:0019887,protein kinase regulator activity,2,0,0,1
+GO:0019894,kinesin binding,1,0,0,1
+GO:0019899,enzyme binding,13,0,0,1
+GO:0019900,kinase binding,3,0,0,1
+GO:0019901,protein kinase binding,3,0,0,1
+GO:0019904,protein domain specific binding,3,0,0,1
+GO:0019955,cytokine binding,1,0,0,1
+GO:0019956,chemokine binding,1,0,0,1
+GO:0019958,C-X-C chemokine binding,1,0,0,1
+GO:0020037,heme binding,2,0,0,1
+GO:0022803,passive transmembrane transporter activi...,1,0,0,1
+GO:0022804,active transmembrane transporter activit...,2,0,0,1
+GO:0022829,wide pore channel activity,1,0,0,1
+GO:0022853,active monoatomic ion transmembrane tran...,2,0,0,1
+GO:0022857,transmembrane transporter activity,3,0,0,1
+GO:0030165,PDZ domain binding,1,0,0,1
+GO:0030234,enzyme regulator activity,4,0,0,1
+GO:0030246,carbohydrate binding,3,0,0,1
+GO:0030247,polysaccharide binding,2,0,0,1
+GO:0030291,protein serine/threonine kinase inhibito...,1,0,0,1
+GO:0030295,protein kinase activator activity,1,0,0,1
+GO:0030369,ICAM-3 receptor activity,1,0,0,1
+GO:0030507,spectrin binding,1,0,0,1
+GO:0030545,signaling receptor regulator activity,1,0,0,1
+GO:0030546,signaling receptor activator activity,1,0,0,1
+GO:0030554,adenyl nucleotide binding,2,0,0,1
+GO:0030674,protein-macromolecule adaptor activity,3,0,0,1
+GO:0030695,GTPase regulator activity,2,0,0,1
+GO:0030882,lipid antigen binding,1,0,0,1
+GO:0031267,small GTPase binding,1,0,0,1
+GO:0031406,carboxylic acid binding,2,0,0,1
+GO:0031543,peptidyl-proline dioxygenase activity,2,0,0,1
+GO:0031544,peptidyl-proline 3-dioxygenase activity,2,0,0,1
+GO:0031625,ubiquitin protein ligase binding,4,0,0,1
+GO:0032029,myosin tail binding,1,0,0,1
+GO:0032036,myosin heavy chain binding,1,0,0,1
+GO:0032182,ubiquitin-like protein binding,1,0,0,1
+GO:0032549,ribonucleoside binding,2,0,0,1
+GO:0032550,purine ribonucleoside binding,2,0,0,1
+GO:0032553,ribonucleotide binding,3,0,0,1
+GO:0032555,purine ribonucleotide binding,3,0,0,1
+GO:0032559,adenyl ribonucleotide binding,2,0,0,1
+GO:0032561,guanyl ribonucleotide binding,2,0,0,1
+GO:0032934,sterol binding,1,0,0,1
+GO:0033691,sialic acid binding,1,0,0,1
+GO:0034452,dynactin binding,1,0,0,1
+GO:0035241,protein-arginine omega-N monomethyltrans...,1,0,0,1
+GO:0035243,protein-arginine omega-N symmetric methy...,1,0,0,1
+GO:0035497,cAMP response element binding,1,0,0,1
+GO:0035639,purine ribonucleoside triphosphate bindi...,3,0,0,1
+GO:0036094,small molecule binding,21,0,0,1
+GO:0036402,proteasome-activating activity,3,0,0,1
+GO:0038023,signaling receptor activity,3,0,0,1
+GO:0038187,pattern recognition receptor activity,1,0,0,1
+GO:0042054,histone methyltransferase activity,1,0,0,1
+GO:0042056,chemoattractant activity,1,0,0,1
+GO:0042277,peptide binding,6,0,0,1
+GO:0042393,histone binding,1,0,0,1
+GO:0042578,phosphoric ester hydrolase activity,1,0,0,1
+GO:0042605,peptide antigen binding,1,0,0,1
+GO:0042802,identical protein binding,20,0,0,1
+GO:0042803,protein homodimerization activity,14,0,0,1
+GO:0042813,Wnt receptor activity,1,0,0,1
+GO:0042834,peptidoglycan binding,1,0,0,1
+GO:0043021,ribonucleoprotein complex binding,1,0,0,1
+GO:0043130,ubiquitin binding,1,0,0,1
+GO:0043167,ion binding,12,0,0,1
+GO:0043168,anion binding,6,0,0,1
+GO:0043169,cation binding,7,0,0,1
+GO:0043177,organic acid binding,2,0,0,1
+GO:0043178,alcohol binding,1,0,0,1
+GO:0043295,glutathione binding,1,0,0,1
+GO:0043394,proteoglycan binding,1,0,0,1
+GO:0043531,ADP binding,1,0,0,1
+GO:0043565,sequence-specific DNA binding,4,0,0,1
+GO:0044020,histone H4R3 methyltransferase activity,1,0,0,1
+GO:0044183,protein folding chaperone,1,0,0,1
+GO:0044378,non-sequence-specific DNA binding, bendi...,1,0,0,1
+GO:0044389,ubiquitin-like protein ligase binding,4,0,0,1
+GO:0044877,protein-containing complex binding,15,0,0,1
+GO:0045322,unmethylated CpG binding,1,0,0,1
+GO:0045505,dynein intermediate chain binding,1,0,0,1
+GO:0046332,SMAD binding,1,0,0,1
+GO:0046790,virion binding,1,0,0,1
+GO:0046872,metal ion binding,5,0,0,1
+GO:0046906,tetrapyrrole binding,2,0,0,1
+GO:0046914,transition metal ion binding,3,0,0,1
+GO:0046982,protein heterodimerization activity,4,0,0,1
+GO:0046983,protein dimerization activity,17,0,0,1
+GO:0048018,receptor ligand activity,1,0,0,1
+GO:0048029,monosaccharide binding,1,0,0,1
+GO:0048306,calcium-dependent protein binding,2,0,0,1
+GO:0050018,amino-acid dehydrogenase [NAD(P)+] activ...,1,0,0,1
+GO:0050031,L-pipecolate oxidase activity,1,0,0,1
+GO:0050136,NADH dehydrogenase (quinone) (non-electr...,1,0,0,1
+GO:0050146,nucleoside phosphotransferase activity,1,0,0,1
+GO:0050786,RAGE receptor binding,1,0,0,1
+GO:0050839,cell adhesion molecule binding,1,0,0,1
+GO:0051015,actin filament binding,8,0,0,1
+GO:0051020,GTPase binding,1,0,0,1
+GO:0051082,unfolded protein binding,5,0,0,1
+GO:0051213,dioxygenase activity,2,0,0,1
+GO:0051287,NAD binding,1,0,0,1
+GO:0051427,hormone receptor binding,1,0,0,1
+GO:0051861,glycolipid binding,1,0,0,1
+GO:0060089,molecular transducer activity,3,0,0,1
+GO:0060090,molecular adaptor activity,3,0,0,1
+GO:0060589,nucleoside-triphosphatase regulator acti...,2,0,0,1
+GO:0061629,RNA polymerase II-specific DNA-binding t...,1,0,0,1
+GO:0061783,peptidoglycan muralytic activity,1,0,0,1
+GO:0062105,RNA 2'-O-methyltransferase activity,1,0,0,1
+GO:0070182,DNA polymerase binding,1,0,0,1
+GO:0070403,NAD+ binding,1,0,0,1
+GO:0070412,R-SMAD binding,1,0,0,1
+GO:0070728,L-leucine binding,1,0,0,1
+GO:0070888,E-box binding,1,0,0,1
+GO:0070891,lipoteichoic acid binding,1,0,0,1
+GO:0071837,HMG box domain binding,1,0,0,1
+GO:0072341,modified amino acid binding,2,0,0,1
+GO:0097100,supercoiled DNA binding,1,0,0,1
+GO:0097367,carbohydrate derivative binding,7,0,0,1
+GO:0098772,molecular function regulator activity,4,0,0,1
+GO:0120543,macromolecular conformation isomerase ac...,11,0,0,1
+GO:0120544,polypeptide conformation or assembly iso...,11,0,0,1
+GO:0140096,catalytic activity, acting on a protein,10,0,0,1
+GO:0140098,catalytic activity, acting on RNA,1,0,0,1
+GO:0140102,catalytic activity, acting on a rRNA,1,0,0,1
+GO:0140110,transcription regulator activity,4,0,0,1
+GO:0140272,exogenous protein binding,1,0,0,1
+GO:0140296,general transcription initiation factor ...,4,0,0,1
+GO:0140297,DNA-binding transcription factor binding,1,0,0,1
+GO:0140640,catalytic activity, acting on a nucleic ...,1,0,0,1
+GO:0140657,ATP-dependent activity,11,0,0,1
+GO:0140677,molecular function activator activity,3,0,0,1
+GO:0140678,molecular function inhibitor activity,1,0,0,1
+GO:0140939,histone H4 methyltransferase activity,1,0,0,1
+GO:0140993,histone modifying activity,1,0,0,1
+GO:1900750,oligopeptide binding,1,0,0,1
+GO:1901265,nucleoside phosphate binding,4,0,0,1
+GO:1901363,heterocyclic compound binding,11,0,0,1
+GO:1901681,sulfur compound binding,3,0,0,1
+GO:1904047,S-adenosyl-L-methionine binding,1,0,0,1
+GO:1990837,sequence-specific double-stranded DNA bi...,4,0,0,1
+GO:2001065,mannan binding,1,0,0,1

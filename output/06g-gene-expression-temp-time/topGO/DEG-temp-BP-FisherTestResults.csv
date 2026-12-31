@@ -1,0 +1,1470 @@
+GO.ID,Term,Annotated,Significant,Expected,classic
+GO:0000082,G1/S transition of mitotic cell cycle,1,0,0,1
+GO:0000086,G2/M transition of mitotic cell cycle,1,0,0,1
+GO:0000122,negative regulation of transcription by ...,2,0,0,1
+GO:0000165,MAPK cascade,3,0,0,1
+GO:0000226,microtubule cytoskeleton organization,1,0,0,1
+GO:0000272,polysaccharide catabolic process,1,0,0,1
+GO:0000278,mitotic cell cycle,5,0,0,1
+GO:0000280,nuclear division,2,0,0,1
+GO:0000375,RNA splicing, via transesterification re...,1,0,0,1
+GO:0000377,RNA splicing, via transesterification re...,1,0,0,1
+GO:0000387,spliceosomal snRNP assembly,1,0,0,1
+GO:0000398,mRNA splicing, via spliceosome,1,0,0,1
+GO:0000578,embryonic axis specification,1,0,0,1
+GO:0000902,cell morphogenesis,2,0,0,1
+GO:0001101,response to acid chemical,1,0,0,1
+GO:0001501,skeletal system development,2,0,0,1
+GO:0001503,ossification,2,0,0,1
+GO:0001525,angiogenesis,1,0,0,1
+GO:0001558,regulation of cell growth,2,0,0,1
+GO:0001568,blood vessel development,2,0,0,1
+GO:0001654,eye development,2,0,0,1
+GO:0001655,urogenital system development,1,0,0,1
+GO:0001667,ameboidal-type cell migration,4,0,0,1
+GO:0001676,long-chain fatty acid metabolic process,1,0,0,1
+GO:0001708,cell fate specification,1,0,0,1
+GO:0001773,myeloid dendritic cell activation,1,0,0,1
+GO:0001775,cell activation,5,0,0,1
+GO:0001776,leukocyte homeostasis,1,0,0,1
+GO:0001780,neutrophil homeostasis,1,0,0,1
+GO:0001816,cytokine production,2,0,0,1
+GO:0001817,regulation of cytokine production,2,0,0,1
+GO:0001818,negative regulation of cytokine producti...,1,0,0,1
+GO:0001819,positive regulation of cytokine producti...,2,0,0,1
+GO:0001822,kidney development,1,0,0,1
+GO:0001878,response to yeast,1,0,0,1
+GO:0001879,detection of yeast,1,0,0,1
+GO:0001885,endothelial cell development,1,0,0,1
+GO:0001932,regulation of protein phosphorylation,3,0,0,1
+GO:0001934,positive regulation of protein phosphory...,2,0,0,1
+GO:0001935,endothelial cell proliferation,1,0,0,1
+GO:0001936,regulation of endothelial cell prolifera...,1,0,0,1
+GO:0001938,positive regulation of endothelial cell ...,1,0,0,1
+GO:0001944,vasculature development,2,0,0,1
+GO:0002040,sprouting angiogenesis,1,0,0,1
+GO:0002053,positive regulation of mesenchymal cell ...,1,0,0,1
+GO:0002064,epithelial cell development,4,0,0,1
+GO:0002065,columnar/cuboidal epithelial cell differ...,2,0,0,1
+GO:0002066,columnar/cuboidal epithelial cell develo...,2,0,0,1
+GO:0002119,nematode larval development,1,0,0,1
+GO:0002164,larval development,2,0,0,1
+GO:0002200,somatic diversification of immune recept...,1,0,0,1
+GO:0002218,activation of innate immune response,2,0,0,1
+GO:0002220,innate immune response activating cell s...,2,0,0,1
+GO:0002221,pattern recognition receptor signaling p...,1,0,0,1
+GO:0002223,stimulatory C-type lectin receptor signa...,1,0,0,1
+GO:0002224,toll-like receptor signaling pathway,1,0,0,1
+GO:0002237,response to molecule of bacterial origin,2,0,0,1
+GO:0002250,adaptive immune response,1,0,0,1
+GO:0002252,immune effector process,2,0,0,1
+GO:0002253,activation of immune response,2,0,0,1
+GO:0002262,myeloid cell homeostasis,1,0,0,1
+GO:0002263,cell activation involved in immune respo...,1,0,0,1
+GO:0002270,plasmacytoid dendritic cell activation,1,0,0,1
+GO:0002274,myeloid leukocyte activation,1,0,0,1
+GO:0002275,myeloid cell activation involved in immu...,1,0,0,1
+GO:0002281,macrophage activation involved in immune...,1,0,0,1
+GO:0002283,neutrophil activation involved in immune...,1,0,0,1
+GO:0002285,lymphocyte activation involved in immune...,1,0,0,1
+GO:0002286,T cell activation involved in immune res...,1,0,0,1
+GO:0002287,alpha-beta T cell activation involved in...,1,0,0,1
+GO:0002292,T cell differentiation involved in immun...,1,0,0,1
+GO:0002312,B cell activation involved in immune res...,1,0,0,1
+GO:0002322,B cell proliferation involved in immune ...,1,0,0,1
+GO:0002347,response to tumor cell,1,0,0,1
+GO:0002366,leukocyte activation involved in immune ...,1,0,0,1
+GO:0002376,immune system process,3,0,0,1
+GO:0002377,immunoglobulin production,1,0,0,1
+GO:0002407,dendritic cell chemotaxis,1,0,0,1
+GO:0002418,immune response to tumor cell,1,0,0,1
+GO:0002424,T cell mediated immune response to tumor...,1,0,0,1
+GO:0002429,immune response-activating cell surface ...,2,0,0,1
+GO:0002437,inflammatory response to antigenic stimu...,1,0,0,1
+GO:0002440,production of molecular mediator of immu...,1,0,0,1
+GO:0002443,leukocyte mediated immunity,1,0,0,1
+GO:0002444,myeloid leukocyte mediated immunity,1,0,0,1
+GO:0002446,neutrophil mediated immunity,1,0,0,1
+GO:0002449,lymphocyte mediated immunity,1,0,0,1
+GO:0002456,T cell mediated immunity,1,0,0,1
+GO:0002460,adaptive immune response based on somati...,1,0,0,1
+GO:0002507,tolerance induction,1,0,0,1
+GO:0002520,immune system development,1,0,0,1
+GO:0002521,leukocyte differentiation,1,0,0,1
+GO:0002548,monocyte chemotaxis,1,0,0,1
+GO:0002562,somatic diversification of immune recept...,1,0,0,1
+GO:0002637,regulation of immunoglobulin production,1,0,0,1
+GO:0002639,positive regulation of immunoglobulin pr...,1,0,0,1
+GO:0002643,regulation of tolerance induction,1,0,0,1
+GO:0002682,regulation of immune system process,3,0,0,1
+GO:0002683,negative regulation of immune system pro...,1,0,0,1
+GO:0002684,positive regulation of immune system pro...,3,0,0,1
+GO:0002685,regulation of leukocyte migration,1,0,0,1
+GO:0002687,positive regulation of leukocyte migrati...,1,0,0,1
+GO:0002688,regulation of leukocyte chemotaxis,1,0,0,1
+GO:0002690,positive regulation of leukocyte chemota...,1,0,0,1
+GO:0002694,regulation of leukocyte activation,3,0,0,1
+GO:0002695,negative regulation of leukocyte activat...,1,0,0,1
+GO:0002696,positive regulation of leukocyte activat...,2,0,0,1
+GO:0002697,regulation of immune effector process,2,0,0,1
+GO:0002699,positive regulation of immune effector p...,1,0,0,1
+GO:0002700,regulation of production of molecular me...,1,0,0,1
+GO:0002702,positive regulation of production of mol...,1,0,0,1
+GO:0002703,regulation of leukocyte mediated immunit...,1,0,0,1
+GO:0002706,regulation of lymphocyte mediated immuni...,1,0,0,1
+GO:0002709,regulation of T cell mediated immunity,1,0,0,1
+GO:0002752,cell surface pattern recognition recepto...,1,0,0,1
+GO:0002753,cytoplasmic pattern recognition receptor...,1,0,0,1
+GO:0002755,MyD88-dependent toll-like receptor signa...,1,0,0,1
+GO:0002757,immune response-activating signaling pat...,2,0,0,1
+GO:0002758,innate immune response-activating signal...,2,0,0,1
+GO:0002759,regulation of antimicrobial humoral resp...,1,0,0,1
+GO:0002764,immune response-regulating signaling pat...,2,0,0,1
+GO:0002768,immune response-regulating cell surface ...,2,0,0,1
+GO:0002790,peptide secretion,5,0,0,1
+GO:0002791,regulation of peptide secretion,5,0,0,1
+GO:0002793,positive regulation of peptide secretion,3,0,0,1
+GO:0002819,regulation of adaptive immune response,1,0,0,1
+GO:0002822,regulation of adaptive immune response b...,1,0,0,1
+GO:0002831,regulation of response to biotic stimulu...,2,0,0,1
+GO:0002832,negative regulation of response to bioti...,1,0,0,1
+GO:0002833,positive regulation of response to bioti...,2,0,0,1
+GO:0002834,regulation of response to tumor cell,1,0,0,1
+GO:0002837,regulation of immune response to tumor c...,1,0,0,1
+GO:0002840,regulation of T cell mediated immune res...,1,0,0,1
+GO:0002920,regulation of humoral immune response,1,0,0,1
+GO:0002921,negative regulation of humoral immune re...,1,0,0,1
+GO:0003002,regionalization,2,0,0,1
+GO:0003006,developmental process involved in reprod...,5,0,0,1
+GO:0003008,system process,4,0,0,1
+GO:0003012,muscle system process,3,0,0,1
+GO:0003013,circulatory system process,1,0,0,1
+GO:0003018,vascular process in circulatory system,1,0,0,1
+GO:0003158,endothelium development,1,0,0,1
+GO:0003407,neural retina development,1,0,0,1
+GO:0005975,carbohydrate metabolic process,2,0,0,1
+GO:0005976,polysaccharide metabolic process,1,0,0,1
+GO:0005977,glycogen metabolic process,1,0,0,1
+GO:0005980,glycogen catabolic process,1,0,0,1
+GO:0005981,regulation of glycogen catabolic process,1,0,0,1
+GO:0005996,monosaccharide metabolic process,1,0,0,1
+GO:0006006,glucose metabolic process,1,0,0,1
+GO:0006082,organic acid metabolic process,3,0,0,1
+GO:0006091,generation of precursor metabolites and ...,2,0,0,1
+GO:0006103,2-oxoglutarate metabolic process,1,0,0,1
+GO:0006106,fumarate metabolic process,1,0,0,1
+GO:0006109,regulation of carbohydrate metabolic pro...,1,0,0,1
+GO:0006112,energy reserve metabolic process,1,0,0,1
+GO:0006119,oxidative phosphorylation,1,0,0,1
+GO:0006123,mitochondrial electron transport, cytoch...,1,0,0,1
+GO:0006139,nucleobase-containing compound metabolic...,7,0,0,1
+GO:0006140,regulation of nucleotide metabolic proce...,1,0,0,1
+GO:0006163,purine nucleotide metabolic process,2,0,0,1
+GO:0006164,purine nucleotide biosynthetic process,1,0,0,1
+GO:0006259,DNA metabolic process,2,0,0,1
+GO:0006260,DNA replication,1,0,0,1
+GO:0006261,DNA-templated DNA replication,1,0,0,1
+GO:0006265,DNA topological change,1,0,0,1
+GO:0006275,regulation of DNA replication,1,0,0,1
+GO:0006281,DNA repair,1,0,0,1
+GO:0006282,regulation of DNA repair,1,0,0,1
+GO:0006284,base-excision repair,1,0,0,1
+GO:0006289,nucleotide-excision repair,1,0,0,1
+GO:0006298,mismatch repair,1,0,0,1
+GO:0006308,DNA catabolic process,1,0,0,1
+GO:0006309,apoptotic DNA fragmentation,1,0,0,1
+GO:0006310,DNA recombination,1,0,0,1
+GO:0006325,chromatin organization,2,0,0,1
+GO:0006334,nucleosome assembly,1,0,0,1
+GO:0006338,chromatin remodeling,1,0,0,1
+GO:0006351,DNA-templated transcription,5,0,0,1
+GO:0006352,DNA-templated transcription initiation,2,0,0,1
+GO:0006353,DNA-templated transcription termination,1,0,0,1
+GO:0006355,regulation of DNA-templated transcriptio...,4,0,0,1
+GO:0006357,regulation of transcription by RNA polym...,3,0,0,1
+GO:0006366,transcription by RNA polymerase II,3,0,0,1
+GO:0006367,transcription initiation at RNA polymera...,2,0,0,1
+GO:0006383,transcription by RNA polymerase III,1,0,0,1
+GO:0006396,RNA processing,2,0,0,1
+GO:0006397,mRNA processing,1,0,0,1
+GO:0006403,RNA localization,1,0,0,1
+GO:0006457,protein folding,3,0,0,1
+GO:0006468,protein phosphorylation,5,0,0,1
+GO:0006479,protein methylation,1,0,0,1
+GO:0006508,proteolysis,5,0,0,1
+GO:0006511,ubiquitin-dependent protein catabolic pr...,1,0,0,1
+GO:0006518,peptide metabolic process,1,0,0,1
+GO:0006520,amino acid metabolic process,1,0,0,1
+GO:0006536,glutamate metabolic process,1,0,0,1
+GO:0006538,L-glutamate catabolic process,1,0,0,1
+GO:0006541,glutamine metabolic process,1,0,0,1
+GO:0006575,modified amino acid metabolic process,1,0,0,1
+GO:0006629,lipid metabolic process,2,0,0,1
+GO:0006631,fatty acid metabolic process,1,0,0,1
+GO:0006690,icosanoid metabolic process,1,0,0,1
+GO:0006694,steroid biosynthetic process,1,0,0,1
+GO:0006702,androgen biosynthetic process,1,0,0,1
+GO:0006704,glucocorticoid biosynthetic process,1,0,0,1
+GO:0006749,glutathione metabolic process,1,0,0,1
+GO:0006753,nucleoside phosphate metabolic process,2,0,0,1
+GO:0006754,ATP biosynthetic process,1,0,0,1
+GO:0006790,sulfur compound metabolic process,1,0,0,1
+GO:0006793,phosphorus metabolic process,7,0,0,1
+GO:0006796,phosphate-containing compound metabolic ...,7,0,0,1
+GO:0006805,xenobiotic metabolic process,2,0,0,1
+GO:0006810,transport,8,0,0,1
+GO:0006811,monoatomic ion transport,1,0,0,1
+GO:0006812,monoatomic cation transport,1,0,0,1
+GO:0006873,intracellular monoatomic ion homeostasis,1,0,0,1
+GO:0006874,intracellular calcium ion homeostasis,1,0,0,1
+GO:0006887,exocytosis,1,0,0,1
+GO:0006897,endocytosis,2,0,0,1
+GO:0006909,phagocytosis,2,0,0,1
+GO:0006910,phagocytosis, recognition,1,0,0,1
+GO:0006914,autophagy,2,0,0,1
+GO:0006915,apoptotic process,4,0,0,1
+GO:0006921,cellular component disassembly involved ...,1,0,0,1
+GO:0006935,chemotaxis,2,0,0,1
+GO:0006936,muscle contraction,3,0,0,1
+GO:0006939,smooth muscle contraction,1,0,0,1
+GO:0006950,response to stress,10,0,0,1
+GO:0006952,defense response,4,0,0,1
+GO:0006954,inflammatory response,1,0,0,1
+GO:0006955,immune response,2,0,0,1
+GO:0006959,humoral immune response,1,0,0,1
+GO:0006974,DNA damage response,2,0,0,1
+GO:0006979,response to oxidative stress,1,0,0,1
+GO:0006996,organelle organization,9,0,0,1
+GO:0006997,nucleus organization,1,0,0,1
+GO:0007005,mitochondrion organization,2,0,0,1
+GO:0007010,cytoskeleton organization,6,0,0,1
+GO:0007015,actin filament organization,3,0,0,1
+GO:0007017,microtubule-based process,1,0,0,1
+GO:0007028,cytoplasm organization,1,0,0,1
+GO:0007030,Golgi organization,1,0,0,1
+GO:0007049,cell cycle,5,0,0,1
+GO:0007088,regulation of mitotic nuclear division,1,0,0,1
+GO:0007140,male meiotic nuclear division,1,0,0,1
+GO:0007154,cell communication,10,0,0,1
+GO:0007155,cell adhesion,2,0,0,1
+GO:0007157,heterophilic cell-cell adhesion,1,0,0,1
+GO:0007159,leukocyte cell-cell adhesion,2,0,0,1
+GO:0007162,negative regulation of cell adhesion,1,0,0,1
+GO:0007165,signal transduction,9,0,0,1
+GO:0007166,cell surface receptor signaling pathway,2,0,0,1
+GO:0007186,G protein-coupled receptor signaling pat...,1,0,0,1
+GO:0007188,adenylate cyclase-modulating G protein-c...,1,0,0,1
+GO:0007193,adenylate cyclase-inhibiting G protein-c...,1,0,0,1
+GO:0007195,adenylate cyclase-inhibiting dopamine re...,1,0,0,1
+GO:0007204,positive regulation of cytosolic calcium...,1,0,0,1
+GO:0007212,G protein-coupled dopamine receptor sign...,1,0,0,1
+GO:0007249,canonical NF-kappaB signal transduction,1,0,0,1
+GO:0007254,JNK cascade,1,0,0,1
+GO:0007267,cell-cell signaling,2,0,0,1
+GO:0007275,multicellular organism development,13,0,0,1
+GO:0007276,gamete generation,6,0,0,1
+GO:0007281,germ cell development,4,0,0,1
+GO:0007283,spermatogenesis,1,0,0,1
+GO:0007286,spermatid development,1,0,0,1
+GO:0007289,spermatid nucleus differentiation,1,0,0,1
+GO:0007292,female gamete generation,4,0,0,1
+GO:0007297,follicle cell of egg chamber migration,2,0,0,1
+GO:0007298,border follicle cell migration,2,0,0,1
+GO:0007308,oocyte construction,1,0,0,1
+GO:0007309,oocyte axis specification,1,0,0,1
+GO:0007314,oocyte anterior/posterior axis specifica...,1,0,0,1
+GO:0007315,pole plasm assembly,1,0,0,1
+GO:0007318,pole plasm protein localization,1,0,0,1
+GO:0007346,regulation of mitotic cell cycle,4,0,0,1
+GO:0007350,blastoderm segmentation,1,0,0,1
+GO:0007351,tripartite regional subdivision,1,0,0,1
+GO:0007379,segment specification,1,0,0,1
+GO:0007389,pattern specification process,2,0,0,1
+GO:0007399,nervous system development,8,0,0,1
+GO:0007409,axonogenesis,1,0,0,1
+GO:0007411,axon guidance,1,0,0,1
+GO:0007417,central nervous system development,3,0,0,1
+GO:0007420,brain development,2,0,0,1
+GO:0007422,peripheral nervous system development,1,0,0,1
+GO:0007423,sensory organ development,2,0,0,1
+GO:0007444,imaginal disc development,1,0,0,1
+GO:0007517,muscle organ development,3,0,0,1
+GO:0007519,skeletal muscle tissue development,1,0,0,1
+GO:0007525,somatic muscle development,2,0,0,1
+GO:0007527,adult somatic muscle development,2,0,0,1
+GO:0007548,sex differentiation,2,0,0,1
+GO:0007589,body fluid secretion,1,0,0,1
+GO:0007595,lactation,1,0,0,1
+GO:0007610,behavior,5,0,0,1
+GO:0007611,learning or memory,1,0,0,1
+GO:0007613,memory,1,0,0,1
+GO:0007616,long-term memory,1,0,0,1
+GO:0007623,circadian rhythm,3,0,0,1
+GO:0007626,locomotory behavior,3,0,0,1
+GO:0007631,feeding behavior,2,0,0,1
+GO:0008015,blood circulation,1,0,0,1
+GO:0008037,cell recognition,1,0,0,1
+GO:0008065,establishment of blood-nerve barrier,1,0,0,1
+GO:0008104,intracellular protein localization,6,0,0,1
+GO:0008150,biological_process,26,0,0,1
+GO:0008152,metabolic process,21,0,0,1
+GO:0008156,negative regulation of DNA replication,1,0,0,1
+GO:0008202,steroid metabolic process,1,0,0,1
+GO:0008207,C21-steroid hormone metabolic process,1,0,0,1
+GO:0008209,androgen metabolic process,1,0,0,1
+GO:0008211,glucocorticoid metabolic process,1,0,0,1
+GO:0008213,protein alkylation,1,0,0,1
+GO:0008217,regulation of blood pressure,1,0,0,1
+GO:0008219,cell death,4,0,0,1
+GO:0008277,regulation of G protein-coupled receptor...,1,0,0,1
+GO:0008283,cell population proliferation,7,0,0,1
+GO:0008284,positive regulation of cell population p...,3,0,0,1
+GO:0008285,negative regulation of cell population p...,3,0,0,1
+GO:0008298,intracellular mRNA localization,1,0,0,1
+GO:0008348,negative regulation of antimicrobial hum...,1,0,0,1
+GO:0008358,maternal determination of anterior/poste...,1,0,0,1
+GO:0008380,RNA splicing,2,0,0,1
+GO:0008406,gonad development,2,0,0,1
+GO:0008584,male gonad development,2,0,0,1
+GO:0008595,anterior/posterior axis specification, e...,1,0,0,1
+GO:0008610,lipid biosynthetic process,1,0,0,1
+GO:0008625,extrinsic apoptotic signaling pathway vi...,1,0,0,1
+GO:0008630,intrinsic apoptotic signaling pathway in...,1,0,0,1
+GO:0008637,apoptotic mitochondrial changes,1,0,0,1
+GO:0008643,carbohydrate transport,1,0,0,1
+GO:0008645,hexose transmembrane transport,1,0,0,1
+GO:0008652,amino acid biosynthetic process,1,0,0,1
+GO:0009056,catabolic process,7,0,0,1
+GO:0009057,macromolecule catabolic process,4,0,0,1
+GO:0009058,biosynthetic process,14,0,0,1
+GO:0009059,macromolecule biosynthetic process,10,0,0,1
+GO:0009060,aerobic respiration,1,0,0,1
+GO:0009063,amino acid catabolic process,1,0,0,1
+GO:0009084,L-glutamine family amino acid biosynthet...,1,0,0,1
+GO:0009117,nucleotide metabolic process,2,0,0,1
+GO:0009123,nucleoside monophosphate metabolic proce...,1,0,0,1
+GO:0009126,purine nucleoside monophosphate metaboli...,1,0,0,1
+GO:0009141,nucleoside triphosphate metabolic proces...,1,0,0,1
+GO:0009142,nucleoside triphosphate biosynthetic pro...,1,0,0,1
+GO:0009144,purine nucleoside triphosphate metabolic...,1,0,0,1
+GO:0009145,purine nucleoside triphosphate biosynthe...,1,0,0,1
+GO:0009150,purine ribonucleotide metabolic process,1,0,0,1
+GO:0009152,purine ribonucleotide biosynthetic proce...,1,0,0,1
+GO:0009165,nucleotide biosynthetic process,1,0,0,1
+GO:0009167,purine ribonucleoside monophosphate meta...,1,0,0,1
+GO:0009201,ribonucleoside triphosphate biosynthetic...,1,0,0,1
+GO:0009205,purine ribonucleoside triphosphate metab...,1,0,0,1
+GO:0009206,purine ribonucleoside triphosphate biosy...,1,0,0,1
+GO:0009251,glucan catabolic process,1,0,0,1
+GO:0009259,ribonucleotide metabolic process,1,0,0,1
+GO:0009260,ribonucleotide biosynthetic process,1,0,0,1
+GO:0009266,response to temperature stimulus,2,0,0,1
+GO:0009306,protein secretion,5,0,0,1
+GO:0009314,response to radiation,1,0,0,1
+GO:0009408,response to heat,1,0,0,1
+GO:0009409,response to cold,1,0,0,1
+GO:0009410,response to xenobiotic stimulus,2,0,0,1
+GO:0009595,detection of biotic stimulus,1,0,0,1
+GO:0009605,response to external stimulus,9,0,0,1
+GO:0009607,response to biotic stimulus,8,0,0,1
+GO:0009611,response to wounding,2,0,0,1
+GO:0009615,response to virus,3,0,0,1
+GO:0009617,response to bacterium,5,0,0,1
+GO:0009620,response to fungus,1,0,0,1
+GO:0009628,response to abiotic stimulus,3,0,0,1
+GO:0009635,response to herbicide,1,0,0,1
+GO:0009636,response to toxic substance,2,0,0,1
+GO:0009653,anatomical structure morphogenesis,5,0,0,1
+GO:0009719,response to endogenous stimulus,5,0,0,1
+GO:0009725,response to hormone,5,0,0,1
+GO:0009743,response to carbohydrate,1,0,0,1
+GO:0009746,response to hexose,1,0,0,1
+GO:0009749,response to glucose,1,0,0,1
+GO:0009755,hormone-mediated signaling pathway,1,0,0,1
+GO:0009790,embryo development,1,0,0,1
+GO:0009791,post-embryonic development,2,0,0,1
+GO:0009798,axis specification,1,0,0,1
+GO:0009880,embryonic pattern specification,1,0,0,1
+GO:0009887,animal organ morphogenesis,1,0,0,1
+GO:0009888,tissue development,5,0,0,1
+GO:0009889,regulation of biosynthetic process,9,0,0,1
+GO:0009890,negative regulation of biosynthetic proc...,3,0,0,1
+GO:0009891,positive regulation of biosynthetic proc...,8,0,0,1
+GO:0009892,negative regulation of metabolic process,6,0,0,1
+GO:0009893,positive regulation of metabolic process,8,0,0,1
+GO:0009894,regulation of catabolic process,3,0,0,1
+GO:0009896,positive regulation of catabolic process,3,0,0,1
+GO:0009914,hormone transport,1,0,0,1
+GO:0009948,anterior/posterior axis specification,1,0,0,1
+GO:0009952,anterior/posterior pattern specification,1,0,0,1
+GO:0009966,regulation of signal transduction,5,0,0,1
+GO:0009967,positive regulation of signal transducti...,4,0,0,1
+GO:0009968,negative regulation of signal transducti...,3,0,0,1
+GO:0009987,cellular process,26,0,0,1
+GO:0009988,cell-cell recognition,1,0,0,1
+GO:0009994,oocyte differentiation,1,0,0,1
+GO:0010001,glial cell differentiation,1,0,0,1
+GO:0010034,response to acetate,1,0,0,1
+GO:0010038,response to metal ion,1,0,0,1
+GO:0010044,response to aluminum ion,1,0,0,1
+GO:0010212,response to ionizing radiation,1,0,0,1
+GO:0010256,endomembrane system organization,1,0,0,1
+GO:0010310,regulation of hydrogen peroxide metaboli...,1,0,0,1
+GO:0010389,regulation of G2/M transition of mitotic...,1,0,0,1
+GO:0010463,mesenchymal cell proliferation,1,0,0,1
+GO:0010464,regulation of mesenchymal cell prolifera...,1,0,0,1
+GO:0010467,gene expression,10,0,0,1
+GO:0010468,regulation of gene expression,7,0,0,1
+GO:0010469,regulation of signaling receptor activit...,1,0,0,1
+GO:0010498,proteasomal protein catabolic process,1,0,0,1
+GO:0010506,regulation of autophagy,2,0,0,1
+GO:0010508,positive regulation of autophagy,2,0,0,1
+GO:0010556,regulation of macromolecule biosynthetic...,7,0,0,1
+GO:0010557,positive regulation of macromolecule bio...,6,0,0,1
+GO:0010558,negative regulation of macromolecule bio...,3,0,0,1
+GO:0010562,positive regulation of phosphorus metabo...,3,0,0,1
+GO:0010564,regulation of cell cycle process,2,0,0,1
+GO:0010594,regulation of endothelial cell migration,1,0,0,1
+GO:0010595,positive regulation of endothelial cell ...,1,0,0,1
+GO:0010596,negative regulation of endothelial cell ...,1,0,0,1
+GO:0010604,positive regulation of macromolecule met...,6,0,0,1
+GO:0010605,negative regulation of macromolecule met...,6,0,0,1
+GO:0010628,positive regulation of gene expression,6,0,0,1
+GO:0010629,negative regulation of gene expression,3,0,0,1
+GO:0010631,epithelial cell migration,3,0,0,1
+GO:0010632,regulation of epithelial cell migration,1,0,0,1
+GO:0010633,negative regulation of epithelial cell m...,1,0,0,1
+GO:0010634,positive regulation of epithelial cell m...,1,0,0,1
+GO:0010639,negative regulation of organelle organiz...,1,0,0,1
+GO:0010646,regulation of cell communication,6,0,0,1
+GO:0010647,positive regulation of cell communicatio...,5,0,0,1
+GO:0010648,negative regulation of cell communicatio...,3,0,0,1
+GO:0010720,positive regulation of cell development,4,0,0,1
+GO:0010721,negative regulation of cell development,1,0,0,1
+GO:0010728,regulation of hydrogen peroxide biosynth...,1,0,0,1
+GO:0010729,positive regulation of hydrogen peroxide...,1,0,0,1
+GO:0010761,fibroblast migration,1,0,0,1
+GO:0010762,regulation of fibroblast migration,1,0,0,1
+GO:0010763,positive regulation of fibroblast migrat...,1,0,0,1
+GO:0010817,regulation of hormone levels,2,0,0,1
+GO:0010827,regulation of D-glucose transmembrane tr...,1,0,0,1
+GO:0010829,negative regulation of D-glucose transme...,1,0,0,1
+GO:0010893,positive regulation of steroid biosynthe...,1,0,0,1
+GO:0010906,regulation of glucose metabolic process,1,0,0,1
+GO:0010907,positive regulation of glucose metabolic...,1,0,0,1
+GO:0010927,cellular component assembly involved in ...,3,0,0,1
+GO:0010950,positive regulation of endopeptidase act...,1,0,0,1
+GO:0010952,positive regulation of peptidase activit...,1,0,0,1
+GO:0010975,regulation of neuron projection developm...,3,0,0,1
+GO:0010976,positive regulation of neuron projection...,3,0,0,1
+GO:0012501,programmed cell death,4,0,0,1
+GO:0014013,regulation of gliogenesis,1,0,0,1
+GO:0014015,positive regulation of gliogenesis,1,0,0,1
+GO:0014074,response to purine-containing compound,1,0,0,1
+GO:0014706,striated muscle tissue development,1,0,0,1
+GO:0014812,muscle cell migration,1,0,0,1
+GO:0014829,vascular associated smooth muscle contra...,1,0,0,1
+GO:0014866,skeletal myofibril assembly,3,0,0,1
+GO:0014902,myotube differentiation,1,0,0,1
+GO:0014904,myotube cell development,1,0,0,1
+GO:0014909,smooth muscle cell migration,1,0,0,1
+GO:0014910,regulation of smooth muscle cell migrati...,1,0,0,1
+GO:0014911,positive regulation of smooth muscle cel...,1,0,0,1
+GO:0015031,protein transport,5,0,0,1
+GO:0015749,monosaccharide transmembrane transport,1,0,0,1
+GO:0015833,peptide transport,5,0,0,1
+GO:0015980,energy derivation by oxidation of organi...,2,0,0,1
+GO:0016032,viral process,1,0,0,1
+GO:0016043,cellular component organization,14,0,0,1
+GO:0016045,detection of bacterium,1,0,0,1
+GO:0016046,detection of fungus,1,0,0,1
+GO:0016049,cell growth,2,0,0,1
+GO:0016052,carbohydrate catabolic process,1,0,0,1
+GO:0016053,organic acid biosynthetic process,1,0,0,1
+GO:0016054,organic acid catabolic process,1,0,0,1
+GO:0016055,Wnt signaling pathway,1,0,0,1
+GO:0016070,RNA metabolic process,5,0,0,1
+GO:0016071,mRNA metabolic process,1,0,0,1
+GO:0016125,sterol metabolic process,1,0,0,1
+GO:0016192,vesicle-mediated transport,2,0,0,1
+GO:0016236,macroautophagy,1,0,0,1
+GO:0016239,positive regulation of macroautophagy,1,0,0,1
+GO:0016241,regulation of macroautophagy,1,0,0,1
+GO:0016310,phosphorylation,6,0,0,1
+GO:0016444,somatic cell DNA recombination,1,0,0,1
+GO:0016477,cell migration,4,0,0,1
+GO:0016567,protein ubiquitination,1,0,0,1
+GO:0016579,protein deubiquitination,1,0,0,1
+GO:0016998,cell wall macromolecule catabolic proces...,1,0,0,1
+GO:0016999,antibiotic metabolic process,1,0,0,1
+GO:0017055,negative regulation of RNA polymerase II...,1,0,0,1
+GO:0017085,response to insecticide,1,0,0,1
+GO:0017185,peptidyl-lysine hydroxylation,2,0,0,1
+GO:0017186,peptidyl-pyroglutamic acid biosynthetic ...,1,0,0,1
+GO:0018126,protein hydroxylation,2,0,0,1
+GO:0018193,peptidyl-amino acid modification,5,0,0,1
+GO:0018195,peptidyl-arginine modification,1,0,0,1
+GO:0018199,peptidyl-glutamine modification,1,0,0,1
+GO:0018200,peptidyl-glutamic acid modification,1,0,0,1
+GO:0018205,peptidyl-lysine modification,2,0,0,1
+GO:0018208,peptidyl-proline modification,2,0,0,1
+GO:0018216,peptidyl-arginine methylation,1,0,0,1
+GO:0018879,biphenyl metabolic process,1,0,0,1
+GO:0018894,dibenzo-p-dioxin metabolic process,1,0,0,1
+GO:0018916,nitrobenzene metabolic process,1,0,0,1
+GO:0018958,phenol-containing compound metabolic pro...,1,0,0,1
+GO:0018963,phthalate metabolic process,1,0,0,1
+GO:0018991,egg-laying behavior,3,0,0,1
+GO:0019058,viral life cycle,1,0,0,1
+GO:0019062,virion attachment to host cell,1,0,0,1
+GO:0019079,viral genome replication,1,0,0,1
+GO:0019098,reproductive behavior,3,0,0,1
+GO:0019216,regulation of lipid metabolic process,1,0,0,1
+GO:0019218,regulation of steroid metabolic process,1,0,0,1
+GO:0019219,regulation of nucleobase-containing comp...,5,0,0,1
+GO:0019222,regulation of metabolic process,12,0,0,1
+GO:0019318,hexose metabolic process,1,0,0,1
+GO:0019369,arachidonate metabolic process,1,0,0,1
+GO:0019511,peptidyl-proline hydroxylation,2,0,0,1
+GO:0019538,protein metabolic process,13,0,0,1
+GO:0019637,organophosphate metabolic process,2,0,0,1
+GO:0019646,aerobic electron transport chain,1,0,0,1
+GO:0019674,NAD+ metabolic process,1,0,0,1
+GO:0019693,ribose phosphate metabolic process,1,0,0,1
+GO:0019725,cellular homeostasis,1,0,0,1
+GO:0019730,antimicrobial humoral response,1,0,0,1
+GO:0019752,carboxylic acid metabolic process,3,0,0,1
+GO:0019882,antigen processing and presentation,1,0,0,1
+GO:0019918,peptidyl-arginine methylation, to symmet...,1,0,0,1
+GO:0019941,modification-dependent protein catabolic...,1,0,0,1
+GO:0019953,sexual reproduction,6,0,0,1
+GO:0021537,telencephalon development,1,0,0,1
+GO:0021543,pallium development,1,0,0,1
+GO:0021549,cerebellum development,1,0,0,1
+GO:0021700,developmental maturation,1,0,0,1
+GO:0021761,limbic system development,1,0,0,1
+GO:0021766,hippocampus development,1,0,0,1
+GO:0022008,neurogenesis,5,0,0,1
+GO:0022037,metencephalon development,1,0,0,1
+GO:0022402,cell cycle process,3,0,0,1
+GO:0022406,membrane docking,1,0,0,1
+GO:0022407,regulation of cell-cell adhesion,2,0,0,1
+GO:0022408,negative regulation of cell-cell adhesio...,1,0,0,1
+GO:0022409,positive regulation of cell-cell adhesio...,2,0,0,1
+GO:0022411,cellular component disassembly,1,0,0,1
+GO:0022412,cellular process involved in reproductio...,5,0,0,1
+GO:0022414,reproductive process,7,0,0,1
+GO:0022603,regulation of anatomical structure morph...,1,0,0,1
+GO:0022607,cellular component assembly,8,0,0,1
+GO:0022613,ribonucleoprotein complex biogenesis,1,0,0,1
+GO:0022618,protein-RNA complex assembly,1,0,0,1
+GO:0022900,electron transport chain,1,0,0,1
+GO:0022904,respiratory electron transport chain,1,0,0,1
+GO:0023051,regulation of signaling,6,0,0,1
+GO:0023052,signaling,10,0,0,1
+GO:0023056,positive regulation of signaling,5,0,0,1
+GO:0023057,negative regulation of signaling,3,0,0,1
+GO:0023061,signal release,1,0,0,1
+GO:0030003,intracellular monoatomic cation homeosta...,1,0,0,1
+GO:0030029,actin filament-based process,4,0,0,1
+GO:0030030,cell projection organization,5,0,0,1
+GO:0030031,cell projection assembly,1,0,0,1
+GO:0030036,actin cytoskeleton organization,4,0,0,1
+GO:0030048,actin filament-based movement,1,0,0,1
+GO:0030072,peptide hormone secretion,1,0,0,1
+GO:0030073,insulin secretion,1,0,0,1
+GO:0030097,hemopoiesis,1,0,0,1
+GO:0030098,lymphocyte differentiation,1,0,0,1
+GO:0030099,myeloid cell differentiation,1,0,0,1
+GO:0030100,regulation of endocytosis,2,0,0,1
+GO:0030154,cell differentiation,10,0,0,1
+GO:0030155,regulation of cell adhesion,2,0,0,1
+GO:0030162,regulation of proteolysis,2,0,0,1
+GO:0030163,protein catabolic process,2,0,0,1
+GO:0030182,neuron differentiation,4,0,0,1
+GO:0030198,extracellular matrix organization,2,0,0,1
+GO:0030199,collagen fibril organization,2,0,0,1
+GO:0030217,T cell differentiation,1,0,0,1
+GO:0030218,erythrocyte differentiation,1,0,0,1
+GO:0030219,megakaryocyte differentiation,1,0,0,1
+GO:0030239,myofibril assembly,3,0,0,1
+GO:0030240,skeletal muscle thin filament assembly,1,0,0,1
+GO:0030241,skeletal muscle myosin thick filament as...,2,0,0,1
+GO:0030262,apoptotic nuclear changes,1,0,0,1
+GO:0030278,regulation of ossification,2,0,0,1
+GO:0030308,negative regulation of cell growth,2,0,0,1
+GO:0030323,respiratory tube development,1,0,0,1
+GO:0030324,lung development,1,0,0,1
+GO:0030325,adrenal gland development,1,0,0,1
+GO:0030330,DNA damage response, signal transduction...,1,0,0,1
+GO:0030334,regulation of cell migration,2,0,0,1
+GO:0030335,positive regulation of cell migration,2,0,0,1
+GO:0030336,negative regulation of cell migration,1,0,0,1
+GO:0030518,nuclear receptor-mediated steroid hormon...,1,0,0,1
+GO:0030522,intracellular receptor signaling pathway,2,0,0,1
+GO:0030595,leukocyte chemotaxis,1,0,0,1
+GO:0030707,follicle cell of egg chamber development,2,0,0,1
+GO:0030719,P granule organization,1,0,0,1
+GO:0030728,ovulation,3,0,0,1
+GO:0030808,regulation of nucleotide biosynthetic pr...,1,0,0,1
+GO:0030810,positive regulation of nucleotide biosyn...,1,0,0,1
+GO:0030855,epithelial cell differentiation,4,0,0,1
+GO:0030879,mammary gland development,1,0,0,1
+GO:0030888,regulation of B cell proliferation,1,0,0,1
+GO:0030900,forebrain development,1,0,0,1
+GO:0030902,hindbrain development,1,0,0,1
+GO:0031032,actomyosin structure organization,3,0,0,1
+GO:0031033,myosin filament organization,2,0,0,1
+GO:0031034,myosin filament assembly,2,0,0,1
+GO:0031036,myosin II filament assembly,2,0,0,1
+GO:0031038,myosin II filament organization,2,0,0,1
+GO:0031098,stress-activated protein kinase signalin...,1,0,0,1
+GO:0031109,microtubule polymerization or depolymeri...,1,0,0,1
+GO:0031110,regulation of microtubule polymerization...,1,0,0,1
+GO:0031111,negative regulation of microtubule polym...,1,0,0,1
+GO:0031113,regulation of microtubule polymerization,1,0,0,1
+GO:0031115,negative regulation of microtubule polym...,1,0,0,1
+GO:0031175,neuron projection development,4,0,0,1
+GO:0031333,negative regulation of protein-containin...,2,0,0,1
+GO:0031334,positive regulation of protein-containin...,1,0,0,1
+GO:0031344,regulation of cell projection organizati...,3,0,0,1
+GO:0031346,positive regulation of cell projection o...,3,0,0,1
+GO:0031347,regulation of defense response,2,0,0,1
+GO:0031348,negative regulation of defense response,1,0,0,1
+GO:0031349,positive regulation of defense response,2,0,0,1
+GO:0031396,regulation of protein ubiquitination,1,0,0,1
+GO:0031397,negative regulation of protein ubiquitin...,1,0,0,1
+GO:0031399,regulation of protein modification proce...,6,0,0,1
+GO:0031400,negative regulation of protein modificat...,3,0,0,1
+GO:0031401,positive regulation of protein modificat...,2,0,0,1
+GO:0031647,regulation of protein stability,5,0,0,1
+GO:0031667,response to nutrient levels,1,0,0,1
+GO:0031960,response to corticosteroid,1,0,0,1
+GO:0032024,positive regulation of insulin secretion,1,0,0,1
+GO:0032071,regulation of endodeoxyribonuclease acti...,1,0,0,1
+GO:0032091,negative regulation of protein binding,1,0,0,1
+GO:0032101,regulation of response to external stimu...,2,0,0,1
+GO:0032102,negative regulation of response to exter...,1,0,0,1
+GO:0032103,positive regulation of response to exter...,2,0,0,1
+GO:0032147,activation of protein kinase activity,1,0,0,1
+GO:0032259,methylation,1,0,0,1
+GO:0032271,regulation of protein polymerization,1,0,0,1
+GO:0032272,negative regulation of protein polymeriz...,1,0,0,1
+GO:0032350,regulation of hormone metabolic process,1,0,0,1
+GO:0032352,positive regulation of hormone metabolic...,1,0,0,1
+GO:0032392,DNA geometric change,1,0,0,1
+GO:0032423,regulation of mismatch repair,1,0,0,1
+GO:0032425,positive regulation of mismatch repair,1,0,0,1
+GO:0032446,protein modification by small protein co...,1,0,0,1
+GO:0032479,regulation of type I interferon producti...,1,0,0,1
+GO:0032481,positive regulation of type I interferon...,1,0,0,1
+GO:0032496,response to lipopolysaccharide,2,0,0,1
+GO:0032501,multicellular organismal process,16,0,0,1
+GO:0032502,developmental process,13,0,0,1
+GO:0032526,response to retinoic acid,1,0,0,1
+GO:0032602,chemokine production,1,0,0,1
+GO:0032606,type I interferon production,1,0,0,1
+GO:0032607,interferon-alpha production,1,0,0,1
+GO:0032608,interferon-beta production,1,0,0,1
+GO:0032609,type II interferon production,1,0,0,1
+GO:0032611,interleukin-1 beta production,1,0,0,1
+GO:0032612,interleukin-1 production,1,0,0,1
+GO:0032613,interleukin-10 production,1,0,0,1
+GO:0032615,interleukin-12 production,1,0,0,1
+GO:0032635,interleukin-6 production,1,0,0,1
+GO:0032637,interleukin-8 production,1,0,0,1
+GO:0032640,tumor necrosis factor production,2,0,0,1
+GO:0032642,regulation of chemokine production,1,0,0,1
+GO:0032647,regulation of interferon-alpha productio...,1,0,0,1
+GO:0032648,regulation of interferon-beta production,1,0,0,1
+GO:0032649,regulation of type II interferon product...,1,0,0,1
+GO:0032651,regulation of interleukin-1 beta product...,1,0,0,1
+GO:0032652,regulation of interleukin-1 production,1,0,0,1
+GO:0032653,regulation of interleukin-10 production,1,0,0,1
+GO:0032655,regulation of interleukin-12 production,1,0,0,1
+GO:0032675,regulation of interleukin-6 production,1,0,0,1
+GO:0032677,regulation of interleukin-8 production,1,0,0,1
+GO:0032680,regulation of tumor necrosis factor prod...,2,0,0,1
+GO:0032689,negative regulation of type II interfero...,1,0,0,1
+GO:0032722,positive regulation of chemokine product...,1,0,0,1
+GO:0032727,positive regulation of interferon-alpha ...,1,0,0,1
+GO:0032728,positive regulation of interferon-beta p...,1,0,0,1
+GO:0032731,positive regulation of interleukin-1 bet...,1,0,0,1
+GO:0032732,positive regulation of interleukin-1 pro...,1,0,0,1
+GO:0032733,positive regulation of interleukin-10 pr...,1,0,0,1
+GO:0032735,positive regulation of interleukin-12 pr...,1,0,0,1
+GO:0032755,positive regulation of interleukin-6 pro...,1,0,0,1
+GO:0032757,positive regulation of interleukin-8 pro...,1,0,0,1
+GO:0032760,positive regulation of tumor necrosis fa...,2,0,0,1
+GO:0032774,RNA biosynthetic process,5,0,0,1
+GO:0032787,monocarboxylic acid metabolic process,1,0,0,1
+GO:0032835,glomerulus development,1,0,0,1
+GO:0032868,response to insulin,2,0,0,1
+GO:0032869,cellular response to insulin stimulus,1,0,0,1
+GO:0032870,cellular response to hormone stimulus,3,0,0,1
+GO:0032872,regulation of stress-activated MAPK casc...,1,0,0,1
+GO:0032874,positive regulation of stress-activated ...,1,0,0,1
+GO:0032879,regulation of localization,7,0,0,1
+GO:0032880,regulation of protein localization,5,0,0,1
+GO:0032881,regulation of polysaccharide metabolic p...,1,0,0,1
+GO:0032886,regulation of microtubule-based process,1,0,0,1
+GO:0032922,circadian regulation of gene expression,1,0,0,1
+GO:0032940,secretion by cell,5,0,0,1
+GO:0032943,mononuclear cell proliferation,3,0,0,1
+GO:0032944,regulation of mononuclear cell prolifera...,3,0,0,1
+GO:0032946,positive regulation of mononuclear cell ...,2,0,0,1
+GO:0032956,regulation of actin cytoskeleton organiz...,2,0,0,1
+GO:0032963,collagen metabolic process,2,0,0,1
+GO:0032964,collagen biosynthetic process,2,0,0,1
+GO:0032970,regulation of actin filament-based proce...,3,0,0,1
+GO:0032989,cellular anatomical entity morphogenesis,5,0,0,1
+GO:0033028,myeloid cell apoptotic process,1,0,0,1
+GO:0033032,regulation of myeloid cell apoptotic pro...,1,0,0,1
+GO:0033034,positive regulation of myeloid cell apop...,1,0,0,1
+GO:0033036,macromolecule localization,6,0,0,1
+GO:0033043,regulation of organelle organization,4,0,0,1
+GO:0033151,V(D)J recombination,1,0,0,1
+GO:0033327,Leydig cell differentiation,1,0,0,1
+GO:0033554,cellular response to stress,4,0,0,1
+GO:0033559,unsaturated fatty acid metabolic process,1,0,0,1
+GO:0033622,integrin activation,1,0,0,1
+GO:0033674,positive regulation of kinase activity,1,0,0,1
+GO:0033993,response to lipid,3,0,0,1
+GO:0034097,response to cytokine,2,0,0,1
+GO:0034101,erythrocyte homeostasis,1,0,0,1
+GO:0034121,regulation of toll-like receptor signali...,1,0,0,1
+GO:0034123,positive regulation of toll-like recepto...,1,0,0,1
+GO:0034134,toll-like receptor 2 signaling pathway,1,0,0,1
+GO:0034135,regulation of toll-like receptor 2 signa...,1,0,0,1
+GO:0034137,positive regulation of toll-like recepto...,1,0,0,1
+GO:0034142,toll-like receptor 4 signaling pathway,1,0,0,1
+GO:0034143,regulation of toll-like receptor 4 signa...,1,0,0,1
+GO:0034145,positive regulation of toll-like recepto...,1,0,0,1
+GO:0034162,toll-like receptor 9 signaling pathway,1,0,0,1
+GO:0034163,regulation of toll-like receptor 9 signa...,1,0,0,1
+GO:0034165,positive regulation of toll-like recepto...,1,0,0,1
+GO:0034219,carbohydrate transmembrane transport,1,0,0,1
+GO:0034220,monoatomic ion transmembrane transport,1,0,0,1
+GO:0034284,response to monosaccharide,1,0,0,1
+GO:0034341,response to type II interferon,1,0,0,1
+GO:0034654,nucleobase-containing compound biosynthe...,6,0,0,1
+GO:0034655,nucleobase-containing compound catabolic...,1,0,0,1
+GO:0034698,response to gonadotropin,1,0,0,1
+GO:0034728,nucleosome organization,1,0,0,1
+GO:0034762,regulation of transmembrane transport,1,0,0,1
+GO:0034763,negative regulation of transmembrane tra...,1,0,0,1
+GO:0034976,response to endoplasmic reticulum stress,1,0,0,1
+GO:0035075,response to ecdysone,1,0,0,1
+GO:0035076,ecdysone receptor signaling pathway,1,0,0,1
+GO:0035150,regulation of tube size,1,0,0,1
+GO:0035218,leg disc development,1,0,0,1
+GO:0035239,tube morphogenesis,1,0,0,1
+GO:0035246,peptidyl-arginine N-methylation,1,0,0,1
+GO:0035247,peptidyl-arginine omega-N-methylation,1,0,0,1
+GO:0035270,endocrine system development,1,0,0,1
+GO:0035282,segmentation,2,0,0,1
+GO:0035295,tube development,1,0,0,1
+GO:0035296,regulation of tube diameter,1,0,0,1
+GO:0035556,intracellular signal transduction,9,0,0,1
+GO:0035592,establishment of protein localization to...,5,0,0,1
+GO:0035608,protein deglutamylation,1,0,0,1
+GO:0035610,protein side chain deglutamylation,1,0,0,1
+GO:0035710,CD4-positive, alpha-beta T cell activati...,1,0,0,1
+GO:0035711,T-helper 1 cell activation,1,0,0,1
+GO:0035733,hepatic stellate cell activation,1,0,0,1
+GO:0035767,endothelial cell chemotaxis,1,0,0,1
+GO:0035821,modulation of process of another organis...,1,0,0,1
+GO:0035850,epithelial cell differentiation involved...,1,0,0,1
+GO:0036211,protein modification process,11,0,0,1
+GO:0036230,granulocyte activation,1,0,0,1
+GO:0036314,response to sterol,1,0,0,1
+GO:0036315,cellular response to sterol,1,0,0,1
+GO:0036336,dendritic cell migration,1,0,0,1
+GO:0036503,ERAD pathway,1,0,0,1
+GO:0038061,non-canonical NF-kappaB signal transduct...,1,0,0,1
+GO:0039531,regulation of cytoplasmic pattern recogn...,1,0,0,1
+GO:0040007,growth,3,0,0,1
+GO:0040008,regulation of growth,2,0,0,1
+GO:0040011,locomotion,5,0,0,1
+GO:0040012,regulation of locomotion,2,0,0,1
+GO:0040013,negative regulation of locomotion,1,0,0,1
+GO:0040017,positive regulation of locomotion,2,0,0,1
+GO:0040025,vulval development,1,0,0,1
+GO:0042060,wound healing,2,0,0,1
+GO:0042063,gliogenesis,1,0,0,1
+GO:0042088,T-helper 1 type immune response,1,0,0,1
+GO:0042093,T-helper cell differentiation,1,0,0,1
+GO:0042098,T cell proliferation,2,0,0,1
+GO:0042100,B cell proliferation,2,0,0,1
+GO:0042102,positive regulation of T cell proliferat...,2,0,0,1
+GO:0042104,positive regulation of activated T cell ...,1,0,0,1
+GO:0042110,T cell activation,2,0,0,1
+GO:0042113,B cell activation,2,0,0,1
+GO:0042116,macrophage activation,1,0,0,1
+GO:0042118,endothelial cell activation,1,0,0,1
+GO:0042119,neutrophil activation,1,0,0,1
+GO:0042127,regulation of cell population proliferat...,6,0,0,1
+GO:0042129,regulation of T cell proliferation,2,0,0,1
+GO:0042176,regulation of protein catabolic process,1,0,0,1
+GO:0042178,xenobiotic catabolic process,1,0,0,1
+GO:0042180,ketone metabolic process,1,0,0,1
+GO:0042221,response to chemical,8,0,0,1
+GO:0042310,vasoconstriction,1,0,0,1
+GO:0042325,regulation of phosphorylation,3,0,0,1
+GO:0042327,positive regulation of phosphorylation,2,0,0,1
+GO:0042330,taxis,2,0,0,1
+GO:0042445,hormone metabolic process,1,0,0,1
+GO:0042446,hormone biosynthetic process,1,0,0,1
+GO:0042448,progesterone metabolic process,1,0,0,1
+GO:0042537,benzene-containing compound metabolic pr...,2,0,0,1
+GO:0042592,homeostatic process,1,0,0,1
+GO:0042692,muscle cell differentiation,3,0,0,1
+GO:0042742,defense response to bacterium,4,0,0,1
+GO:0042743,hydrogen peroxide metabolic process,1,0,0,1
+GO:0042752,regulation of circadian rhythm,1,0,0,1
+GO:0042755,eating behavior,2,0,0,1
+GO:0042770,signal transduction in response to DNA d...,1,0,0,1
+GO:0042773,ATP synthesis coupled electron transport,1,0,0,1
+GO:0042775,mitochondrial ATP synthesis coupled elec...,1,0,0,1
+GO:0042981,regulation of apoptotic process,3,0,0,1
+GO:0043010,camera-type eye development,1,0,0,1
+GO:0043050,nematode pharyngeal pumping,2,0,0,1
+GO:0043062,extracellular structure organization,2,0,0,1
+GO:0043065,positive regulation of apoptotic process,1,0,0,1
+GO:0043066,negative regulation of apoptotic process,3,0,0,1
+GO:0043067,regulation of programmed cell death,3,0,0,1
+GO:0043068,positive regulation of programmed cell d...,1,0,0,1
+GO:0043069,negative regulation of programmed cell d...,3,0,0,1
+GO:0043085,positive regulation of catalytic activit...,1,0,0,1
+GO:0043122,regulation of canonical NF-kappaB signal...,1,0,0,1
+GO:0043123,positive regulation of canonical NF-kapp...,1,0,0,1
+GO:0043161,proteasome-mediated ubiquitin-dependent ...,1,0,0,1
+GO:0043170,macromolecule metabolic process,15,0,0,1
+GO:0043207,response to external biotic stimulus,8,0,0,1
+GO:0043254,regulation of protein-containing complex...,5,0,0,1
+GO:0043277,apoptotic cell clearance,1,0,0,1
+GO:0043299,leukocyte degranulation,1,0,0,1
+GO:0043312,neutrophil degranulation,1,0,0,1
+GO:0043367,CD4-positive, alpha-beta T cell differen...,1,0,0,1
+GO:0043370,regulation of CD4-positive, alpha-beta T...,1,0,0,1
+GO:0043371,negative regulation of CD4-positive, alp...,1,0,0,1
+GO:0043388,positive regulation of DNA binding,1,0,0,1
+GO:0043393,regulation of protein binding,1,0,0,1
+GO:0043401,steroid hormone receptor signaling pathw...,1,0,0,1
+GO:0043408,regulation of MAPK cascade,3,0,0,1
+GO:0043410,positive regulation of MAPK cascade,2,0,0,1
+GO:0043412,macromolecule modification,11,0,0,1
+GO:0043414,macromolecule methylation,1,0,0,1
+GO:0043434,response to peptide hormone,2,0,0,1
+GO:0043436,oxoacid metabolic process,3,0,0,1
+GO:0043467,regulation of generation of precursor me...,1,0,0,1
+GO:0043470,regulation of carbohydrate catabolic pro...,1,0,0,1
+GO:0043516,regulation of DNA damage response, signa...,1,0,0,1
+GO:0043518,negative regulation of DNA damage respon...,1,0,0,1
+GO:0043519,regulation of myosin II filament organiz...,2,0,0,1
+GO:0043520,regulation of myosin II filament assembl...,2,0,0,1
+GO:0043534,blood vessel endothelial cell migration,1,0,0,1
+GO:0043535,regulation of blood vessel endothelial c...,1,0,0,1
+GO:0043536,positive regulation of blood vessel endo...,1,0,0,1
+GO:0043537,negative regulation of blood vessel endo...,1,0,0,1
+GO:0043542,endothelial cell migration,1,0,0,1
+GO:0043549,regulation of kinase activity,1,0,0,1
+GO:0043627,response to estrogen,1,0,0,1
+GO:0043632,modification-dependent macromolecule cat...,1,0,0,1
+GO:0043648,dicarboxylic acid metabolic process,2,0,0,1
+GO:0043649,dicarboxylic acid catabolic process,1,0,0,1
+GO:0043650,dicarboxylic acid biosynthetic process,1,0,0,1
+GO:0043687,post-translational protein modification,4,0,0,1
+GO:0043933,protein-containing complex organization,9,0,0,1
+GO:0044003,symbiont-mediated perturbation of host p...,1,0,0,1
+GO:0044036,cell wall macromolecule metabolic proces...,1,0,0,1
+GO:0044042,glucan metabolic process,1,0,0,1
+GO:0044085,cellular component biogenesis,8,0,0,1
+GO:0044087,regulation of cellular component biogene...,5,0,0,1
+GO:0044089,positive regulation of cellular componen...,1,0,0,1
+GO:0044092,negative regulation of molecular functio...,1,0,0,1
+GO:0044093,positive regulation of molecular functio...,1,0,0,1
+GO:0044238,primary metabolic process,18,0,0,1
+GO:0044272,sulfur compound biosynthetic process,1,0,0,1
+GO:0044281,small molecule metabolic process,5,0,0,1
+GO:0044282,small molecule catabolic process,1,0,0,1
+GO:0044283,small molecule biosynthetic process,1,0,0,1
+GO:0044403,biological process involved in symbiotic...,1,0,0,1
+GO:0044406,adhesion of symbiont to host,1,0,0,1
+GO:0044409,symbiont entry into host,1,0,0,1
+GO:0044419,biological process involved in interspec...,8,0,0,1
+GO:0044650,adhesion of symbiont to host cell,1,0,0,1
+GO:0044703,multi-organism reproductive process,6,0,0,1
+GO:0044770,cell cycle phase transition,2,0,0,1
+GO:0044772,mitotic cell cycle phase transition,2,0,0,1
+GO:0044782,cilium organization,1,0,0,1
+GO:0044839,cell cycle G2/M phase transition,1,0,0,1
+GO:0044843,cell cycle G1/S phase transition,1,0,0,1
+GO:0045055,regulated exocytosis,1,0,0,1
+GO:0045063,T-helper 1 cell differentiation,1,0,0,1
+GO:0045087,innate immune response,2,0,0,1
+GO:0045088,regulation of innate immune response,2,0,0,1
+GO:0045089,positive regulation of innate immune res...,2,0,0,1
+GO:0045137,development of primary sexual characteri...,2,0,0,1
+GO:0045165,cell fate commitment,1,0,0,1
+GO:0045184,establishment of protein localization,5,0,0,1
+GO:0045214,sarcomere organization,2,0,0,1
+GO:0045229,external encapsulating structure organiz...,2,0,0,1
+GO:0045321,leukocyte activation,3,0,0,1
+GO:0045333,cellular respiration,1,0,0,1
+GO:0045445,myoblast differentiation,1,0,0,1
+GO:0045446,endothelial cell differentiation,1,0,0,1
+GO:0045580,regulation of T cell differentiation,1,0,0,1
+GO:0045581,negative regulation of T cell differenti...,1,0,0,1
+GO:0045595,regulation of cell differentiation,4,0,0,1
+GO:0045596,negative regulation of cell differentiat...,2,0,0,1
+GO:0045597,positive regulation of cell differentiat...,4,0,0,1
+GO:0045619,regulation of lymphocyte differentiation,1,0,0,1
+GO:0045620,negative regulation of lymphocyte differ...,1,0,0,1
+GO:0045637,regulation of myeloid cell differentiati...,1,0,0,1
+GO:0045639,positive regulation of myeloid cell diff...,1,0,0,1
+GO:0045646,regulation of erythrocyte differentiatio...,1,0,0,1
+GO:0045648,positive regulation of erythrocyte diffe...,1,0,0,1
+GO:0045652,regulation of megakaryocyte differentiat...,1,0,0,1
+GO:0045654,positive regulation of megakaryocyte dif...,1,0,0,1
+GO:0045661,regulation of myoblast differentiation,1,0,0,1
+GO:0045663,positive regulation of myoblast differen...,1,0,0,1
+GO:0045664,regulation of neuron differentiation,3,0,0,1
+GO:0045666,positive regulation of neuron differenti...,3,0,0,1
+GO:0045685,regulation of glial cell differentiation,1,0,0,1
+GO:0045687,positive regulation of glial cell differ...,1,0,0,1
+GO:0045732,positive regulation of protein catabolic...,1,0,0,1
+GO:0045739,positive regulation of DNA repair,1,0,0,1
+GO:0045745,positive regulation of G protein-coupled...,1,0,0,1
+GO:0045765,regulation of angiogenesis,1,0,0,1
+GO:0045766,positive regulation of angiogenesis,1,0,0,1
+GO:0045785,positive regulation of cell adhesion,2,0,0,1
+GO:0045787,positive regulation of cell cycle,1,0,0,1
+GO:0045806,negative regulation of endocytosis,1,0,0,1
+GO:0045807,positive regulation of endocytosis,1,0,0,1
+GO:0045819,positive regulation of glycogen cataboli...,1,0,0,1
+GO:0045834,positive regulation of lipid metabolic p...,1,0,0,1
+GO:0045859,regulation of protein kinase activity,1,0,0,1
+GO:0045860,positive regulation of protein kinase ac...,1,0,0,1
+GO:0045862,positive regulation of proteolysis,2,0,0,1
+GO:0045892,negative regulation of DNA-templated tra...,2,0,0,1
+GO:0045893,positive regulation of DNA-templated tra...,3,0,0,1
+GO:0045898,regulation of RNA polymerase II transcri...,2,0,0,1
+GO:0045899,positive regulation of RNA polymerase II...,1,0,0,1
+GO:0045913,positive regulation of carbohydrate meta...,1,0,0,1
+GO:0045926,negative regulation of growth,2,0,0,1
+GO:0045931,positive regulation of mitotic cell cycl...,1,0,0,1
+GO:0045934,negative regulation of nucleobase-contai...,2,0,0,1
+GO:0045937,positive regulation of phosphate metabol...,3,0,0,1
+GO:0045940,positive regulation of steroid metabolic...,1,0,0,1
+GO:0045944,positive regulation of transcription by ...,2,0,0,1
+GO:0045981,positive regulation of nucleotide metabo...,1,0,0,1
+GO:0046006,regulation of activated T cell prolifera...,1,0,0,1
+GO:0046034,ATP metabolic process,1,0,0,1
+GO:0046324,regulation of D-glucose import across pl...,1,0,0,1
+GO:0046325,negative regulation of D-glucose import ...,1,0,0,1
+GO:0046328,regulation of JNK cascade,1,0,0,1
+GO:0046330,positive regulation of JNK cascade,1,0,0,1
+GO:0046390,ribose phosphate biosynthetic process,1,0,0,1
+GO:0046394,carboxylic acid biosynthetic process,1,0,0,1
+GO:0046395,carboxylic acid catabolic process,1,0,0,1
+GO:0046496,nicotinamide nucleotide metabolic proces...,1,0,0,1
+GO:0046546,development of primary male sexual chara...,2,0,0,1
+GO:0046631,alpha-beta T cell activation,1,0,0,1
+GO:0046632,alpha-beta T cell differentiation,1,0,0,1
+GO:0046634,regulation of alpha-beta T cell activati...,1,0,0,1
+GO:0046636,negative regulation of alpha-beta T cell...,1,0,0,1
+GO:0046637,regulation of alpha-beta T cell differen...,1,0,0,1
+GO:0046639,negative regulation of alpha-beta T cell...,1,0,0,1
+GO:0046649,lymphocyte activation,3,0,0,1
+GO:0046651,lymphocyte proliferation,3,0,0,1
+GO:0046661,male sex differentiation,2,0,0,1
+GO:0046677,response to antibiotic,1,0,0,1
+GO:0046683,response to organophosphorus,1,0,0,1
+GO:0046718,symbiont entry into host cell,1,0,0,1
+GO:0046777,protein autophosphorylation,1,0,0,1
+GO:0046785,microtubule polymerization,1,0,0,1
+GO:0046794,transport of virus,1,0,0,1
+GO:0046879,hormone secretion,1,0,0,1
+GO:0046883,regulation of hormone secretion,1,0,0,1
+GO:0046885,regulation of hormone biosynthetic proce...,1,0,0,1
+GO:0046886,positive regulation of hormone biosynthe...,1,0,0,1
+GO:0046887,positive regulation of hormone secretion,1,0,0,1
+GO:0046889,positive regulation of lipid biosyntheti...,1,0,0,1
+GO:0046890,regulation of lipid biosynthetic process,1,0,0,1
+GO:0046903,secretion,6,0,0,1
+GO:0046968,peptide antigen transport,1,0,0,1
+GO:0048002,antigen processing and presentation of p...,1,0,0,1
+GO:0048232,male gamete generation,2,0,0,1
+GO:0048285,organelle fission,2,0,0,1
+GO:0048468,cell development,9,0,0,1
+GO:0048469,cell maturation,1,0,0,1
+GO:0048477,oogenesis,3,0,0,1
+GO:0048511,rhythmic process,3,0,0,1
+GO:0048513,animal organ development,10,0,0,1
+GO:0048514,blood vessel morphogenesis,1,0,0,1
+GO:0048515,spermatid differentiation,1,0,0,1
+GO:0048518,positive regulation of biological proces...,14,0,0,1
+GO:0048519,negative regulation of biological proces...,9,0,0,1
+GO:0048522,positive regulation of cellular process,12,0,0,1
+GO:0048523,negative regulation of cellular process,9,0,0,1
+GO:0048534,hematopoietic or lymphoid organ developm...,1,0,0,1
+GO:0048545,response to steroid hormone,3,0,0,1
+GO:0048583,regulation of response to stimulus,7,0,0,1
+GO:0048584,positive regulation of response to stimu...,5,0,0,1
+GO:0048585,negative regulation of response to stimu...,4,0,0,1
+GO:0048599,oocyte development,1,0,0,1
+GO:0048608,reproductive structure development,2,0,0,1
+GO:0048609,multicellular organismal reproductive pr...,7,0,0,1
+GO:0048646,anatomical structure formation involved ...,4,0,0,1
+GO:0048666,neuron development,4,0,0,1
+GO:0048667,cell morphogenesis involved in neuron di...,1,0,0,1
+GO:0048699,generation of neurons,5,0,0,1
+GO:0048709,oligodendrocyte differentiation,1,0,0,1
+GO:0048713,regulation of oligodendrocyte differenti...,1,0,0,1
+GO:0048714,positive regulation of oligodendrocyte d...,1,0,0,1
+GO:0048729,tissue morphogenesis,1,0,0,1
+GO:0048731,system development,13,0,0,1
+GO:0048732,gland development,2,0,0,1
+GO:0048741,skeletal muscle fiber development,1,0,0,1
+GO:0048771,tissue remodeling,1,0,0,1
+GO:0048812,neuron projection morphogenesis,1,0,0,1
+GO:0048856,anatomical structure development,13,0,0,1
+GO:0048858,cell projection morphogenesis,1,0,0,1
+GO:0048869,cellular developmental process,10,0,0,1
+GO:0048870,cell motility,4,0,0,1
+GO:0048871,multicellular organismal-level homeostas...,1,0,0,1
+GO:0048872,homeostasis of number of cells,1,0,0,1
+GO:0048878,chemical homeostasis,1,0,0,1
+GO:0048880,sensory system development,2,0,0,1
+GO:0050665,hydrogen peroxide biosynthetic process,1,0,0,1
+GO:0050670,regulation of lymphocyte proliferation,3,0,0,1
+GO:0050671,positive regulation of lymphocyte prolif...,2,0,0,1
+GO:0050673,epithelial cell proliferation,1,0,0,1
+GO:0050678,regulation of epithelial cell proliferat...,1,0,0,1
+GO:0050679,positive regulation of epithelial cell p...,1,0,0,1
+GO:0050708,regulation of protein secretion,5,0,0,1
+GO:0050714,positive regulation of protein secretion,3,0,0,1
+GO:0050727,regulation of inflammatory response,1,0,0,1
+GO:0050764,regulation of phagocytosis,2,0,0,1
+GO:0050765,negative regulation of phagocytosis,1,0,0,1
+GO:0050766,positive regulation of phagocytosis,1,0,0,1
+GO:0050767,regulation of neurogenesis,4,0,0,1
+GO:0050769,positive regulation of neurogenesis,4,0,0,1
+GO:0050776,regulation of immune response,2,0,0,1
+GO:0050777,negative regulation of immune response,1,0,0,1
+GO:0050778,positive regulation of immune response,2,0,0,1
+GO:0050789,regulation of biological process,18,0,0,1
+GO:0050790,regulation of catalytic activity,1,0,0,1
+GO:0050793,regulation of developmental process,4,0,0,1
+GO:0050794,regulation of cellular process,17,0,0,1
+GO:0050796,regulation of insulin secretion,1,0,0,1
+GO:0050798,activated T cell proliferation,1,0,0,1
+GO:0050801,monoatomic ion homeostasis,1,0,0,1
+GO:0050810,regulation of steroid biosynthetic proce...,1,0,0,1
+GO:0050821,protein stabilization,5,0,0,1
+GO:0050829,defense response to Gram-negative bacter...,3,0,0,1
+GO:0050830,defense response to Gram-positive bacter...,2,0,0,1
+GO:0050831,male-specific defense response to bacter...,1,0,0,1
+GO:0050863,regulation of T cell activation,2,0,0,1
+GO:0050864,regulation of B cell activation,1,0,0,1
+GO:0050865,regulation of cell activation,4,0,0,1
+GO:0050866,negative regulation of cell activation,1,0,0,1
+GO:0050867,positive regulation of cell activation,3,0,0,1
+GO:0050868,negative regulation of T cell activation,1,0,0,1
+GO:0050870,positive regulation of T cell activation,2,0,0,1
+GO:0050877,nervous system process,1,0,0,1
+GO:0050878,regulation of body fluid levels,1,0,0,1
+GO:0050890,cognition,1,0,0,1
+GO:0050896,response to stimulus,18,0,0,1
+GO:0050900,leukocyte migration,1,0,0,1
+GO:0050918,positive chemotaxis,1,0,0,1
+GO:0050920,regulation of chemotaxis,1,0,0,1
+GO:0050921,positive regulation of chemotaxis,1,0,0,1
+GO:0050926,regulation of positive chemotaxis,1,0,0,1
+GO:0050927,positive regulation of positive chemotax...,1,0,0,1
+GO:0050930,induction of positive chemotaxis,1,0,0,1
+GO:0051046,regulation of secretion,5,0,0,1
+GO:0051047,positive regulation of secretion,3,0,0,1
+GO:0051049,regulation of transport,6,0,0,1
+GO:0051050,positive regulation of transport,3,0,0,1
+GO:0051051,negative regulation of transport,2,0,0,1
+GO:0051052,regulation of DNA metabolic process,2,0,0,1
+GO:0051053,negative regulation of DNA metabolic pro...,1,0,0,1
+GO:0051054,positive regulation of DNA metabolic pro...,1,0,0,1
+GO:0051093,negative regulation of developmental pro...,2,0,0,1
+GO:0051094,positive regulation of developmental pro...,4,0,0,1
+GO:0051098,regulation of binding,2,0,0,1
+GO:0051099,positive regulation of binding,1,0,0,1
+GO:0051100,negative regulation of binding,1,0,0,1
+GO:0051101,regulation of DNA binding,1,0,0,1
+GO:0051123,RNA polymerase II preinitiation complex ...,2,0,0,1
+GO:0051128,regulation of cellular component organiz...,9,0,0,1
+GO:0051129,negative regulation of cellular componen...,2,0,0,1
+GO:0051130,positive regulation of cellular componen...,5,0,0,1
+GO:0051146,striated muscle cell differentiation,3,0,0,1
+GO:0051174,regulation of phosphorus metabolic proce...,4,0,0,1
+GO:0051179,localization,13,0,0,1
+GO:0051222,positive regulation of protein transport,3,0,0,1
+GO:0051223,regulation of protein transport,5,0,0,1
+GO:0051234,establishment of localization,8,0,0,1
+GO:0051239,regulation of multicellular organismal p...,9,0,0,1
+GO:0051240,positive regulation of multicellular org...,8,0,0,1
+GO:0051241,negative regulation of multicellular org...,1,0,0,1
+GO:0051246,regulation of protein metabolic process,8,0,0,1
+GO:0051247,positive regulation of protein metabolic...,4,0,0,1
+GO:0051248,negative regulation of protein metabolic...,3,0,0,1
+GO:0051249,regulation of lymphocyte activation,3,0,0,1
+GO:0051250,negative regulation of lymphocyte activa...,1,0,0,1
+GO:0051251,positive regulation of lymphocyte activa...,2,0,0,1
+GO:0051252,regulation of RNA metabolic process,4,0,0,1
+GO:0051253,negative regulation of RNA metabolic pro...,2,0,0,1
+GO:0051254,positive regulation of RNA metabolic pro...,3,0,0,1
+GO:0051258,protein polymerization,1,0,0,1
+GO:0051276,chromosome organization,2,0,0,1
+GO:0051321,meiotic cell cycle,1,0,0,1
+GO:0051336,regulation of hydrolase activity,1,0,0,1
+GO:0051338,regulation of transferase activity,1,0,0,1
+GO:0051345,positive regulation of hydrolase activit...,1,0,0,1
+GO:0051384,response to glucocorticoid,1,0,0,1
+GO:0051403,stress-activated MAPK cascade,1,0,0,1
+GO:0051410,detoxification of nitrogen compound,1,0,0,1
+GO:0051450,myoblast proliferation,1,0,0,1
+GO:0051480,regulation of cytosolic calcium ion conc...,1,0,0,1
+GO:0051493,regulation of cytoskeleton organization,3,0,0,1
+GO:0051494,negative regulation of cytoskeleton orga...,1,0,0,1
+GO:0051591,response to cAMP,1,0,0,1
+GO:0051597,response to methylmercury,1,0,0,1
+GO:0051604,protein maturation,3,0,0,1
+GO:0051606,detection of stimulus,1,0,0,1
+GO:0051640,organelle localization,1,0,0,1
+GO:0051641,cellular localization,3,0,0,1
+GO:0051649,establishment of localization in cell,1,0,0,1
+GO:0051674,localization of cell,3,0,0,1
+GO:0051701,biological process involved in interacti...,1,0,0,1
+GO:0051707,response to other organism,8,0,0,1
+GO:0051716,cellular response to stimulus,13,0,0,1
+GO:0051726,regulation of cell cycle,4,0,0,1
+GO:0051783,regulation of nuclear division,1,0,0,1
+GO:0051960,regulation of nervous system development,4,0,0,1
+GO:0051962,positive regulation of nervous system de...,4,0,0,1
+GO:0052547,regulation of peptidase activity,1,0,0,1
+GO:0052548,regulation of endopeptidase activity,1,0,0,1
+GO:0055001,muscle cell development,3,0,0,1
+GO:0055002,striated muscle cell development,3,0,0,1
+GO:0055074,calcium ion homeostasis,1,0,0,1
+GO:0055080,monoatomic cation homeostasis,1,0,0,1
+GO:0055082,intracellular chemical homeostasis,1,0,0,1
+GO:0055085,transmembrane transport,3,0,0,1
+GO:0055086,nucleobase-containing small molecule met...,2,0,0,1
+GO:0060041,retina development in camera-type eye,1,0,0,1
+GO:0060159,regulation of dopamine receptor signalin...,1,0,0,1
+GO:0060161,positive regulation of dopamine receptor...,1,0,0,1
+GO:0060255,regulation of macromolecule metabolic pr...,10,0,0,1
+GO:0060260,regulation of transcription initiation b...,2,0,0,1
+GO:0060261,positive regulation of transcription ini...,1,0,0,1
+GO:0060271,cilium assembly,1,0,0,1
+GO:0060278,regulation of ovulation,2,0,0,1
+GO:0060279,positive regulation of ovulation,2,0,0,1
+GO:0060284,regulation of cell development,4,0,0,1
+GO:0060322,head development,2,0,0,1
+GO:0060326,cell chemotaxis,1,0,0,1
+GO:0060348,bone development,2,0,0,1
+GO:0060361,flight,2,0,0,1
+GO:0060429,epithelium development,5,0,0,1
+GO:0060485,mesenchyme development,1,0,0,1
+GO:0060537,muscle tissue development,1,0,0,1
+GO:0060538,skeletal muscle organ development,1,0,0,1
+GO:0060541,respiratory system development,1,0,0,1
+GO:0060627,regulation of vesicle-mediated transport,2,0,0,1
+GO:0060633,negative regulation of transcription ini...,1,0,0,1
+GO:0060992,response to fungicide,1,0,0,1
+GO:0061005,cell differentiation involved in kidney ...,1,0,0,1
+GO:0061041,regulation of wound healing,2,0,0,1
+GO:0061061,muscle structure development,4,0,0,1
+GO:0061136,regulation of proteasomal protein catabo...,1,0,0,1
+GO:0061437,renal system vasculature development,1,0,0,1
+GO:0061440,kidney vasculature development,1,0,0,1
+GO:0061448,connective tissue development,1,0,0,1
+GO:0061458,reproductive system development,2,0,0,1
+GO:0061564,axon development,1,0,0,1
+GO:0061868,hepatic stellate cell migration,1,0,0,1
+GO:0061869,regulation of hepatic stellate cell migr...,1,0,0,1
+GO:0061870,positive regulation of hepatic stellate ...,1,0,0,1
+GO:0061872,hepatic stellate cell contraction,1,0,0,1
+GO:0061873,regulation of hepatic stellate cell cont...,1,0,0,1
+GO:0061874,positive regulation of hepatic stellate ...,1,0,0,1
+GO:0061919,process utilizing autophagic mechanism,2,0,0,1
+GO:0062012,regulation of small molecule metabolic p...,2,0,0,1
+GO:0062013,positive regulation of small molecule me...,2,0,0,1
+GO:0062207,regulation of pattern recognition recept...,1,0,0,1
+GO:0062208,positive regulation of pattern recogniti...,1,0,0,1
+GO:0065003,protein-containing complex assembly,7,0,0,1
+GO:0065004,protein-DNA complex assembly,2,0,0,1
+GO:0065007,biological regulation,18,0,0,1
+GO:0065008,regulation of biological quality,10,0,0,1
+GO:0065009,regulation of molecular function,2,0,0,1
+GO:0070201,regulation of establishment of protein l...,5,0,0,1
+GO:0070252,actin-mediated cell contraction,1,0,0,1
+GO:0070302,regulation of stress-activated protein k...,1,0,0,1
+GO:0070304,positive regulation of stress-activated ...,1,0,0,1
+GO:0070371,ERK1 and ERK2 cascade,3,0,0,1
+GO:0070372,regulation of ERK1 and ERK2 cascade,3,0,0,1
+GO:0070374,positive regulation of ERK1 and ERK2 cas...,2,0,0,1
+GO:0070458,cellular detoxification of nitrogen comp...,1,0,0,1
+GO:0070507,regulation of microtubule cytoskeleton o...,1,0,0,1
+GO:0070555,response to interleukin-1,1,0,0,1
+GO:0070646,protein modification by small protein re...,1,0,0,1
+GO:0070647,protein modification by small protein co...,2,0,0,1
+GO:0070661,leukocyte proliferation,3,0,0,1
+GO:0070663,regulation of leukocyte proliferation,3,0,0,1
+GO:0070665,positive regulation of leukocyte prolife...,2,0,0,1
+GO:0070873,regulation of glycogen metabolic process,1,0,0,1
+GO:0070875,positive regulation of glycogen metaboli...,1,0,0,1
+GO:0070887,cellular response to chemical stimulus,5,0,0,1
+GO:0070897,transcription preinitiation complex asse...,2,0,0,1
+GO:0070925,organelle assembly,4,0,0,1
+GO:0071103,DNA conformation change,1,0,0,1
+GO:0071216,cellular response to biotic stimulus,1,0,0,1
+GO:0071219,cellular response to molecule of bacteri...,1,0,0,1
+GO:0071222,cellular response to lipopolysaccharide,1,0,0,1
+GO:0071236,cellular response to antibiotic,1,0,0,1
+GO:0071345,cellular response to cytokine stimulus,1,0,0,1
+GO:0071347,cellular response to interleukin-1,1,0,0,1
+GO:0071371,cellular response to gonadotropin stimul...,1,0,0,1
+GO:0071375,cellular response to peptide hormone sti...,1,0,0,1
+GO:0071383,cellular response to steroid hormone sti...,1,0,0,1
+GO:0071390,cellular response to ecdysone,1,0,0,1
+GO:0071396,cellular response to lipid,2,0,0,1
+GO:0071466,cellular response to xenobiotic stimulus,2,0,0,1
+GO:0071495,cellular response to endogenous stimulus,3,0,0,1
+GO:0071554,cell wall organization or biogenesis,1,0,0,1
+GO:0071605,monocyte chemotactic protein-1 productio...,1,0,0,1
+GO:0071608,macrophage inflammatory protein-1 alpha ...,1,0,0,1
+GO:0071637,regulation of monocyte chemotactic prote...,1,0,0,1
+GO:0071639,positive regulation of monocyte chemotac...,1,0,0,1
+GO:0071640,regulation of macrophage inflammatory pr...,1,0,0,1
+GO:0071642,positive regulation of macrophage inflam...,1,0,0,1
+GO:0071674,mononuclear cell migration,1,0,0,1
+GO:0071675,regulation of mononuclear cell migration,1,0,0,1
+GO:0071677,positive regulation of mononuclear cell ...,1,0,0,1
+GO:0071688,striated muscle myosin thick filament as...,2,0,0,1
+GO:0071689,muscle thin filament assembly,2,0,0,1
+GO:0071692,protein localization to extracellular re...,5,0,0,1
+GO:0071695,anatomical structure maturation,1,0,0,1
+GO:0071705,nitrogen compound transport,3,0,0,1
+GO:0071706,tumor necrosis factor superfamily cytoki...,2,0,0,1
+GO:0071824,protein-DNA complex organization,2,0,0,1
+GO:0071826,protein-RNA complex organization,1,0,0,1
+GO:0071840,cellular component organization or bioge...,14,0,0,1
+GO:0071867,response to monoamine,1,0,0,1
+GO:0071868,cellular response to monoamine stimulus,1,0,0,1
+GO:0071869,response to catecholamine,1,0,0,1
+GO:0071870,cellular response to catecholamine stimu...,1,0,0,1
+GO:0072001,renal system development,1,0,0,1
+GO:0072006,nephron development,1,0,0,1
+GO:0072007,mesangial cell differentiation,1,0,0,1
+GO:0072008,glomerular mesangial cell differentiatio...,1,0,0,1
+GO:0072012,glomerulus vasculature development,1,0,0,1
+GO:0072089,stem cell proliferation,1,0,0,1
+GO:0072091,regulation of stem cell proliferation,1,0,0,1
+GO:0072109,glomerular mesangium development,1,0,0,1
+GO:0072132,mesenchyme morphogenesis,1,0,0,1
+GO:0072143,mesangial cell development,1,0,0,1
+GO:0072144,glomerular mesangial cell development,1,0,0,1
+GO:0072331,signal transduction by p53 class mediato...,1,0,0,1
+GO:0072350,tricarboxylic acid metabolic process,1,0,0,1
+GO:0072359,circulatory system development,2,0,0,1
+GO:0072521,purine-containing compound metabolic pro...,2,0,0,1
+GO:0072522,purine-containing compound biosynthetic ...,1,0,0,1
+GO:0072524,pyridine-containing compound metabolic p...,1,0,0,1
+GO:0072537,fibroblast activation,1,0,0,1
+GO:0072593,reactive oxygen species metabolic proces...,1,0,0,1
+GO:0075733,intracellular transport of virus,1,0,0,1
+GO:0080090,regulation of primary metabolic process,11,0,0,1
+GO:0080134,regulation of response to stress,4,0,0,1
+GO:0080135,regulation of cellular response to stres...,2,0,0,1
+GO:0090025,regulation of monocyte chemotaxis,1,0,0,1
+GO:0090026,positive regulation of monocyte chemotax...,1,0,0,1
+GO:0090030,regulation of steroid hormone biosynthet...,1,0,0,1
+GO:0090031,positive regulation of steroid hormone b...,1,0,0,1
+GO:0090066,regulation of anatomical structure size,1,0,0,1
+GO:0090087,regulation of peptide transport,5,0,0,1
+GO:0090130,tissue migration,4,0,0,1
+GO:0090131,mesenchyme migration,1,0,0,1
+GO:0090132,epithelium migration,3,0,0,1
+GO:0090161,Golgi ribbon formation,1,0,0,1
+GO:0090276,regulation of peptide hormone secretion,1,0,0,1
+GO:0090277,positive regulation of peptide hormone s...,1,0,0,1
+GO:0090303,positive regulation of wound healing,1,0,0,1
+GO:0090304,nucleic acid metabolic process,5,0,0,1
+GO:0090407,organophosphate biosynthetic process,1,0,0,1
+GO:0097028,dendritic cell differentiation,1,0,0,1
+GO:0097190,apoptotic signaling pathway,3,0,0,1
+GO:0097191,extrinsic apoptotic signaling pathway,1,0,0,1
+GO:0097193,intrinsic apoptotic signaling pathway,2,0,0,1
+GO:0097194,execution phase of apoptosis,1,0,0,1
+GO:0097237,cellular response to toxic substance,1,0,0,1
+GO:0097267,omega-hydroxylase P450 pathway,1,0,0,1
+GO:0097305,response to alcohol,1,0,0,1
+GO:0097306,cellular response to alcohol,1,0,0,1
+GO:0097323,B cell adhesion,1,0,0,1
+GO:0097350,neutrophil clearance,1,0,0,1
+GO:0097435,supramolecular fiber organization,6,0,0,1
+GO:0097485,neuron projection guidance,1,0,0,1
+GO:0097529,myeloid leukocyte migration,1,0,0,1
+GO:0097711,ciliary basal body-plasma membrane docki...,1,0,0,1
+GO:0097746,blood vessel diameter maintenance,1,0,0,1
+GO:0098542,defense response to other organism,4,0,0,1
+GO:0098543,detection of other organism,1,0,0,1
+GO:0098581,detection of external biotic stimulus,1,0,0,1
+GO:0098609,cell-cell adhesion,2,0,0,1
+GO:0098655,monoatomic cation transmembrane transpor...,1,0,0,1
+GO:0098657,import into cell,3,0,0,1
+GO:0098704,carbohydrate import across plasma membra...,1,0,0,1
+GO:0098708,D-glucose import across plasma membrane,1,0,0,1
+GO:0098739,import across plasma membrane,1,0,0,1
+GO:0098754,detoxification,1,0,0,1
+GO:0098771,inorganic ion homeostasis,1,0,0,1
+GO:0101023,vascular endothelial cell proliferation,1,0,0,1
+GO:0120031,plasma membrane bounded cell projection ...,1,0,0,1
+GO:0120035,regulation of plasma membrane bounded ce...,3,0,0,1
+GO:0120036,plasma membrane bounded cell projection ...,5,0,0,1
+GO:0120039,plasma membrane bounded cell projection ...,1,0,0,1
+GO:0120178,steroid hormone biosynthetic process,1,0,0,1
+GO:0120254,olefinic compound metabolic process,2,0,0,1
+GO:0140013,meiotic nuclear division,1,0,0,1
+GO:0140014,mitotic nuclear division,1,0,0,1
+GO:0140056,organelle localization by membrane tethe...,1,0,0,1
+GO:0140271,hexose import across plasma membrane,1,0,0,1
+GO:0140352,export from cell,5,0,0,1
+GO:0140546,defense response to symbiont,2,0,0,1
+GO:0140694,membraneless organelle assembly,3,0,0,1
+GO:0140894,endolysosomal toll-like receptor signali...,1,0,0,1
+GO:0140895,cell surface toll-like receptor signalin...,1,0,0,1
+GO:0141124,intracellular signaling cassette,4,0,0,1
+GO:0141187,nucleic acid biosynthetic process,5,0,0,1
+GO:0141188,nucleic acid catabolic process,1,0,0,1
+GO:0141193,nuclear receptor-mediated signaling path...,1,0,0,1
+GO:0150063,visual system development,2,0,0,1
+GO:0170033,L-amino acid metabolic process,1,0,0,1
+GO:0170034,L-amino acid biosynthetic process,1,0,0,1
+GO:0170035,L-amino acid catabolic process,1,0,0,1
+GO:0170038,proteinogenic amino acid biosynthetic pr...,1,0,0,1
+GO:0170039,proteinogenic amino acid metabolic proce...,1,0,0,1
+GO:0170040,proteinogenic amino acid catabolic proce...,1,0,0,1
+GO:1900076,regulation of cellular response to insul...,1,0,0,1
+GO:1900077,negative regulation of cellular response...,1,0,0,1
+GO:1900371,regulation of purine nucleotide biosynth...,1,0,0,1
+GO:1900373,positive regulation of purine nucleotide...,1,0,0,1
+GO:1900542,regulation of purine nucleotide metaboli...,1,0,0,1
+GO:1900544,positive regulation of purine nucleotide...,1,0,0,1
+GO:1901135,carbohydrate derivative metabolic proces...,1,0,0,1
+GO:1901137,carbohydrate derivative biosynthetic pro...,1,0,0,1
+GO:1901222,regulation of non-canonical NF-kappaB si...,1,0,0,1
+GO:1901224,positive regulation of non-canonical NF-...,1,0,0,1
+GO:1901293,nucleoside phosphate biosynthetic proces...,1,0,0,1
+GO:1901342,regulation of vasculature development,1,0,0,1
+GO:1901568,fatty acid derivative metabolic process,1,0,0,1
+GO:1901605,alpha-amino acid metabolic process,1,0,0,1
+GO:1901606,alpha-amino acid catabolic process,1,0,0,1
+GO:1901607,alpha-amino acid biosynthetic process,1,0,0,1
+GO:1901652,response to peptide,2,0,0,1
+GO:1901654,response to ketone,1,0,0,1
+GO:1901655,cellular response to ketone,1,0,0,1
+GO:1901687,glutathione derivative biosynthetic proc...,1,0,0,1
+GO:1901698,response to nitrogen compound,6,0,0,1
+GO:1901699,cellular response to nitrogen compound,2,0,0,1
+GO:1901700,response to oxygen-containing compound,4,0,0,1
+GO:1901701,cellular response to oxygen-containing c...,3,0,0,1
+GO:1901796,regulation of signal transduction by p53...,1,0,0,1
+GO:1901797,negative regulation of signal transducti...,1,0,0,1
+GO:1901800,positive regulation of proteasomal prote...,1,0,0,1
+GO:1901873,regulation of post-translational protein...,3,0,0,1
+GO:1901874,negative regulation of post-translationa...,3,0,0,1
+GO:1901987,regulation of cell cycle phase transitio...,1,0,0,1
+GO:1901990,regulation of mitotic cell cycle phase t...,1,0,0,1
+GO:1902041,regulation of extrinsic apoptotic signal...,1,0,0,1
+GO:1902042,negative regulation of extrinsic apoptot...,1,0,0,1
+GO:1902105,regulation of leukocyte differentiation,1,0,0,1
+GO:1902106,negative regulation of leukocyte differe...,1,0,0,1
+GO:1902107,positive regulation of leukocyte differe...,1,0,0,1
+GO:1902531,regulation of intracellular signal trans...,5,0,0,1
+GO:1902532,negative regulation of intracellular sig...,2,0,0,1
+GO:1902533,positive regulation of intracellular sig...,3,0,0,1
+GO:1902600,proton transmembrane transport,1,0,0,1
+GO:1902679,negative regulation of RNA biosynthetic ...,2,0,0,1
+GO:1902680,positive regulation of RNA biosynthetic ...,3,0,0,1
+GO:1902749,regulation of cell cycle G2/M phase tran...,1,0,0,1
+GO:1902903,regulation of supramolecular fiber organ...,3,0,0,1
+GO:1902904,negative regulation of supramolecular fi...,1,0,0,1
+GO:1903034,regulation of response to wounding,2,0,0,1
+GO:1903036,positive regulation of response to wound...,1,0,0,1
+GO:1903037,regulation of leukocyte cell-cell adhesi...,2,0,0,1
+GO:1903038,negative regulation of leukocyte cell-ce...,1,0,0,1
+GO:1903039,positive regulation of leukocyte cell-ce...,2,0,0,1
+GO:1903046,meiotic cell cycle process,1,0,0,1
+GO:1903047,mitotic cell cycle process,3,0,0,1
+GO:1903115,regulation of actin filament-based movem...,1,0,0,1
+GO:1903116,positive regulation of actin filament-ba...,1,0,0,1
+GO:1903131,mononuclear cell differentiation,1,0,0,1
+GO:1903320,regulation of protein modification by sm...,1,0,0,1
+GO:1903321,negative regulation of protein modificat...,1,0,0,1
+GO:1903350,response to dopamine,1,0,0,1
+GO:1903351,cellular response to dopamine,1,0,0,1
+GO:1903409,reactive oxygen species biosynthetic pro...,1,0,0,1
+GO:1903426,regulation of reactive oxygen species bi...,1,0,0,1
+GO:1903428,positive regulation of reactive oxygen s...,1,0,0,1
+GO:1903530,regulation of secretion by cell,5,0,0,1
+GO:1903532,positive regulation of secretion by cell,3,0,0,1
+GO:1903555,regulation of tumor necrosis factor supe...,2,0,0,1
+GO:1903557,positive regulation of tumor necrosis fa...,2,0,0,1
+GO:1903578,regulation of ATP metabolic process,1,0,0,1
+GO:1903580,positive regulation of ATP metabolic pro...,1,0,0,1
+GO:1903670,regulation of sprouting angiogenesis,1,0,0,1
+GO:1903672,positive regulation of sprouting angioge...,1,0,0,1
+GO:1903706,regulation of hemopoiesis,1,0,0,1
+GO:1903707,negative regulation of hemopoiesis,1,0,0,1
+GO:1903708,positive regulation of hemopoiesis,1,0,0,1
+GO:1903829,positive regulation of protein localizat...,3,0,0,1
+GO:1904018,positive regulation of vasculature devel...,1,0,0,1
+GO:1904238,pericyte cell differentiation,1,0,0,1
+GO:1904659,D-glucose transmembrane transport,1,0,0,1
+GO:1904951,positive regulation of establishment of ...,3,0,0,1
+GO:1904990,regulation of adenylate cyclase-inhibiti...,1,0,0,1
+GO:1904992,positive regulation of adenylate cyclase...,1,0,0,1
+GO:1905562,regulation of vascular endothelial cell ...,1,0,0,1
+GO:1905564,positive regulation of vascular endothel...,1,0,0,1
+GO:1990748,cellular detoxification,1,0,0,1
+GO:1990834,response to odorant,1,0,0,1
+GO:1990840,response to lectin,1,0,0,1
+GO:1990858,cellular response to lectin,1,0,0,1
+GO:2000026,regulation of multicellular organismal d...,4,0,0,1
+GO:2000142,regulation of DNA-templated transcriptio...,2,0,0,1
+GO:2000143,negative regulation of DNA-templated tra...,1,0,0,1
+GO:2000144,positive regulation of DNA-templated tra...,1,0,0,1
+GO:2000145,regulation of cell motility,2,0,0,1
+GO:2000146,negative regulation of cell motility,1,0,0,1
+GO:2000147,positive regulation of cell motility,2,0,0,1
+GO:2000241,regulation of reproductive process,2,0,0,1
+GO:2000243,positive regulation of reproductive proc...,2,0,0,1
+GO:2000377,regulation of reactive oxygen species me...,1,0,0,1
+GO:2000379,positive regulation of reactive oxygen s...,1,0,0,1
+GO:2000425,regulation of apoptotic cell clearance,1,0,0,1
+GO:2000426,negative regulation of apoptotic cell cl...,1,0,0,1
+GO:2000489,regulation of hepatic stellate cell acti...,1,0,0,1
+GO:2000491,positive regulation of hepatic stellate ...,1,0,0,1
+GO:2000514,regulation of CD4-positive, alpha-beta T...,1,0,0,1
+GO:2000515,negative regulation of CD4-positive, alp...,1,0,0,1
+GO:2000819,regulation of nucleotide-excision repair,1,0,0,1
+GO:2001141,regulation of RNA biosynthetic process,4,0,0,1
+GO:2001169,regulation of ATP biosynthetic process,1,0,0,1
+GO:2001171,positive regulation of ATP biosynthetic ...,1,0,0,1
+GO:2001198,regulation of dendritic cell differentia...,1,0,0,1
+GO:2001200,positive regulation of dendritic cell di...,1,0,0,1
+GO:2001233,regulation of apoptotic signaling pathwa...,2,0,0,1
+GO:2001234,negative regulation of apoptotic signali...,2,0,0,1
+GO:2001236,regulation of extrinsic apoptotic signal...,1,0,0,1
+GO:2001237,negative regulation of extrinsic apoptot...,1,0,0,1
+GO:2001242,regulation of intrinsic apoptotic signal...,1,0,0,1
+GO:2001243,negative regulation of intrinsic apoptot...,1,0,0,1
